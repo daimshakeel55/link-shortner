@@ -1,4 +1,6 @@
+
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
 import { APP_NAME, APP_URL } from "@/lib/constants";
@@ -78,6 +80,12 @@ export default function RootLayout({
     >
       <body className="min-h-full overflow-x-hidden font-sans">
         <Providers>{children}</Providers>
+
+        {/* Social Bar Advertisement */}
+        <Script
+          src="https://bicea.org/14/327c4b99b81b6500e38fb43566e17537"
+          strategy="lazyOnload"
+        />
       </body>
     </html>
   );
