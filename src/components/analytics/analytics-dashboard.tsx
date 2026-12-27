@@ -80,11 +80,7 @@ function TodayEarnings() {
   });
   return (
     <div className="rounded-xl border border-border/60 bg-card/50 p-4 text-right sm:w-1/4 sm:min-w-52 sm:p-6" aria-live="polite" aria-label="Today's Adsterra earnings">
-      <time dateTime={day} className="block text-sm text-muted-foreground">
-        {day && new Date(day).toLocaleDateString("en-US", {
-          month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
-        })}
-      </time>
+      <h2 className="text-sm text-muted-foreground">Today’s earnings</h2>
       <div className="mt-2 text-2xl font-semibold tabular-nums text-blue-400 sm:text-3xl">
         {isError ? "—" : data === undefined ? <Skeleton className="h-9 w-20" /> : "$" + data.toFixed(2)}
       </div>
