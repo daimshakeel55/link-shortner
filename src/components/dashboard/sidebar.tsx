@@ -91,7 +91,7 @@ export function DashboardSidebar() {
         href="/dashboard/links/new"
         aria-current={pathname === "/dashboard/links/new" ? "page" : undefined}
         onClick={() => setMobileOpen(false)}
-        className="relative mx-3 mt-6 mb-1 flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-blue-600 text-sm font-semibold text-white shadow-lg shadow-blue-600/15 hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 motion-safe:transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98]"
+        className="relative mx-3 mt-6 mb-1 flex h-11 shrink-0 items-center justify-center gap-2 rounded-full glow-btn btn-brand text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 motion-safe:active:scale-[0.98]"
       >
         <WinterHat />
         <Plus aria-hidden="true" className="size-4" />
