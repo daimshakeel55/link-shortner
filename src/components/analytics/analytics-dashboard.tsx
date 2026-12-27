@@ -47,7 +47,7 @@ export function AnalyticsContent({ showEarnings = false }: { showEarnings?: bool
         </div>
         {showEarnings && <EarningsSummary />}
       </div>
-      <h2 className="pt-4 text-lg font-semibold">Top Performing Links</h2>
+      <h2 className="pt-4 text-lg font-semibold">Top Links</h2>
       {isError && <div className="flex items-center gap-3 text-sm">Could not refresh views.
         <Button size="sm" variant="outline" onClick={() => refetch()}>Retry</Button>
       </div>}
