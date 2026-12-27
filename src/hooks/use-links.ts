@@ -90,7 +90,7 @@ export function useDashboardStats() {
         uniqueVisitors: number;
       }>;
     },
-    staleTime: 0,
+    staleTime: 10_000,
     refetchInterval: 10_000,
   });
 }

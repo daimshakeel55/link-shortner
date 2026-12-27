@@ -5,7 +5,7 @@ import { countUniqueVisitorsFromDb } from "@/lib/analytics";
 import { getDemoLinks } from "@/lib/demo-store";
 
 export async function GET() {
-  const session = await getSessionUser();
+  const session = await getSessionUser(false);
 
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -57,6 +57,7 @@ export async function GET() {
       uniqueVisitors = await countUniqueVisitorsFromDb(supabase, linkIds);
     } catch (error) {
       console.error("Dashboard unique visitors error:", error);
+      return NextResponse.json({ error: "Visitor count unavailable" }, { status: 503 });
     }
   }
 

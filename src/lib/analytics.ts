@@ -97,7 +97,7 @@ export function countUniqueVisitors(events: ClickEvent[]): number {
   return visitors.size;
 }
 
-const VISITOR_PAGE_SIZE = 1000;
+
 
 export async function countUniqueVisitorsFromDb(
   supabase: SupabaseClient<Database>,
@@ -111,38 +111,10 @@ export async function countUniqueVisitorsFromDb(
     { link_uuids: linkIds, since_ts: since ?? null }
   );
 
-  if (!rpcError && rpcCount != null) {
-    return Number(rpcCount);
-  }
-
-  const visitors = new Set<string>();
-  let from = 0;
-
-  while (true) {
-    let query = supabase
-      .from("click_events")
-      .select("visitor_id")
-      .in("link_id", linkIds)
-      .not("visitor_id", "is", null);
-
-    if (since) {
-      query = query.gte("created_at", since);
-    }
-
-    const { data, error } = await query.range(from, from + VISITOR_PAGE_SIZE - 1);
-
-    if (error) throw error;
-    if (!data?.length) break;
-
-    for (const row of data) {
-      if (row.visitor_id) visitors.add(row.visitor_id);
-    }
-
-    if (data.length < VISITOR_PAGE_SIZE) break;
-    from += VISITOR_PAGE_SIZE;
-  }
-
-  return visitors.size;
+  // Never download the full click history on a failed aggregate.
+  if (rpcError) throw rpcError;
+  if (rpcCount == null) throw new Error("Visitor count unavailable");
+  return Number(rpcCount);
 }
 
 export async function countPeriodClicksFromDb(

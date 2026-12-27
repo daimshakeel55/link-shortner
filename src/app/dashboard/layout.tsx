@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { diagnoseSession, getSessionUser } from "@/lib/auth/session";
+import { getSessionUser } from "@/lib/auth/session";
 import { DashboardSidebar } from "@/components/dashboard/sidebar";
 import { GlowBackground } from "@/components/shared/glow-background";
 
@@ -33,26 +33,6 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   try {
-    const diagnostics = await diagnoseSession();
-    const failedStep = diagnostics.find((step) => !step.ok);
-
-    if (failedStep && failedStep.step.startsWith("env.")) {
-      console.error("Dashboard env diagnostics:", diagnostics);
-      return (
-        <div className="min-h-screen bg-background p-6">
-          <DebugPanel
-            error={`Missing Supabase env at runtime.
-
-Failed step: ${failedStep.step}
-Detail: ${failedStep.detail ?? "unknown"}
-
-Full trace:
-${diagnostics.map((d) => `${d.ok ? "OK" : "FAIL"} ${d.step} ${d.detail ?? ""}`).join("\n")}`}
-          />
-        </div>
-      );
-    }
-
     const session = await getSessionUser();
 
     if (!session) {

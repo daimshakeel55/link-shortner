@@ -9,7 +9,7 @@ import {
 import { getDemoLinks } from "@/lib/demo-store";
 
 export async function GET(request: Request) {
-  const session = await getSessionUser();
+  const session = await getSessionUser(false);
 
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { hasAccess } from "@/lib/auth/access";
 import { cookies } from "next/headers";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -121,7 +122,7 @@ export async function diagnoseSession(): Promise<SessionDiagnostics[]> {
   }
 }
 
-export async function getSessionUser(): Promise<SessionUser | null> {
+export const getSessionUser = cache(async function getSessionUser(includeProfile = true): Promise<SessionUser | null> {
   try {
     const supabase = await createClient();
 
@@ -136,6 +137,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
       }
 
       if (hasAccess(user)) {
+        if (!includeProfile) return { id: user.id, isDemo: false };
         const metadata = user.user_metadata ?? {};
         let profile: ProfileRow | null = null;
 
@@ -175,7 +177,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
     console.error("getSessionUser failed:", error);
     return null;
   }
-}
+});
 
 export async function clearDemoSession() {
   const cookieStore = await cookies();

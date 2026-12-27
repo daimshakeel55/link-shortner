@@ -16,7 +16,8 @@ interface DashboardHomeProps {
 
 export function DashboardHome({ userName }: DashboardHomeProps) {
   const { data, isLoading, refetch } = useLinks({ page: 1 }, { refetchInterval: 10_000 });
-  const { data: stats } = useDashboardStats();
+  const { data: stats, isError } = useDashboardStats();
+  const pending = isError ? "—" : <Skeleton className="inline-block h-7 w-16 align-middle" />;
   const deleteLink = useDeleteLink();
 
   const links = data?.data ?? [];
@@ -56,18 +57,18 @@ export function DashboardHome({ userName }: DashboardHomeProps) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-5">
           <p className="text-sm text-muted-foreground">Links</p>
-          <p className="mt-2 text-3xl font-semibold">{stats?.totalLinks ?? links.length}</p>
+          <p className="mt-2 text-3xl font-semibold">{data?.total ?? stats?.totalLinks ?? pending}</p>
         </div>
         <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-5">
           <p className="text-sm text-muted-foreground">Views</p>
           <p className="mt-2 text-3xl font-semibold">
-            {(stats?.totalViews ?? 0).toLocaleString()}
+            {stats?.totalViews.toLocaleString() ?? pending}
           </p>
         </div>
         <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-5">
           <p className="text-sm text-muted-foreground">Visitors</p>
           <p className="mt-2 text-3xl font-semibold">
-            {(stats?.uniqueVisitors ?? 0).toLocaleString()}
+            {stats?.uniqueVisitors.toLocaleString() ?? pending}
           </p>
         </div>
       </div>
