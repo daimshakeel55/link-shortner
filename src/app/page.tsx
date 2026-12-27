@@ -16,8 +16,8 @@ export default function HomePage() {
       <section className="relative flex flex-col items-center">
         <Logo />
         <h1 className="mt-8 text-[clamp(2.7rem,7vw,6rem)] leading-[1.06] font-semibold tracking-[-0.06em]">
-          Short links.{" "}
-          <span className="inline-block bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">Clear insights.</span>
+          Link{" "}
+          <span className="inline-block bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">Shortener</span>
         </h1>
         <div className="mt-9 [&_a]:h-12 [&_a]:rounded-full [&_a]:px-9 [&_a]:text-base [&_a]:shadow-[0_0_30px_#2563eb55]">
           <LandingAuthNav variant="desktop" />
