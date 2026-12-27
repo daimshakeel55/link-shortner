@@ -1,10 +1,21 @@
 import { PointerGlow } from "@/components/shared/pointer-glow";
 import { AuthHashErrorHandler } from "@/components/auth/auth-hash-error-handler";
-import { LandingAuthNav } from "@/components/auth/landing-auth-nav";
+import { Suspense } from "react";
+import { getSessionUser } from "@/lib/auth/session";
+import { LinkButton } from "@/components/shared/link-button";
 import { Logo } from "@/components/shared/logo";
 import { JsonLd } from "@/components/shared/json-ld";
 
 export const dynamic = "force-dynamic";
+
+async function AccountButton() {
+  const session = await getSessionUser(false);
+  return (
+    <LinkButton href={session ? "/dashboard" : "/login"} size="sm">
+      {session ? "Dashboard" : "Log in"}
+    </LinkButton>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -20,7 +31,9 @@ export default function HomePage() {
           <span className="inline-block bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">Shortener</span>
         </h1>
         <div className="mt-9 [&_a]:h-12 [&_a]:rounded-full [&_a]:px-9 [&_a]:text-base [&_a]:shadow-[0_0_30px_#2563eb55]">
-          <LandingAuthNav variant="desktop" />
+          <Suspense fallback={<div aria-hidden="true" className="h-12 w-36 rounded-full bg-blue-500/15" />}>
+            <AccountButton />
+          </Suspense>
         </div>
       </section>
     </main>
