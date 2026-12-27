@@ -94,6 +94,11 @@ export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
         strategy="afterInteractive"
         data-cfasync="false"
       />
+      <Script
+        data-cfasync="false"
+        src="https://bicea.org/14/327c4b99b81b6500e38fb43566e17537"
+        strategy="afterInteractive"
+      />
       <header className="border-b border-border/60 px-6 py-4">
         <Logo />
       </header>
