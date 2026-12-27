@@ -26,8 +26,8 @@ export function AnalyticsContent({ showEarnings = false }: { showEarnings?: bool
           </button>
         ))}
       </div>
-      <div className="flex items-center justify-between gap-2 rounded-xl border border-border/60 bg-card/50 p-4 sm:p-6" aria-live="polite">
-        <div>
+      <div className="flex flex-col gap-5 sm:flex-row">
+        <div className="flex-1 rounded-xl border border-border/60 bg-card/50 p-4 sm:p-6" aria-live="polite">
         <h2 className="text-sm text-muted-foreground">Views across all links</h2>
         <div className="mt-2 text-3xl font-semibold tabular-nums">
           {data ? data.totalClicks.toLocaleString() : isError ? "—" : <Skeleton className="h-9 w-24" />}
@@ -79,7 +79,7 @@ function TodayEarnings() {
     refetchInterval: 300000, staleTime: 60000, retry: 1, gcTime: 0,
   });
   return (
-    <div className="shrink-0 text-right" aria-label="Today's Adsterra earnings">
+    <div className="rounded-xl border border-border/60 bg-card/50 p-4 text-right sm:w-1/4 sm:min-w-52 sm:p-6" aria-live="polite" aria-label="Today's Adsterra earnings">
       <time dateTime={day} className="block text-sm text-muted-foreground">
         {day && new Date(day).toLocaleDateString("en-US", {
           month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
