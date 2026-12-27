@@ -6,15 +6,19 @@ import { Button } from "@/components/ui/button";
 
 type Row = { date: string; impressions: number; clicks: number; revenue: number; cpm: number };
 
+const reportDate = new Intl.DateTimeFormat("en-US", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+});
+
 function cells(row: Row) {
   const ctr = row.impressions ? row.clicks * 100 / row.impressions : 0;
   return <>
-    <th scope="row" className="px-4 py-4 text-left font-medium">{row.date.replaceAll("-", "/")}</th>
-    <td className="px-4">{row.impressions.toLocaleString("en-US")}</td>
-    <td className="px-4">{row.clicks.toLocaleString("en-US")}</td>
-    <td className="px-4">{ctr ? ctr.toFixed(3) : "0"}%</td>
-    <td className="px-4">${row.cpm.toFixed(3)}</td>
-    <td className="px-4 font-semibold text-blue-400">${row.revenue.toFixed(2)}</td>
+    <th scope="row" className="px-4 lg:px-6 py-5 lg:py-7 text-left font-semibold">{row.date === "Total" ? "Total" : reportDate.format(new Date(row.date + "T00:00:00Z"))}</th>
+    <td className="px-4 lg:px-6">{row.impressions.toLocaleString("en-US")}</td>
+    <td className="px-4 lg:px-6">{row.clicks.toLocaleString("en-US")}</td>
+    <td className="px-4 lg:px-6">{ctr ? ctr.toFixed(3) : "0"}%</td>
+    <td className="px-4 lg:px-6">${row.cpm.toFixed(3)}</td>
+    <td className="px-4 lg:px-6 font-semibold text-blue-400">${row.revenue.toFixed(2)}</td>
   </>;
 }
 
@@ -37,17 +41,17 @@ export function Earnings() {
   if (total.impressions) total.cpm = total.revenue * 1000 / total.impressions;
 
   return <section className="min-w-0">
-    <h2 data-enter="" className="mb-5 text-lg font-semibold">Daily earnings</h2>
+    <h2 data-enter="" className="mb-7 text-2xl sm:text-3xl font-semibold">Daily earnings</h2>
     {isError && <div className="mb-3 flex items-center gap-3 text-sm text-muted-foreground">
       {data ? "Refresh failed" : "Earnings unavailable"}
       <Button variant="outline" size="sm" onClick={() => refetch()}>Retry</Button>
     </div>}
-    {!data ? (!isError && <Skeleton className="h-[372px] w-full rounded-xl" />) :
+    {!data ? (!isError && <Skeleton className="h-[552px] w-full rounded-xl" />) :
       <div className="overflow-x-auto overflow-y-hidden rounded-xl border border-border/60 bg-card/50">
-        <table aria-label="Daily earnings for the last five days" className="w-full whitespace-nowrap text-right text-sm sm:text-[15px] tabular-nums">
+        <table aria-label="Daily earnings for the last five days" className="w-full whitespace-nowrap text-right text-base lg:text-lg tabular-nums">
           <thead className="bg-secondary/50 text-muted-foreground">
             <tr>{["Date","Impressions","Clicks","CTR","CPM","Revenue"].map(label =>
-              <th key={label} scope="col" className="px-4 py-4 font-medium first:w-full first:text-left">{label}</th>)}</tr>
+              <th key={label} scope="col" className="px-4 lg:px-6 py-5 text-base font-semibold first:w-[22%] first:text-left">{label}</th>)}</tr>
           </thead>
           <tbody>{data.map(row => <tr className="border-t border-border/60 hover:bg-secondary/30" key={row.date}>{cells(row)}</tr>)}</tbody>
           <tfoot className="border-t border-border bg-secondary/40 font-semibold"><tr>{cells(total)}</tr></tfoot>
