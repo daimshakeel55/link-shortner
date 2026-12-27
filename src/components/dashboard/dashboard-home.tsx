@@ -1,5 +1,7 @@
 "use client";
 
+import { Suspense, use } from "react";
+import type { DashboardStats } from "@/hooks/use-links";
 import { Link2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { CopyButton } from "@/components/shared/copy-button";
@@ -12,12 +14,11 @@ import { getShortUrl } from "@/lib/slug";
 
 interface DashboardHomeProps {
   userName?: string;
+  initialStats: Promise<DashboardStats | null>;
 }
 
-export function DashboardHome({ userName }: DashboardHomeProps) {
+export function DashboardHome({ userName, initialStats }: DashboardHomeProps) {
   const { data, isLoading, refetch } = useLinks({ page: 1 }, { refetchInterval: 10_000 });
-  const { data: stats, isError } = useDashboardStats();
-  const pending = isError ? "—" : <Skeleton className="inline-block h-7 w-16 align-middle" />;
   const deleteLink = useDeleteLink();
 
   const links = data?.data ?? [];
@@ -54,24 +55,9 @@ export function DashboardHome({ userName }: DashboardHomeProps) {
 
       <ShortenWidget />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-5">
-          <p className="text-sm text-muted-foreground">Links</p>
-          <p className="mt-2 text-3xl font-semibold">{data?.total ?? stats?.totalLinks ?? pending}</p>
-        </div>
-        <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-5">
-          <p className="text-sm text-muted-foreground">Views</p>
-          <p className="mt-2 text-3xl font-semibold">
-            {stats?.totalViews.toLocaleString() ?? pending}
-          </p>
-        </div>
-        <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-5">
-          <p className="text-sm text-muted-foreground">Visitors</p>
-          <p className="mt-2 text-3xl font-semibold">
-            {stats?.uniqueVisitors.toLocaleString() ?? pending}
-          </p>
-        </div>
-      </div>
+      <Suspense fallback={<StatCards />}>
+        <LiveStats initialStats={initialStats} />
+      </Suspense>
 
       <div>
         <h2 className="mb-4 text-base font-medium">Your links</h2>
@@ -132,5 +118,35 @@ export function DashboardHome({ userName }: DashboardHomeProps) {
         )}
       </div>
     </div>
+  );
+}
+
+function LiveStats({ initialStats }: Pick<DashboardHomeProps, "initialStats">) {
+  const initial = use(initialStats);
+  const { data, isError } = useDashboardStats(initial ?? undefined);
+  return <StatCards stats={data} isError={isError} />;
+}
+
+function StatCards({ stats, isError }: { stats?: DashboardStats; isError?: boolean }) {
+  const pending = isError ? "—" : <Skeleton className="inline-block h-7 w-16 align-middle" />;
+  return (
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-5">
+          <p className="text-sm text-muted-foreground">Links</p>
+          <p className="mt-2 text-3xl font-semibold">{stats?.totalLinks ?? pending}</p>
+        </div>
+        <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-5">
+          <p className="text-sm text-muted-foreground">Views</p>
+          <p className="mt-2 text-3xl font-semibold">
+            {stats?.totalViews.toLocaleString() ?? pending}
+          </p>
+        </div>
+        <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-5">
+          <p className="text-sm text-muted-foreground">Visitors</p>
+          <p className="mt-2 text-3xl font-semibold">
+            {stats?.uniqueVisitors.toLocaleString() ?? pending}
+          </p>
+        </div>
+      </div>
   );
 }

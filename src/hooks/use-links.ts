@@ -78,9 +78,12 @@ export function useLinks(params: LinksQueryParams = {}, options?: { refetchInter
   });
 }
 
-export function useDashboardStats() {
+export type DashboardStats = { totalLinks: number; totalViews: number; uniqueVisitors: number };
+
+export function useDashboardStats(initialData?: DashboardStats) {
   return useQuery({
     queryKey: ["dashboard-stats"],
+    initialData,
     queryFn: async () => {
       const res = await apiFetch("/api/dashboard/stats");
       if (!res.ok) throw new Error("Failed to fetch dashboard stats");

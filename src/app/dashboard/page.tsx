@@ -1,3 +1,4 @@
+import { getDashboardStats } from "@/lib/dashboard-stats";
 import { getSessionUser } from "@/lib/auth/session";
 import { DashboardHome } from "@/components/dashboard/dashboard-home";
 
@@ -5,8 +6,10 @@ export default async function DashboardPage() {
   try {
     const session = await getSessionUser();
 
+    if (!session) return null;
+    const initialStats = getDashboardStats(session).catch(() => null);
     return (
-      <DashboardHome userName={session?.fullName ?? session?.email} />
+      <DashboardHome initialStats={initialStats} userName={session?.fullName ?? session?.email} />
     );
   } catch (error) {
     console.error("Dashboard page failed:", error);
