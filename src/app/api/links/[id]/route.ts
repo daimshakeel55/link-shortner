@@ -7,7 +7,6 @@ import type { Link, LinkUpdate } from "@/types/database";
 import {
   deleteDemoLink,
   getDemoLinkById,
-  getDemoLinkBySlug,
   updateDemoLink,
 } from "@/lib/demo-store";
 
@@ -77,16 +76,6 @@ export async function PATCH(
   if (session.isDemo) {
     const updates: Partial<Link> = {};
     if (parsed.data.originalUrl) updates.original_url = parsed.data.originalUrl;
-    if (parsed.data.slug) {
-      const existing = getDemoLinkBySlug(parsed.data.slug);
-      if (existing && existing.id !== id) {
-        return NextResponse.json(
-          { error: "This slug is already taken" },
-          { status: 409 }
-        );
-      }
-      updates.slug = parsed.data.slug;
-    }
     if (parsed.data.title !== undefined) updates.title = parsed.data.title || null;
     if (parsed.data.description !== undefined)
       updates.description = parsed.data.description || null;
@@ -120,22 +109,6 @@ export async function PATCH(
   const updates: LinkUpdate = {};
 
   if (parsed.data.originalUrl) updates.original_url = parsed.data.originalUrl;
-  if (parsed.data.slug) {
-    const { data: existing } = await supabase
-      .from("links")
-      .select("id")
-      .eq("slug", parsed.data.slug)
-      .neq("id", id)
-      .single();
-
-    if (existing) {
-      return NextResponse.json(
-        { error: "This slug is already taken" },
-        { status: 409 }
-      );
-    }
-    updates.slug = parsed.data.slug;
-  }
   if (parsed.data.title !== undefined) updates.title = parsed.data.title || null;
   if (parsed.data.description !== undefined)
     updates.description = parsed.data.description || null;

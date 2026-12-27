@@ -38,7 +38,6 @@ export function LinkForm({ link, mode = "create" }: LinkFormProps) {
     resolver: zodResolver(createLinkSchema),
     defaultValues: {
       originalUrl: link?.original_url ?? "",
-      slug: link?.slug ?? "",
       isActive: link?.is_active ?? true,
     },
   });
@@ -81,22 +80,6 @@ export function LinkForm({ link, mode = "create" }: LinkFormProps) {
           </div>
           {errors.originalUrl && (
             <p className="text-xs text-destructive">{errors.originalUrl.message}</p>
-          )}
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="slug">
-            Custom short link{" "}
-            <span className="font-normal text-muted-foreground">(optional)</span>
-          </Label>
-          <Input
-            id="slug"
-            placeholder="my-link"
-            className="h-11"
-            {...register("slug")}
-          />
-          {errors.slug && (
-            <p className="text-xs text-destructive">{errors.slug.message}</p>
           )}
         </div>
 

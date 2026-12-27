@@ -11,9 +11,9 @@ const steps = [
   },
   {
     step: "02",
-    title: "Customize your link",
+    title: "Get your short link",
     description:
-      "Choose a custom slug, set expiration, add password protection, or generate a QR code.",
+      "SharkVault generates a short link automatically. You can also download a QR code.",
   },
   {
     step: "03",

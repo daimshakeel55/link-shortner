@@ -57,7 +57,7 @@ export const PRICING_PLANS = [
       "50 links",
       "Basic analytics",
       "QR codes",
-      "Custom slugs",
+      "Automatic short links",
       "Link expiration",
     ],
     cta: "Get Started",
@@ -111,7 +111,7 @@ export const FAQ_ITEMS = [
   {
     question: "Is there a free plan?",
     answer:
-      "Yes. The free plan includes 50 links, basic analytics, QR codes, and custom slugs — no credit card required.",
+      "Yes. The free plan includes 50 links, basic analytics, and QR codes — no credit card required.",
   },
   {
     question: "How secure are my links?",
@@ -144,9 +144,9 @@ export const FEATURES = [
     icon: "BarChart3" as const,
   },
   {
-    title: "Custom Slugs",
+    title: "Automatic Short Links",
     description:
-      "Create memorable, branded short links that reflect your identity.",
+      "Paste a URL and get a short link ready to share.",
     icon: "Link2" as const,
   },
   {

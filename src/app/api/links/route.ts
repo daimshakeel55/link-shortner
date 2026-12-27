@@ -135,16 +135,16 @@ export async function POST(request: Request) {
     );
   }
 
-  const { originalUrl, slug, title, description, password, expiresAt, isActive } =
+  const { originalUrl, title, description, password, expiresAt, isActive } =
     parsed.data;
 
-  const finalSlug = slug && slug.length > 0 ? slug : generateSlug();
+  const finalSlug = generateSlug();
 
   if (session.isDemo) {
     const existing = getDemoLinkBySlug(finalSlug);
     if (existing) {
       return NextResponse.json(
-        { error: "This slug is already taken" },
+        { error: "Could not generate a unique link. Please try again." },
         { status: 409 }
       );
     }
@@ -185,7 +185,7 @@ export async function POST(request: Request) {
 
   if (existing) {
     return NextResponse.json(
-      { error: "This slug is already taken" },
+      { error: "Could not generate a unique link. Please try again." },
       { status: 409 }
     );
   }
