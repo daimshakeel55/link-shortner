@@ -103,9 +103,9 @@ function EarningsSummary() {
         ))}
       </div>
 
-      <div className="flex-1 rounded-xl border border-border/60 bg-card/50 p-4 text-right sm:p-6" aria-live="polite">
-        <h2 className="text-sm text-muted-foreground">{period === "today" ? "Today’s earnings" : "Last 7 days’ earnings"}</h2>
-        <div className="mt-2 text-2xl font-semibold tabular-nums text-blue-400 sm:text-3xl">
+      <div className="flex-1 rounded-xl border border-border/60 bg-card/50 p-4 text-left sm:p-6" aria-live="polite">
+        <h2 className="text-sm text-white">{period === "today" ? "Today’s earnings" : "Last 7 days’ earnings"}</h2>
+        <div className="mt-2 text-2xl font-semibold tabular-nums text-white sm:text-3xl">
           {isError ? "—" : !data ? <Skeleton className="h-9 w-20" /> : "$" + data[period].toFixed(2)}
         </div>
       </div>
