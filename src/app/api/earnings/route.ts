@@ -21,7 +21,7 @@ async function report<T>(path: string, ttl = 300): Promise<T[]> {
   return data.items;
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   const user = await getSessionUser(false);
   if (!user || user.isDemo || user.id !== process.env.SHARKVAULT_OWNER_ID) {
     return new Response(null, { status: 403, headers });
@@ -30,14 +30,15 @@ export async function GET() {
     const domains = await report<Entry>("domains.json");
     const domain = domains.find(d => d.title?.toLowerCase().replace(/^www\./, "") === "sharkvault.net");
     if (!domain?.id) throw new Error("Domain unavailable");
+    const days = new URL(request.url).searchParams.get("days") === "7" ? 7 : 5;
     const now = Date.now();
     const today = date(now);
     const params = new URLSearchParams({
-      domain: String(domain.id), start_date: date(now - 4 * day),
+      domain: String(domain.id), start_date: date(now - (days - 1) * day),
       finish_date: today, group_by: "date",
     });
     const rows = await report<Stat>("stats.json?" + params);
-    const daily = Array.from({ length: 5 }, (_, i) => {
+    const daily = Array.from({ length: days }, (_, i) => {
       const dayKey = date(now - i * day);
       const row = rows.find(r => r.date === dayKey);
       const impressions = Number(row?.impression ?? 0);
