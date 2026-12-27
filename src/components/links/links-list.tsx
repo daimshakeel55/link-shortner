@@ -1,32 +1,18 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import {
-  ExternalLink,
   Link2,
-  MoreHorizontal,
-  Pencil,
   Plus,
-  QrCode,
   Search,
-  Trash2,
 } from "lucide-react";
-import { toast } from "sonner";
 import { DashboardHeader } from "@/components/dashboard/sidebar";
 import { LinkButton } from "@/components/shared/link-button";
-import { CopyButton } from "@/components/shared/copy-button";
+import { LinkActions } from "@/components/links/link-actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import {
   Select,
   SelectContent,
@@ -34,22 +20,12 @@ import {
   SelectTrigger,
 } from "@/components/ui/select";
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { useLinks, useDeleteLink } from "@/hooks/use-links";
+import { useLinks } from "@/hooks/use-links";
 import { getShortUrl } from "@/lib/slug";
 
 const STATUS_LABELS: Record<string, string> = {
@@ -59,11 +35,9 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 export function LinksPageContent() {
-  const router = useRouter();
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<string>("all");
-  const [deleteId, setDeleteId] = useState<string | null>(null);
   const [qrId, setQrId] = useState<string | null>(null);
 
   const { data, isLoading } = useLinks({
@@ -71,18 +45,6 @@ export function LinksPageContent() {
     search: search || undefined,
     status: status === "all" ? undefined : status,
   });
-  const deleteLink = useDeleteLink();
-
-  async function handleDelete() {
-    if (!deleteId) return;
-    try {
-      await deleteLink.mutateAsync(deleteId);
-      toast.success("Link deleted");
-      setDeleteId(null);
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to delete");
-    }
-  }
 
   return (
     <>
@@ -161,15 +123,14 @@ export function LinksPageContent() {
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="max-w-full truncate text-sm font-medium sm:text-base">
+                        <p className="max-w-full truncate text-base font-semibold sm:text-[17px]">
                           {shortUrl}
                         </p>
-                        <CopyButton value={shortUrl} />
                         {!link.is_active && (
                           <Badge variant="secondary">Off</Badge>
                         )}
                       </div>
-                      <p className="mt-1 truncate text-sm text-muted-foreground">
+                      <p className="mt-1 truncate text-xs text-muted-foreground">
                         {link.original_url}
                       </p>
                     </div>
@@ -180,46 +141,7 @@ export function LinksPageContent() {
                         <p className="text-sm text-muted-foreground">views</p>
                       </div>
 
-                      <DropdownMenu>
-                        <DropdownMenuTrigger
-                          render={
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="shrink-0 text-muted-foreground"
-                              aria-label="Link options"
-                            >
-                              <MoreHorizontal className="size-4" />
-                            </Button>
-                          }
-                        />
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuItem
-                            onClick={() => router.push(`/dashboard/links/${link.id}`)}
-                          >
-                            <Pencil className="mr-2 size-4" />
-                            Edit
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => window.open(link.original_url, "_blank")}
-                          >
-                            <ExternalLink className="mr-2 size-4" />
-                            Open destination
-                          </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => setQrId(link.id)}>
-                            <QrCode className="mr-2 size-4" />
-                            QR Code
-                          </DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem
-                            className="text-destructive"
-                            onClick={() => setDeleteId(link.id)}
-                          >
-                            <Trash2 className="mr-2 size-4" />
-                            Delete
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
+                      <LinkActions id={link.id} shortUrl={shortUrl} destination={link.original_url} onQr={() => setQrId(link.id)} />
                     </div>
                   </div>
                 );
@@ -253,26 +175,7 @@ export function LinksPageContent() {
         )}
       </div>
 
-      <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Delete link?</AlertDialogTitle>
-            <AlertDialogDescription>
-              This action cannot be undone. The link will stop working
-              immediately.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleDelete}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-            >
-              Delete
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+
 
       <Dialog open={!!qrId} onOpenChange={() => setQrId(null)}>
         <DialogContent className="sm:max-w-sm">

@@ -3,14 +3,12 @@
 import styles from "./dashboard-motion.module.css";
 import { Suspense, use } from "react";
 import type { DashboardStats } from "@/hooks/use-links";
-import { Link2, Trash2 } from "lucide-react";
-import { toast } from "sonner";
-import { CopyButton } from "@/components/shared/copy-button";
+import { Link2 } from "lucide-react";
+import { LinkActions } from "@/components/links/link-actions";
 import { ShortenWidget } from "@/components/links/shorten-widget";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useDashboardStats, useDeleteLink, useLinks } from "@/hooks/use-links";
+import { useDashboardStats, useLinks } from "@/hooks/use-links";
 import { getShortUrl } from "@/lib/slug";
 
 interface DashboardHomeProps {
@@ -19,20 +17,10 @@ interface DashboardHomeProps {
 }
 
 export function DashboardHome({ userName, initialStats }: DashboardHomeProps) {
-  const { data, isLoading, refetch } = useLinks({ page: 1 }, { refetchInterval: 10_000 });
-  const deleteLink = useDeleteLink();
+  const { data, isLoading } = useLinks({ page: 1 }, { refetchInterval: 10_000 });
+
 
   const links = data?.data ?? [];
-
-  async function handleDelete(id: string) {
-    try {
-      await deleteLink.mutateAsync(id);
-      toast.success("Link deleted");
-      refetch();
-    } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to delete");
-    }
-  }
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 p-4 sm:p-6 md:p-8">
@@ -84,17 +72,14 @@ export function DashboardHome({ userName, initialStats }: DashboardHomeProps) {
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="max-w-full truncate text-sm font-medium sm:text-base">
+                    <p className="max-w-full truncate text-base font-semibold sm:text-[17px]">
                       {link.shortUrl ?? getShortUrl(link.slug)}
                     </p>
-                    <CopyButton
-                      value={link.shortUrl ?? getShortUrl(link.slug)}
-                    />
                     {!link.is_active && (
                       <Badge variant="secondary">Off</Badge>
                     )}
                   </div>
-                  <p className="mt-1 truncate text-sm text-muted-foreground">
+                  <p className="mt-1 truncate text-xs text-muted-foreground">
                     {link.original_url}
                   </p>
                 </div>
@@ -103,15 +88,7 @@ export function DashboardHome({ userName, initialStats }: DashboardHomeProps) {
                     <p className="text-base font-semibold">{link.click_count}</p>
                     <p className="text-sm text-muted-foreground">views</p>
                   </div>
-                  <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => handleDelete(link.id)}
-                  aria-label="Delete link"
-                  className="shrink-0 text-muted-foreground hover:text-destructive"
-                >
-                  <Trash2 className="size-4" />
-                </Button>
+                  <LinkActions id={link.id} shortUrl={link.shortUrl ?? getShortUrl(link.slug)} destination={link.original_url} />
                 </div>
               </div>
             ))}

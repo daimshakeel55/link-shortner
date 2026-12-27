@@ -79,3 +79,14 @@
   .navigation > a:nth-child(5) { animation-delay: 140ms; }
   .navigation > a:nth-child(6) { animation-delay: 175ms; }
 }
+
+.page :is(h1, h2, h3, strong, :global(.font-semibold), :global(.font-bold)) {
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.3125rem;
+  --text-2xl: 1.625rem;
+  --text-3xl: 2rem;
+}
+.page table :global(.font-semibold) { font-size: 0.9375rem; }

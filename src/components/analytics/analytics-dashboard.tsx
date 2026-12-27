@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { DashboardHeader } from "@/components/dashboard/sidebar";
-import { CopyButton } from "@/components/shared/copy-button";
+import { LinkActions } from "@/components/links/link-actions";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAnalytics } from "@/hooks/use-links";
@@ -70,29 +70,31 @@ export function AnalyticsContent() {
                       return (
                       <div
                         key={link.id}
-                        className="flex items-center justify-between gap-4 py-4 first:pt-0 last:pb-0"
+                        className="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between first:pt-0 last:pb-0"
                       >
-                        <div className="flex min-w-0 items-start gap-4">
+                        <div className="flex min-w-0 flex-1 items-start gap-4">
                           <span className="w-5 shrink-0 pt-0.5 text-sm text-muted-foreground">
                             {i + 1}
                           </span>
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
-                              <p className="break-all text-sm font-medium sm:text-base">
+                              <p className="max-w-full truncate text-base font-semibold sm:text-[17px]">
                                 {shortUrl}
                               </p>
-                              <CopyButton value={shortUrl} />
                             </div>
                             {link.original_url && (
-                              <p className="mt-1 break-all text-sm text-muted-foreground">
+                              <p className="mt-1 truncate text-xs text-muted-foreground">
                                 {link.original_url}
                               </p>
                             )}
                           </div>
                         </div>
+                        <div className="flex items-center justify-between gap-3">
                         <span className="shrink-0 text-base font-semibold tabular-nums">
                           {link.click_count.toLocaleString()} clicks
                         </span>
+                        <LinkActions id={link.id} shortUrl={shortUrl} destination={link.original_url} />
+                        </div>
                       </div>
                     );
                     }
