@@ -2,7 +2,6 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { LinkTable } from "@/components/links/link-table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { useAnalytics } from "@/hooks/use-links";
@@ -47,13 +46,9 @@ export function AnalyticsContent({ showEarnings = false }: { showEarnings?: bool
         </div>
         {showEarnings && <EarningsSummary />}
       </div>
-      <h2 className="pt-4 text-lg font-semibold">Top Links</h2>
       {isError && <div className="flex items-center gap-3 text-sm">Could not refresh views.
         <Button size="sm" variant="outline" onClick={() => refetch()}>Retry</Button>
       </div>}
-      {data ? (data.topLinks.length ? <LinkTable links={data.topLinks} ranked /> :
-        <p data-dashboard-card="" className="rounded-xl border border-border/60 p-6 text-sm text-muted-foreground">No views during this period.</p>
-      ) : !isError && <Skeleton className="h-40 rounded-xl" />}
     </section>
   );
 }
