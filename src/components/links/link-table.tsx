@@ -24,7 +24,7 @@ export function LinkTable({ links, ranked }: Props) {
               <span className="inline-flex items-center gap-1 align-middle"><Eye className="size-4" aria-hidden="true" />Views</span>
             </th>
             <th className="hidden w-48 px-6 font-medium @3xl:table-cell">Created</th>
-            <th className="hidden w-56 px-6 text-right font-medium @3xl:table-cell">Actions</th>
+            {!ranked && <th className="hidden w-56 px-6 text-right font-medium @3xl:table-cell">Actions</th>}
           </tr>
         </thead>
         <tbody className="block @3xl:table-row-group">
@@ -43,11 +43,11 @@ export function LinkTable({ links, ranked }: Props) {
                 </td>
                 <td className="px-4 text-right text-base font-semibold tabular-nums">{link.click_count.toLocaleString("en-US")}</td>
                 <td className="hidden px-6 text-base whitespace-nowrap text-foreground/85 @3xl:table-cell">{created}</td>
-                <td className="col-span-2 px-2 pb-3 @3xl:pr-4 @3xl:pb-0">
+                {!ranked && (<td className="col-span-2 px-2 pb-3 @3xl:pr-4 @3xl:pb-0">
                   <div className="flex items-center justify-end">
                     <LinkActions id={link.id} shortUrl={shortUrl} destination={link.original_url} active={link.is_active} />
                   </div>
-                </td>
+                </td>)}
               </tr>
             );
           })}
