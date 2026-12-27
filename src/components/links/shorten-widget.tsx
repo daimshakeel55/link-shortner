@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CopyButton } from "@/components/shared/copy-button";
-import { smoothSpring, smoothTransition } from "@/components/shared/motion";
+import { smoothSpring } from "@/components/shared/motion";
 import { useCreateLink } from "@/hooks/use-links";
 import type { LinkWithShortUrl } from "@/types";
 
@@ -46,11 +46,7 @@ export function ShortenWidget() {
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={smoothTransition}
-      className="glow-card p-6 md:p-8"
+    <div data-enter="second" className="glow-card p-6 md:p-8"
     >
       <div className="pointer-events-none absolute top-0 right-0 size-64 translate-x-1/3 -translate-y-1/3 rounded-full orb-primary blur-3xl" />
       <div className="pointer-events-none absolute bottom-0 left-0 size-48 -translate-x-1/4 translate-y-1/4 rounded-full orb-light blur-3xl" />
@@ -134,6 +130,6 @@ export function ShortenWidget() {
           )}
         </AnimatePresence>
       </div>
-    </motion.div>
+    </div>
   );
 }

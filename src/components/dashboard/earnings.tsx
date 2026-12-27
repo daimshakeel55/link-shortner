@@ -37,12 +37,12 @@ export function Earnings() {
   if (total.impressions) total.cpm = total.revenue * 1000 / total.impressions;
 
   return <section className="min-w-0">
-    <h2 className="mb-4 text-base font-medium">Daily earnings</h2>
+    <h2 data-enter="" className="mb-4 text-base font-medium">Daily earnings</h2>
     {isError && <div className="mb-3 flex items-center gap-3 text-sm text-muted-foreground">
       {data ? "Refresh failed" : "Earnings unavailable"}
       <Button variant="outline" size="sm" onClick={() => refetch()}>Retry</Button>
     </div>}
-    {!data ? (!isError && <Skeleton className="h-64 w-full rounded-xl" />) :
+    {!data ? (!isError && <Skeleton className="h-[316px] w-full rounded-xl" />) :
       <div className="overflow-x-auto rounded-xl border border-border/60 bg-card/50">
         <table aria-label="Daily earnings for the last five days" className="w-full whitespace-nowrap text-right text-sm tabular-nums">
           <thead className="bg-secondary/50 text-muted-foreground">

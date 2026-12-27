@@ -45,15 +45,15 @@ export function AnalyticsContent() {
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div data-sequence="" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <Stat label="Total clicks" value={data?.totalClicks ?? 0} />
               <Stat label="Unique visitors" value={data?.uniqueVisitors ?? 0} />
             </div>
 
-            <div className="rounded-xl border border-border/60 bg-card/50 p-6">
+            <div data-enter="third" className="rounded-xl border border-border/60 bg-card/50 p-6">
               <p className="mb-4 text-base font-medium">Top links</p>
               {data?.topLinks?.length > 0 ? (
-                <div className="divide-y divide-border/40">
+                <div data-sequence="" className="divide-y divide-border/40">
                   {data.topLinks.map(
                     (
                       link: {

@@ -36,7 +36,7 @@ export function DashboardHome({ userName, initialStats }: DashboardHomeProps) {
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 p-4 sm:p-6 md:p-8">
-      <div>
+      <div data-enter="">
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
           {userName ? (
             <>
@@ -61,7 +61,7 @@ export function DashboardHome({ userName, initialStats }: DashboardHomeProps) {
       </Suspense>
 
       <div>
-        <h2 className="mb-4 text-base font-medium">Your links</h2>
+        <h2 data-enter="third" className="mb-4 text-base font-medium">Your links</h2>
         {isLoading ? (
           <div className="space-y-2">
             {Array.from({ length: 3 }).map((_, i) => (

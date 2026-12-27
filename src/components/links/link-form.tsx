@@ -66,7 +66,7 @@ export function LinkForm({ link, mode = "create" }: LinkFormProps) {
 
   return (
     <div className="glow-card p-6 md:p-8">
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+      <form data-sequence="" onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         <div className="space-y-2">
           <Label htmlFor="originalUrl">Paste your long URL</Label>
           <div className="relative">

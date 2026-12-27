@@ -97,7 +97,7 @@ export function LinksPageContent() {
       </DashboardHeader>
 
       <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6 md:p-8">
-        <div className="flex flex-col gap-4 sm:flex-row">
+        <div data-enter="second" className="flex flex-col gap-4 sm:flex-row">
           <div className="relative flex-1">
             <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
@@ -135,7 +135,7 @@ export function LinksPageContent() {
             ))}
           </div>
         ) : !data?.data.length ? (
-          <div className="rounded-xl border border-dashed border-border/60 py-12 text-center">
+          <div data-enter="" className="rounded-xl border border-dashed border-border/60 py-12 text-center">
             <Link2 className="mx-auto size-8 text-muted-foreground" />
             <p className="mt-3 text-base font-medium">No links found</p>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -150,7 +150,7 @@ export function LinksPageContent() {
           </div>
         ) : (
           <>
-            <div className="divide-y divide-border/60 rounded-xl border border-border/60">
+            <div data-sequence="" className="divide-y divide-border/60 rounded-xl border border-border/60">
               {data.data.map((link) => {
                 const shortUrl = link.shortUrl ?? getShortUrl(link.slug);
 
@@ -280,7 +280,7 @@ export function LinksPageContent() {
             <DialogTitle>QR Code</DialogTitle>
           </DialogHeader>
           {qrId && (
-            <div className="flex flex-col items-center gap-4">
+            <div data-enter="third" className="flex flex-col items-center gap-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={`/api/qr/${qrId}`}

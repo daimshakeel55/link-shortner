@@ -1,5 +1,5 @@
 @keyframes arrive {
-  from { opacity: 0.45; translate: 0 8px; }
+  from { opacity: 0; translate: 0 10px; }
   to { opacity: 1; translate: 0 0; }
 }
 
@@ -9,23 +9,30 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .page {
-    animation: arrive 260ms cubic-bezier(.22, 1, .36, 1);
+  .page [data-enter],
+  .page [data-sequence] > *,
+  .page :is(thead, tbody, tfoot) > tr,
+  .stats > div,
+  .rows > div {
+    animation: arrive 420ms cubic-bezier(.22, 1, .36, 1) backwards;
   }
+
+  .page [data-enter="second"] { animation-delay: 55ms; }
+  .page [data-enter="third"] { animation-delay: 110ms; }
+
+  .page :is([data-sequence], tbody, .stats, .rows) > :nth-child(2) { animation-delay: 45ms; }
+  .page :is([data-sequence], tbody, .stats, .rows) > :nth-child(3) { animation-delay: 90ms; }
+  .page :is([data-sequence], tbody, .rows) > :nth-child(4) { animation-delay: 135ms; }
+  .page :is([data-sequence], tbody, .rows) > :nth-child(n+5) { animation-delay: 180ms; }
+  .page tfoot > tr { animation-delay: 225ms; }
 
   .stats > div {
-    animation: arrive 320ms cubic-bezier(.22, 1, .36, 1) backwards;
     transition: transform 200ms ease-out, border-color 200ms, box-shadow 200ms;
   }
-
-  .stats > div:nth-child(2) { animation-delay: 45ms; }
-  .stats > div:nth-child(3) { animation-delay: 90ms; }
 
   .rows > div, .page tbody tr {
     transition: background-color 160ms ease-out;
   }
-
-  .rows > div { animation: arrive 220ms ease-out; }
 
   .page button:enabled {
     transition: scale 150ms ease-out, background-color 180ms, color 180ms,
@@ -62,4 +69,13 @@
   }
 
   .navItem:hover svg { translate: 2px 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .navigation > a { animation: arrive 360ms cubic-bezier(.22, 1, .36, 1) backwards; }
+  .navigation > a:nth-child(2) { animation-delay: 35ms; }
+  .navigation > a:nth-child(3) { animation-delay: 70ms; }
+  .navigation > a:nth-child(4) { animation-delay: 105ms; }
+  .navigation > a:nth-child(5) { animation-delay: 140ms; }
+  .navigation > a:nth-child(6) { animation-delay: 175ms; }
 }

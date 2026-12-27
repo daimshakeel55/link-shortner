@@ -172,7 +172,7 @@ export function SettingsContent() {
         description="Manage your account and preferences"
       />
 
-      <div className="mx-auto max-w-2xl space-y-6 p-6 md:p-8">
+      <div data-sequence="" className="mx-auto max-w-2xl space-y-6 p-6 md:p-8">
         <Card className="glow-card border-0">
           <CardHeader>
             <CardTitle className="text-base">Profile</CardTitle>

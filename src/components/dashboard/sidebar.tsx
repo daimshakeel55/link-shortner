@@ -60,7 +60,7 @@ export function DashboardSidebar({ showEarnings }: { showEarnings: boolean }) {
       </div>
       <Separator />
       <ScrollArea className="flex-1 px-3 py-4">
-        <nav className="space-y-1">
+        <nav className={cn(styles.navigation, "space-y-1")}>
           {navItems.filter(item => !item.ownerOnly || showEarnings).map((item) => {
             const isActive =
               item.href === "/dashboard"
@@ -169,7 +169,7 @@ export function DashboardHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-4 border-b border-border px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between md:px-8 md:py-6">
+    <div data-enter="" className="flex flex-col gap-4 border-b border-border px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between md:px-8 md:py-6">
       <div className="min-w-0">
         {backHref && (
           <Link
