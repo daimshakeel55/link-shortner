@@ -135,13 +135,6 @@ export async function countPeriodClicksFromDb(
 }
 
 export function getDateRangeFilter(period: "daily" | "weekly" | "monthly"): Date {
-  const now = new Date();
-  if (period === "daily") {
-    now.setDate(now.getDate() - 30);
-  } else if (period === "weekly") {
-    now.setDate(now.getDate() - 90);
-  } else {
-    now.setMonth(now.getMonth() - 12);
-  }
-  return now;
+  const days = period === "daily" ? 1 : period === "weekly" ? 7 : 30;
+  return new Date(Date.now() - days * 86400000);
 }

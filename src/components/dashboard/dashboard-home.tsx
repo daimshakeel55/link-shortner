@@ -4,6 +4,7 @@ import styles from "./dashboard-motion.module.css";
 import { Suspense, use } from "react";
 import type { DashboardStats } from "@/hooks/use-links";
 import { Link2 } from "lucide-react";
+import { AnalyticsContent } from "@/components/analytics/analytics-dashboard";
 import { LinkTable } from "@/components/links/link-table";
 import { ShortenWidget } from "@/components/links/shorten-widget";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -46,8 +47,10 @@ export function DashboardHome({ userName, initialStats }: DashboardHomeProps) {
         <LiveStats initialStats={initialStats} />
       </Suspense>
 
+      <AnalyticsContent />
+
       <div>
-        <h2 data-enter="third" className="mb-5 text-lg font-semibold">Your links</h2>
+        <h2 data-enter="third" className="mb-5 text-lg font-semibold">Recent links</h2>
         {isLoading ? (
           <div className="space-y-2">
             {Array.from({ length: 3 }).map((_, i) => (
@@ -84,13 +87,13 @@ function StatCards({ stats, isError }: { stats?: DashboardStats; isError?: boole
           <p className="mt-2 text-3xl font-semibold">{stats?.totalLinks ?? pending}</p>
         </div>
         <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-6">
-          <p className="text-sm text-muted-foreground">Views</p>
+          <p className="text-sm text-muted-foreground">All-time views</p>
           <p className="mt-2 text-3xl font-semibold">
             {stats?.totalViews.toLocaleString() ?? pending}
           </p>
         </div>
         <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-6">
-          <p className="text-sm text-muted-foreground">Visitors</p>
+          <p className="text-sm text-muted-foreground">All-time visitors</p>
           <p className="mt-2 text-3xl font-semibold">
             {stats?.uniqueVisitors.toLocaleString() ?? pending}
           </p>

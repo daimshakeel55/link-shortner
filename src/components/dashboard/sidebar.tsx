@@ -6,7 +6,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  BarChart3,
   ChevronLeft,
   Wallet,
   LayoutDashboard,
@@ -57,9 +56,8 @@ function WinterHat() {
 }
 
 const navItems = [
-  { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/dashboard/links", label: "Links", icon: Link2 },
-  { href: "/dashboard/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/dashboard/earnings", label: "Earnings", icon: Wallet, ownerOnly: true },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];

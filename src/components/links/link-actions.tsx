@@ -4,7 +4,8 @@ import { useState } from "react";
 import { ExternalLink, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { CopyButton } from "@/components/shared/copy-button";
-import { LinkButton } from "@/components/shared/link-button";
+import { LinkForm } from "./link-form";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useDeleteLink } from "@/hooks/use-links";
 import {
@@ -21,10 +22,12 @@ import {
 interface Props {
   id: string;
   shortUrl: string;
-  destination?: string;
+  destination: string;
+  active: boolean;
 }
 
-export function LinkActions({ id, shortUrl, destination }: Props) {
+export function LinkActions({ id, shortUrl, destination, active }: Props) {
+  const [editing, setEditing] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const size = "size-10";
   const url = destination && /^https?:\/\//i.test(destination) ? destination : shortUrl;
@@ -48,9 +51,18 @@ export function LinkActions({ id, shortUrl, destination }: Props) {
         className="inline-flex size-10 items-center justify-center rounded-lg transition-colors hover:bg-accent hover:text-foreground">
         <ExternalLink className="size-4" />
       </a>
-      <LinkButton href={`/dashboard/links/${id}`} prefetch={false} variant="ghost" size="icon" className={size} title="Edit link" aria-label="Edit link">
+      <Button onClick={() => setEditing(true)} variant="ghost" size="icon" className={size} title="Edit link" aria-label="Edit link">
         <Pencil className="size-4" />
-      </LinkButton>
+      </Button>
+      {editing && (
+        <Dialog open={editing} onOpenChange={setEditing}>
+          <DialogContent className="sm:max-w-xl">
+            <DialogHeader><DialogTitle>Edit link</DialogTitle></DialogHeader>
+            <LinkForm mode="edit" link={{ id, original_url: destination, is_active: active }}
+              onClose={() => setEditing(false)} />
+          </DialogContent>
+        </Dialog>
+      )}
       <Button variant="ghost" size="icon" className={size + " hover:text-destructive"} title="Delete link" aria-label="Delete link" disabled={deleteLink.isPending} onClick={() => setDeleteId(id)}>
         <Trash2 className="size-4" />
       </Button>

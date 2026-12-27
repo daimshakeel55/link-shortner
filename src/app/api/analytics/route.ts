@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth/session";
 import { getDatabaseClient } from "@/lib/supabase/database";
 import {
-  countPeriodClicksFromDb,
   countUniqueVisitorsFromDb,
   getDateRangeFilter,
 } from "@/lib/analytics";
@@ -64,21 +63,29 @@ export async function GET(request: Request) {
 
   const since = getDateRangeFilter(period).toISOString();
 
-  const { data: userLinks } = await supabase
+  let query = supabase
     .from("links")
-    .select("id, slug, title, original_url, click_count, created_at, expires_at, is_active")
+    .select("id, slug, title, original_url, click_count, created_at, expires_at, is_active, click_events(count)")
     .eq("user_id", session.id)
-    .order("click_count", { ascending: false });
+    .gte("click_events.created_at", since)
+    .order("created_at", { ascending: false });
+  if (linkId) query = query.eq("id", linkId);
+  const { data: userLinks, error } = await query;
+  if (error) return NextResponse.json({ error: "Unable to load views" }, { status: 503 });
 
   const allLinks = userLinks ?? [];
-  const topLinks = allLinks.slice(0, 10);
-  const linkIds = linkId ? [linkId] : allLinks.map((l) => l.id);
   const allTimeClicks = allLinks.reduce((sum, l) => sum + l.click_count, 0);
+  const ranked = allLinks.map(({ click_events, ...link }) => ({
+    ...link, click_count: Number(click_events[0]?.count ?? 0),
+  })).filter(link => link.click_count > 0).sort((a,b) => b.click_count - a.click_count);
+  const topLinks = ranked.slice(0, 5);
+  const totalClicks = ranked.reduce((sum, link) => sum + link.click_count, 0);
+  const linkIds = ranked.map(link => link.id);
 
   if (linkIds.length === 0) {
     return NextResponse.json({
       totalClicks: 0,
-      allTimeClicks: 0,
+      allTimeClicks,
       uniqueVisitors: 0,
       timeSeries: [],
       countries: [],
@@ -92,10 +99,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const [totalClicks, uniqueVisitors] = await Promise.all([
-      countPeriodClicksFromDb(supabase, linkIds, since),
-      countUniqueVisitorsFromDb(supabase, linkIds, since),
-    ]);
+    const uniqueVisitors = await countUniqueVisitorsFromDb(supabase, linkIds, since);
 
     return NextResponse.json({
       totalClicks,

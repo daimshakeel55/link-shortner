@@ -127,7 +127,13 @@ export interface Database {
           referrer?: string | null;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [{
+          foreignKeyName: "click_events_link_id_fkey";
+          columns: ["link_id"];
+          isOneToOne: false;
+          referencedRelation: "links";
+          referencedColumns: ["id"];
+        }];
       };
       api_keys: {
         Row: {

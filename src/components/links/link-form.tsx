@@ -18,11 +18,12 @@ import { useCreateLink, useUpdateLink } from "@/hooks/use-links";
 import type { Link } from "@/types/database";
 
 interface LinkFormProps {
-  link?: Link;
+  link?: Pick<Link, "id" | "original_url" | "is_active">;
+  onClose?: () => void;
   mode?: "create" | "edit";
 }
 
-export function LinkForm({ link, mode = "create" }: LinkFormProps) {
+export function LinkForm({ link, onClose, mode = "create" }: LinkFormProps) {
   const router = useRouter();
   const createLink = useCreateLink();
   const updateLink = useUpdateLink();
@@ -54,6 +55,7 @@ export function LinkForm({ link, mode = "create" }: LinkFormProps) {
         await createLink.mutateAsync(data);
         toast.success("Link created");
       }
+      if (onClose) return onClose();
       router.push("/dashboard");
       router.refresh();
     } catch (error) {
@@ -64,7 +66,7 @@ export function LinkForm({ link, mode = "create" }: LinkFormProps) {
   }
 
   return (
-    <div className="glow-card p-6 md:p-8">
+    <div className={onClose ? undefined : "glow-card p-6 md:p-8"}>
       <form data-sequence="" onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         <div className="space-y-2">
           <Label htmlFor="originalUrl">Paste your long URL</Label>
@@ -109,7 +111,7 @@ export function LinkForm({ link, mode = "create" }: LinkFormProps) {
               </>
             )}
           </Button>
-          <Button type="button" variant="outline" className="w-full sm:w-auto" onClick={() => router.back()}>
+          <Button type="button" variant="outline" className="w-full sm:w-auto" onClick={() => onClose ? onClose() : router.back()}>
             Cancel
           </Button>
         </div>

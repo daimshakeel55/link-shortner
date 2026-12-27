@@ -5,7 +5,7 @@ import type { Link } from "@/types";
 import { getShortUrl } from "@/lib/slug";
 import { LinkActions } from "./link-actions";
 
-type Row = Pick<Link, "id" | "slug" | "original_url" | "created_at" | "click_count"> & { shortUrl?: string };
+type Row = Pick<Link, "id" | "slug" | "original_url" | "created_at" | "click_count" | "is_active"> & { shortUrl?: string };
 interface Props {
   links: Row[];
   ranked?: boolean;
@@ -45,7 +45,7 @@ export function LinkTable({ links, ranked }: Props) {
                 <td className="hidden px-6 text-sm text-muted-foreground @3xl:table-cell">{created}</td>
                 <td className="col-span-2 px-2 pb-3 @3xl:pr-4 @3xl:pb-0">
                   <div className="flex items-center justify-end">
-                    <LinkActions id={link.id} shortUrl={shortUrl} destination={link.original_url} />
+                    <LinkActions id={link.id} shortUrl={shortUrl} destination={link.original_url} active={link.is_active} />
                   </div>
                 </td>
               </tr>
