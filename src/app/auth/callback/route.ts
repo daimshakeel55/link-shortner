@@ -1,3 +1,4 @@
+import { hasAccess } from "@/lib/auth/access";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
@@ -19,7 +20,7 @@ export async function GET(request: Request) {
     );
   }
 
-  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  const { data, error } = await supabase.auth.exchangeCodeForSession(code);
 
   if (error) {
     console.error("[GET /auth/callback] exchangeCodeForSession failed:", error);
@@ -29,6 +30,11 @@ export async function GET(request: Request) {
         origin
       )
     );
+  }
+
+  if (!hasAccess(data.user)) {
+    await supabase.auth.signOut({ scope: "local" });
+    return NextResponse.redirect(new URL("/login?error=access_denied", origin));
   }
 
   const destination =

@@ -166,7 +166,7 @@ export async function POST(request: Request) {
 
     if (!hasAccess(data.user)) {
       await supabase.auth.signOut({ scope: "local" });
-      return NextResponse.json({ error: "An invitation is required." }, { status: 403 });
+      return NextResponse.json({ error: "Access denied." }, { status: 403 });
     }
 
     if (!data.session) {
