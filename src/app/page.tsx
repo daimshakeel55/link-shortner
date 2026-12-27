@@ -1,4 +1,4 @@
-import { LinkDemo } from "@/components/landing/link-demo";
+import { ShortenWidget } from "@/components/links/shorten-widget";
 import { PointerGlow } from "@/components/shared/pointer-glow";
 import { AuthHashErrorHandler } from "@/components/auth/auth-hash-error-handler";
 import { Suspense } from "react";
@@ -36,7 +36,9 @@ export default function HomePage() {
             <AccountButton />
           </Suspense>
         </div>
-        <LinkDemo />
+        <div className="mt-12 w-full max-w-[1200px] text-left">
+          <ShortenWidget />
+        </div>
       </section>
     </main>
   );
