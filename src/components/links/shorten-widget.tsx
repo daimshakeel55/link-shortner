@@ -13,7 +13,6 @@ import type { LinkWithShortUrl } from "@/types";
 
 export function ShortenWidget() {
   const [url, setUrl] = useState("");
-  const [customSlug, setCustomSlug] = useState("");
   const [createdLink, setCreatedLink] = useState<LinkWithShortUrl | null>(null);
   const createLink = useCreateLink();
 
@@ -33,12 +32,10 @@ export function ShortenWidget() {
     try {
       const link = await createLink.mutateAsync({
         originalUrl: formattedUrl,
-        slug: customSlug.trim() || undefined,
         isActive: true,
       });
       setCreatedLink(link);
       setUrl("");
-      setCustomSlug("");
       toast.success("Link created!");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to create link");
@@ -79,12 +76,6 @@ export function ShortenWidget() {
                 className="h-12 border-primary/20 bg-background/50 pl-10 transition-all focus:border-primary/50 focus:shadow-[0_0_20px_rgba(59,130,246,0.2)]"
               />
             </div>
-            <Input
-              value={customSlug}
-              onChange={(e) => setCustomSlug(e.target.value)}
-              placeholder="custom-slug (optional)"
-              className="h-12 border-primary/20 bg-background/50 sm:w-48"
-            />
             <Button
               type="submit"
               size="lg"
