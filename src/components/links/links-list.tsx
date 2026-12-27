@@ -42,12 +42,7 @@ export function LinksPageContent() {
       <DashboardHeader
         title="Links"
         description="Manage and track all your short links"
-      >
-        <LinkButton href="/dashboard/links/new" className="w-full sm:w-auto">
-          <Plus className="mr-2 size-4" />
-          Create Link
-        </LinkButton>
-      </DashboardHeader>
+      />
 
       <div className="mx-auto max-w-7xl space-y-6 p-4 sm:p-6 md:p-8 xl:p-10">
         <div data-enter="second" className="flex flex-col gap-4 sm:flex-row">
