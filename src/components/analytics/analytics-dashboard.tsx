@@ -7,6 +7,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { useAnalytics } from "@/hooks/use-links";
 
+const viewLabels = {
+  today: "Today’s views",
+  week: "Views in the last 7 days",
+  thisMonth: "This month’s views",
+  lastMonth: "Last month’s views",
+  threeMonths: "Views in the last 3 months",
+};
+
 const ranges = [
   ["today", "Today"], ["week", "Week"], ["thisMonth", "This month"],
   ["lastMonth", "Last month"], ["threeMonths", "3 months"],
@@ -30,7 +38,7 @@ export function AnalyticsContent({ showEarnings = false }: { showEarnings?: bool
       </div>
 
         <div className="flex-1 rounded-xl border border-border/60 bg-card/50 p-4 sm:p-6" aria-live="polite">
-        <h2 className="text-sm text-muted-foreground">Views across all links</h2>
+        <h2 className="text-sm text-muted-foreground">{viewLabels[period]}</h2>
         <div className="mt-2 text-3xl font-semibold tabular-nums">
           {data ? data.totalClicks.toLocaleString() : isError ? "—" : <Skeleton className="h-9 w-24" />}
         </div>
@@ -79,12 +87,9 @@ function EarningsSummary() {
       const { daily }: { daily: { date: string; revenue: number }[] } = await response.json();
       const row = daily.find(item => item.date === day);
       if (!row || daily.length !== 7) throw new Error("Report pending");
-      return { today: row.revenue, week: daily.reduce((sum, item) => sum + item.revenue, 0), start: daily[6].date };
+      return { today: row.revenue, week: daily.reduce((sum, item) => sum + item.revenue, 0) };
     },
     refetchInterval: 300000, staleTime: 60000, retry: 1, gcTime: 0,
-  });
-  const format = (date: string) => new Date(date).toLocaleDateString("en-US", {
-    month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
   });
   return (
     <div className="flex flex-col gap-5 lg:w-1/4 lg:min-w-64">
@@ -100,9 +105,6 @@ function EarningsSummary() {
 
       <div className="flex-1 rounded-xl border border-border/60 bg-card/50 p-4 text-right sm:p-6" aria-live="polite">
         <h2 className="text-sm text-muted-foreground">{period === "today" ? "Today’s earnings" : "Last 7 days’ earnings"}</h2>
-        <div className="mt-1 text-sm text-muted-foreground">
-          {day && (period === "today" ? format(day) : data && format(data.start) + " – " + format(day))}
-        </div>
         <div className="mt-2 text-2xl font-semibold tabular-nums text-blue-400 sm:text-3xl">
           {isError ? "—" : !data ? <Skeleton className="h-9 w-20" /> : "$" + data[period].toFixed(2)}
         </div>

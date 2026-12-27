@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronLeft,
-  Wallet,
   LayoutDashboard,
   Link2,
   LogOut,
@@ -58,11 +57,10 @@ function WinterHat() {
 const navItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/dashboard/links", label: "Links", icon: Link2 },
-  { href: "/dashboard/earnings", label: "Earnings", icon: Wallet, ownerOnly: true },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];
 
-export function DashboardSidebar({ showEarnings }: { showEarnings: boolean }) {
+export function DashboardSidebar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -101,7 +99,7 @@ export function DashboardSidebar({ showEarnings }: { showEarnings: boolean }) {
       </Link>
       <ScrollArea className="flex-1 px-3 py-4">
         <nav className={cn(styles.navigation, "space-y-1")}>
-          {navItems.filter(item => !item.ownerOnly || showEarnings).map((item) => {
+          {navItems.map((item) => {
             const isActive =
               item.href === "/dashboard"
                 ? pathname === "/dashboard"

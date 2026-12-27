@@ -43,7 +43,7 @@ export default async function DashboardLayout({
     return (
       <div className="flex min-h-screen">
         <WinterSnow />
-        <DashboardSidebar showEarnings={!session.isDemo && session.id === process.env.SHARKVAULT_OWNER_ID} />
+        <DashboardSidebar />
         <GlowBackground>
           <main className="min-h-screen flex-1 overflow-x-hidden overflow-y-auto pt-14 md:pt-0">
             {children}
