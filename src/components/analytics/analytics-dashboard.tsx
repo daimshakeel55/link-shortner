@@ -94,8 +94,8 @@ function EarningsSummary() {
   });
   return (
     <div className="flex flex-col gap-5 lg:w-1/4 lg:min-w-64">
-      <h2 className="text-lg font-semibold lg:text-right">Earnings</h2>
-      <div className="flex lg:self-end w-fit max-w-full flex-wrap justify-center gap-0.5 rounded-3xl border border-border bg-card/60 p-1 sm:rounded-full"
+      <h2 className="text-lg font-semibold text-left">Earnings</h2>
+      <div className="flex self-start w-fit max-w-full flex-wrap justify-center gap-0.5 rounded-3xl border border-border bg-card/60 p-1 sm:rounded-full"
         role="group" aria-label="Adsterra earnings period">
         {ranges.map(([key, label]) => (
           <button key={key} type="button" aria-pressed={period === key} onClick={() => setPeriod(key)}
