@@ -1,3 +1,4 @@
+import { LinkDemo } from "@/components/landing/link-demo";
 import { PointerGlow } from "@/components/shared/pointer-glow";
 import { AuthHashErrorHandler } from "@/components/auth/auth-hash-error-handler";
 import { Suspense } from "react";
@@ -24,7 +25,7 @@ export default function HomePage() {
       <AuthHashErrorHandler />
       <JsonLd />
       <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,#102952,transparent_65%)]" />
-      <section className="relative flex flex-col items-center">
+      <section className="relative flex w-full min-w-0 flex-col items-center">
         <Logo />
         <h1 className="mt-8 text-[clamp(2.7rem,7vw,6rem)] leading-[1.06] font-semibold tracking-[-0.06em]">
           Link{" "}
@@ -35,6 +36,7 @@ export default function HomePage() {
             <AccountButton />
           </Suspense>
         </div>
+        <LinkDemo />
       </section>
     </main>
   );
