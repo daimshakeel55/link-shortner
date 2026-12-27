@@ -1,6 +1,5 @@
 "use client";
 
-import { Earnings } from "./earnings";
 import { Suspense, use } from "react";
 import type { DashboardStats } from "@/hooks/use-links";
 import { Link2, Trash2 } from "lucide-react";
@@ -14,12 +13,11 @@ import { useDashboardStats, useDeleteLink, useLinks } from "@/hooks/use-links";
 import { getShortUrl } from "@/lib/slug";
 
 interface DashboardHomeProps {
-  showEarnings: boolean;
   userName?: string;
   initialStats: Promise<DashboardStats | null>;
 }
 
-export function DashboardHome({ userName, initialStats, showEarnings }: DashboardHomeProps) {
+export function DashboardHome({ userName, initialStats }: DashboardHomeProps) {
   const { data, isLoading, refetch } = useLinks({ page: 1 }, { refetchInterval: 10_000 });
   const deleteLink = useDeleteLink();
 
@@ -60,8 +58,6 @@ export function DashboardHome({ userName, initialStats, showEarnings }: Dashboar
       <Suspense fallback={<StatCards />}>
         <LiveStats initialStats={initialStats} />
       </Suspense>
-
-      {showEarnings && <Earnings />}
 
       <div>
         <h2 className="mb-4 text-base font-medium">Your links</h2>

@@ -9,7 +9,7 @@ export default async function DashboardPage() {
     if (!session) return null;
     const initialStats = getDashboardStats(session).catch(() => null);
     return (
-      <DashboardHome showEarnings={session.id === process.env.SHARKVAULT_OWNER_ID} initialStats={initialStats} userName={session?.fullName ?? session?.email} />
+      <DashboardHome initialStats={initialStats} userName={session?.fullName ?? session?.email} />
     );
   } catch (error) {
     console.error("Dashboard page failed:", error);

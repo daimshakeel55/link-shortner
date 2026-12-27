@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   BarChart3,
   ChevronLeft,
+  Wallet,
   LayoutDashboard,
   Link2,
   LogOut,
@@ -26,10 +27,11 @@ const navItems = [
   { href: "/dashboard/links/new", label: "Create", icon: Plus },
   { href: "/dashboard/links", label: "Links", icon: Link2 },
   { href: "/dashboard/analytics", label: "Analytics", icon: BarChart3 },
+  { href: "/dashboard/earnings", label: "Earnings", icon: Wallet, ownerOnly: true },
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];
 
-export function DashboardSidebar() {
+export function DashboardSidebar({ showEarnings }: { showEarnings: boolean }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -58,7 +60,7 @@ export function DashboardSidebar() {
       <Separator />
       <ScrollArea className="flex-1 px-3 py-4">
         <nav className="space-y-1">
-          {navItems.map((item) => {
+          {navItems.filter(item => !item.ownerOnly || showEarnings).map((item) => {
             const isActive =
               item.href === "/dashboard"
                 ? pathname === "/dashboard"
