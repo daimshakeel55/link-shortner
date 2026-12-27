@@ -9,7 +9,7 @@ export default async function EarningsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl p-4 sm:p-6 md:p-8">
+    <div className="mx-auto max-w-7xl p-4 sm:p-6 md:p-8 xl:p-10">
       <Earnings />
     </div>
   );

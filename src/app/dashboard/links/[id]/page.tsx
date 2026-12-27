@@ -49,8 +49,8 @@ export default async function EditLinkPage({
           description="Update your short link"
           backHref="/dashboard/links"
         />
-        <div className="p-6 md:p-8">
-          <div className="mx-auto max-w-xl">
+        <div className="p-6 md:p-8 xl:p-10">
+          <div className="mx-auto max-w-2xl">
             <LinkForm link={link} mode="edit" />
           </div>
         </div>
@@ -68,8 +68,8 @@ export default async function EditLinkPage({
         description="Update your short link"
         backHref="/dashboard/links"
       />
-      <div className="p-6 md:p-8">
-        <div className="mx-auto max-w-xl">
+      <div className="p-6 md:p-8 xl:p-10">
+        <div className="mx-auto max-w-2xl">
           <LinkForm link={link} mode="edit" />
         </div>
       </div>

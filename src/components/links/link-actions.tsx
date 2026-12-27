@@ -27,7 +27,7 @@ interface Props {
 
 export function LinkActions({ id, shortUrl, destination, onQr }: Props) {
   const [deleteId, setDeleteId] = useState<string | null>(null);
-  const size = "size-10 sm:size-9";
+  const size = "size-10";
   const url = destination && /^https?:\/\//i.test(destination) ? destination : shortUrl;
   const deleteLink = useDeleteLink();
 
@@ -46,7 +46,7 @@ export function LinkActions({ id, shortUrl, destination, onQr }: Props) {
     <div role="group" aria-label={shortUrl} className="flex shrink-0 items-center text-muted-foreground">
       <span title="Copy short link"><CopyButton value={shortUrl} className={size} /></span>
       <a href={url} target="_blank" rel="noopener noreferrer" aria-label="Open destination" title="Open destination"
-        className="inline-flex size-10 items-center justify-center rounded-lg transition-colors hover:bg-accent hover:text-foreground sm:size-9">
+        className="inline-flex size-10 items-center justify-center rounded-lg transition-colors hover:bg-accent hover:text-foreground">
         <ExternalLink className="size-4" />
       </a>
       <LinkButton href={`/dashboard/links/${id}`} prefetch={false} variant="ghost" size="icon" className={size} title="Edit link" aria-label="Edit link">

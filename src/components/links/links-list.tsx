@@ -56,7 +56,7 @@ export function LinksPageContent() {
         </LinkButton>
       </DashboardHeader>
 
-      <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6 md:p-8">
+      <div className="mx-auto max-w-7xl space-y-6 p-4 sm:p-6 md:p-8 xl:p-10">
         <div data-enter="second" className="flex flex-col gap-4 sm:flex-row">
           <div className="relative flex-1">
             <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />

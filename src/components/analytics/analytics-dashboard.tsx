@@ -10,7 +10,7 @@ import type { AnalyticsPeriod } from "@/types";
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-5">
+    <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-6">
       <p className="text-sm text-muted-foreground">{label}</p>
       <p className="mt-2 text-3xl font-semibold">{value.toLocaleString()}</p>
     </div>
@@ -35,7 +35,7 @@ export function AnalyticsContent() {
         </div>
       </DashboardHeader>
 
-      <div className="mx-auto max-w-5xl space-y-8 p-4 sm:p-6 md:p-8">
+      <div className="mx-auto max-w-7xl space-y-8 p-4 sm:p-6 md:p-8 xl:space-y-10 xl:p-10">
         {isLoading ? (
           <div className="space-y-4">
             <Skeleton className="h-24 rounded-xl" />
@@ -44,13 +44,13 @@ export function AnalyticsContent() {
           </div>
         ) : (
           <>
-            <div data-sequence="" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div data-sequence="" className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <Stat label="Total clicks" value={data?.totalClicks ?? 0} />
               <Stat label="Unique visitors" value={data?.uniqueVisitors ?? 0} />
             </div>
 
             <div data-enter="third" className="rounded-xl border border-border/60 bg-card/50 p-6">
-              <p className="mb-4 text-base font-medium">Top links</p>
+              <p className="mb-5 text-lg font-semibold">Top links</p>
               {data?.topLinks?.length > 0 ? (
                 <LinkTable links={data.topLinks} ranked />
               ) : (

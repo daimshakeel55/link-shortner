@@ -122,7 +122,7 @@ export function DashboardSidebar({ showEarnings }: { showEarnings: boolean }) {
                 onClick={() => setMobileOpen(false)}
                 className={cn(
                   styles.navItem,
-                  "smooth-hover flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm",
+                  "smooth-hover flex items-center gap-3 rounded-xl px-3 py-3 text-[15px]",
                   isActive
                     ? "nav-glow-active font-medium text-primary"
                     : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
@@ -211,7 +211,7 @@ export function DashboardHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <div data-enter="" className="flex flex-col gap-4 border-b border-border px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between md:px-8 md:py-6">
+    <div data-enter="" className="flex flex-col gap-4 border-b border-border px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between md:px-8 md:py-7 xl:px-10">
       <div className="min-w-0">
         {backHref && (
           <Link
@@ -224,7 +224,7 @@ export function DashboardHeader({
         )}
         <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h1>
         {description && (
-          <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+          <p className="mt-1.5 text-[15px] text-muted-foreground">{description}</p>
         )}
       </div>
       {children && (
