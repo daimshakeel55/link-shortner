@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Script from "next/script";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -21,40 +21,6 @@ function displayDestination(url: string): string {
   } catch {
     return url.replace(/^https?:\/\//i, "");
   }
-}
-
-function BannerAd() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    (window as unknown as { atOptions: Record<string, unknown> }).atOptions = {
-      key: "24bad21b4aef70d3dce21986be02ee00",
-      format: "iframe",
-      height: 90,
-      width: 728,
-      params: {},
-    };
-
-    const script = document.createElement("script");
-    script.src = "https://bicea.org/22/24bad21b4aef70d3dce21986be02ee00";
-    script.async = true;
-    container.appendChild(script);
-
-    return () => {
-      script.remove();
-      container.replaceChildren();
-    };
-  }, []);
-
-  return (
-    <div
-      ref={containerRef}
-      className="mx-auto flex w-full max-w-[728px] items-center justify-center overflow-x-auto"
-    />
-  );
 }
 
 const COUNTDOWN_SECONDS = 5;
@@ -94,6 +60,11 @@ export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
         strategy="afterInteractive"
         data-cfasync="false"
       />
+      <Script
+        data-cfasync="false"
+        src="https://bicea.org/14/327c4b99b81b6500e38fb43566e17537"
+        strategy="afterInteractive"
+      />
       <header className="border-b border-border/60 px-6 py-4">
         <Logo />
       </header>
@@ -122,8 +93,6 @@ export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
 
           <p className="mt-4 text-center text-sm text-muted-foreground">{statusText}</p>
         </div>
-
-        <BannerAd />
       </main>
     </div>
   );
