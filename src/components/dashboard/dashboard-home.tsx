@@ -59,11 +59,11 @@ function StatCards({ stats, isError }: { stats?: DashboardStats; isError?: boole
   const pending = isError ? "—" : <Skeleton className="inline-block h-7 w-16 align-middle" />;
   return (
       <div className={`${styles.stats} grid grid-cols-1 gap-5 sm:grid-cols-2`}>
-        <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-6">
+        <div data-dashboard-card="" className="rounded-xl border border-border/60 bg-card/50 px-6 py-6">
           <p className="text-sm text-muted-foreground">Total Links</p>
           <p className="mt-2 text-3xl font-semibold">{stats?.totalLinks ?? pending}</p>
         </div>
-        <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-6">
+        <div data-dashboard-card="" className="rounded-xl border border-border/60 bg-card/50 px-6 py-6">
           <p className="text-sm text-muted-foreground">Total Views</p>
           <p className="mt-2 text-3xl font-semibold">
             {stats?.totalViews.toLocaleString() ?? pending}

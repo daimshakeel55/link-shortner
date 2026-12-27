@@ -1,3 +1,4 @@
+import { PointerGlow } from "@/components/shared/pointer-glow";
 import { Navbar } from "@/components/landing/navbar";
 import { AuthHashErrorHandler } from "@/components/auth/auth-hash-error-handler";
 import { Hero } from "@/components/landing/hero";
@@ -15,6 +16,7 @@ export const dynamic = "force-dynamic";
 export default function HomePage() {
   return (
     <main className="mesh-bg min-h-screen">
+      <PointerGlow />
       <AuthHashErrorHandler />
       <JsonLd />
       <Navbar />
