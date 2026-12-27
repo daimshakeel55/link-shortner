@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./dashboard-motion.module.css";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -75,8 +76,10 @@ export function DashboardSidebar({ showEarnings }: { showEarnings: boolean }) {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 onClick={() => setMobileOpen(false)}
                 className={cn(
+                  styles.navItem,
                   "smooth-hover flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm",
                   isActive
                     ? "nav-glow-active font-medium text-primary"

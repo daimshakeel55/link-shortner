@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./dashboard-motion.module.css";
 import { Suspense, use } from "react";
 import type { DashboardStats } from "@/hooks/use-links";
 import { Link2, Trash2 } from "lucide-react";
@@ -75,7 +76,7 @@ export function DashboardHome({ userName, initialStats }: DashboardHomeProps) {
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-border/60 rounded-xl border border-border/60">
+          <div className={`${styles.rows} divide-y divide-border/60 rounded-xl border border-border/60`}>
             {links.map((link) => (
               <div
                 key={link.id}
@@ -130,7 +131,7 @@ function LiveStats({ initialStats }: Pick<DashboardHomeProps, "initialStats">) {
 function StatCards({ stats, isError }: { stats?: DashboardStats; isError?: boolean }) {
   const pending = isError ? "—" : <Skeleton className="inline-block h-7 w-16 align-middle" />;
   return (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className={`${styles.stats} grid grid-cols-1 gap-4 sm:grid-cols-3`}>
         <div className="rounded-xl border border-border/60 bg-card/50 px-6 py-5">
           <p className="text-sm text-muted-foreground">Links</p>
           <p className="mt-2 text-3xl font-semibold">{stats?.totalLinks ?? pending}</p>

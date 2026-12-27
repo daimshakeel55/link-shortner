@@ -1,0 +1,65 @@
+@keyframes arrive {
+  from { opacity: 0.45; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes highlight {
+  from { opacity: 0; transform: scaleY(0.25); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    animation: arrive 260ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .stats > div {
+    animation: arrive 320ms cubic-bezier(.22, 1, .36, 1) backwards;
+    transition: transform 200ms ease-out, border-color 200ms, box-shadow 200ms;
+  }
+
+  .stats > div:nth-child(2) { animation-delay: 45ms; }
+  .stats > div:nth-child(3) { animation-delay: 90ms; }
+
+  .rows > div, .page tbody tr {
+    transition: background-color 160ms ease-out;
+  }
+
+  .rows > div { animation: arrive 220ms ease-out; }
+
+  .page button:enabled {
+    transition: scale 150ms ease-out, background-color 180ms, color 180ms,
+      border-color 180ms, box-shadow 180ms, transform 180ms;
+  }
+
+  .page button:enabled:active { scale: 0.97; }
+
+  .navItem { position: relative; }
+  .navItem svg { transition: translate 180ms ease-out; }
+
+  .navItem[aria-current]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 25%;
+    height: 50%;
+    width: 3px;
+    border-radius: 4px;
+    background: #60a5fa;
+    animation: highlight 240ms ease-out;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .stats > div:hover {
+    transform: translateY(-3px);
+    border-color: rgb(96 165 250 / 36%);
+    box-shadow: 0 8px 24px rgb(29 78 216 / 10%);
+  }
+
+  .rows > div:hover, .page tbody tr:hover {
+    background-color: rgb(59 130 246 / 6%);
+  }
+
+  .navItem:hover svg { translate: 2px 0; }
+}
