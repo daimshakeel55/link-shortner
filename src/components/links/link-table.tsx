@@ -34,15 +34,15 @@ export function LinkTable({ links, ranked }: Props) {
             return (
               <tr key={link.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-t border-border/60 @3xl:table-row">
                 <td className="min-w-0 py-4 pl-4 pr-1 @3xl:py-6 @3xl:pl-6">
-                  <div title={shortUrl} className="truncate text-lg font-semibold @3xl:text-xl">
+                  <div title={shortUrl} className="truncate text-base font-semibold">
                     {ranked && <span className="mr-2 text-base text-muted-foreground">{index + 1}.</span>}
                     {shortUrl}
                   </div>
                   <div className="mt-1.5 truncate text-sm text-muted-foreground" title={link.original_url}>{link.original_url}</div>
                   <div className="mt-2 text-base text-muted-foreground @3xl:hidden">Created {created}</div>
                 </td>
-                <td className="px-4 text-right text-lg @3xl:text-xl font-semibold tabular-nums">{link.click_count.toLocaleString("en-US")}</td>
-                <td className="hidden px-6 text-lg whitespace-nowrap text-foreground/85 @3xl:table-cell">{created}</td>
+                <td className="px-4 text-right text-base font-semibold tabular-nums">{link.click_count.toLocaleString("en-US")}</td>
+                <td className="hidden px-6 text-base whitespace-nowrap text-foreground/85 @3xl:table-cell">{created}</td>
                 <td className="col-span-2 px-2 pb-3 @3xl:pr-4 @3xl:pb-0">
                   <div className="flex items-center justify-end">
                     <LinkActions id={link.id} shortUrl={shortUrl} destination={link.original_url} active={link.is_active} />
