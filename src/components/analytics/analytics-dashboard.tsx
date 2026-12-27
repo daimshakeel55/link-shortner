@@ -27,6 +27,7 @@ export function AnalyticsContent({ showEarnings = false }: { showEarnings?: bool
     <section id="top-links" className="space-y-5 scroll-mt-20">
       <div className="flex flex-col gap-5 lg:flex-row">
         <div className="flex min-w-0 flex-1 flex-col gap-5">
+          <h2 className="text-lg font-semibold">Views</h2>
       <div className="flex w-fit max-w-full flex-wrap justify-center gap-0.5 rounded-3xl border border-border bg-card/60 p-1 sm:rounded-full"
         role="group" aria-label="Reporting period">
         {ranges.map(([key, label]) => (
@@ -38,7 +39,7 @@ export function AnalyticsContent({ showEarnings = false }: { showEarnings?: bool
       </div>
 
         <div className="flex-1 rounded-xl border border-border/60 bg-card/50 p-4 sm:p-6" aria-live="polite">
-        <h2 className="text-sm text-muted-foreground">{viewLabels[period]}</h2>
+        <h3 className="text-sm text-muted-foreground">{viewLabels[period]}</h3>
         <div className="mt-2 text-3xl font-semibold tabular-nums">
           {data ? data.totalClicks.toLocaleString() : isError ? "—" : <Skeleton className="h-9 w-24" />}
         </div>
@@ -93,6 +94,7 @@ function EarningsSummary() {
   });
   return (
     <div className="flex flex-col gap-5 lg:w-1/4 lg:min-w-64">
+      <h2 className="text-lg font-semibold lg:text-right">Earnings</h2>
       <div className="flex lg:self-end w-fit max-w-full flex-wrap justify-center gap-0.5 rounded-3xl border border-border bg-card/60 p-1 sm:rounded-full"
         role="group" aria-label="Adsterra earnings period">
         {ranges.map(([key, label]) => (
@@ -104,7 +106,7 @@ function EarningsSummary() {
       </div>
 
       <div className="flex-1 rounded-xl border border-border/60 bg-card/50 p-4 text-left sm:p-6" aria-live="polite">
-        <h2 className="text-sm text-white">{period === "today" ? "Today’s earnings" : "Last 7 days’ earnings"}</h2>
+        <h3 className="text-sm text-white">{period === "today" ? "Today’s earnings" : "Last 7 days’ earnings"}</h3>
         <div className="mt-2 text-2xl font-semibold tabular-nums text-white sm:text-3xl">
           {isError ? "—" : !data ? <Skeleton className="h-9 w-20" /> : "$" + data[period].toFixed(2)}
         </div>

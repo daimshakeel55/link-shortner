@@ -37,9 +37,12 @@ export function DashboardHome({ showEarnings, userName, initialStats }: Dashboar
 
       <ShortenWidget />
 
-      <Suspense fallback={<StatCards />}>
+      <section className="space-y-5">
+        <h2 className="text-lg font-semibold">All-Time Stats</h2>
+        <Suspense fallback={<StatCards />}>
         <LiveStats initialStats={initialStats} />
-      </Suspense>
+        </Suspense>
+      </section>
 
       <AnalyticsContent showEarnings={showEarnings} />
     </div>
