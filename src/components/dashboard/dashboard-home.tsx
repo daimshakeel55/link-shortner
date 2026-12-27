@@ -9,11 +9,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useDashboardStats } from "@/hooks/use-links";
 
 interface DashboardHomeProps {
+  showEarnings?: boolean;
   userName?: string;
   initialStats: Promise<DashboardStats | null>;
 }
 
-export function DashboardHome({ userName, initialStats }: DashboardHomeProps) {
+export function DashboardHome({ showEarnings, userName, initialStats }: DashboardHomeProps) {
   return (
     <div className="mx-auto max-w-7xl space-y-8 p-4 sm:p-6 md:p-8 xl:space-y-10 xl:p-10">
       <div data-enter="">
@@ -40,7 +41,7 @@ export function DashboardHome({ userName, initialStats }: DashboardHomeProps) {
         <LiveStats initialStats={initialStats} />
       </Suspense>
 
-      <AnalyticsContent />
+      <AnalyticsContent showEarnings={showEarnings} />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { LinkTable } from "@/components/links/link-table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -11,7 +12,7 @@ const ranges = [
   ["lastMonth", "Last month"], ["threeMonths", "3 months"],
 ] as const;
 
-export function AnalyticsContent() {
+export function AnalyticsContent({ showEarnings = false }: { showEarnings?: boolean }) {
   const [period, setPeriod] = useState<(typeof ranges)[number][0]>("today");
   const { data, refetch, isError } = useAnalytics(period, undefined, true);
   return (
@@ -25,11 +26,14 @@ export function AnalyticsContent() {
           </button>
         ))}
       </div>
-      <div className="rounded-xl border border-border/60 bg-card/50 p-6" aria-live="polite">
+      <div className="flex items-center justify-between gap-2 rounded-xl border border-border/60 bg-card/50 p-4 sm:p-6" aria-live="polite">
+        <div>
         <h2 className="text-sm text-muted-foreground">Views across all links</h2>
         <div className="mt-2 text-3xl font-semibold tabular-nums">
           {data ? data.totalClicks.toLocaleString() : isError ? "—" : <Skeleton className="h-9 w-24" />}
         </div>
+        </div>
+        {showEarnings && <TodayEarnings />}
       </div>
       <h2 className="pt-4 text-lg font-semibold">Top Performing Links</h2>
       {isError && <div className="flex items-center gap-3 text-sm">Could not refresh views.
@@ -39,5 +43,51 @@ export function AnalyticsContent() {
         <p className="rounded-xl border border-border/60 p-6 text-sm text-muted-foreground">No views during this period.</p>
       ) : !isError && <Skeleton className="h-40 rounded-xl" />}
     </section>
+  );
+}
+
+
+function TodayEarnings() {
+  const [day, setDay] = useState("");
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    function sync() {
+      clearTimeout(timer);
+      const now = Date.now();
+      setDay(new Date(now).toISOString().slice(0, 10));
+      timer = setTimeout(sync, 86400000 - now % 86400000 + 50);
+    }
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  const { data, isError } = useQuery({
+    queryKey: ["private-earnings", "today", day],
+    enabled: !!day,
+    queryFn: async () => {
+      const response = await fetch("/api/earnings", { cache: "no-store" });
+      if (!response.ok) throw new Error("Report unavailable");
+      const { daily }: { daily: { date: string; revenue: number }[] } = await response.json();
+      const row = daily.find(item => item.date === day);
+      if (!row) throw new Error("Report pending");
+      return row.revenue;
+    },
+    refetchInterval: 300000, staleTime: 60000, retry: 1, gcTime: 0,
+  });
+  return (
+    <div className="shrink-0 text-right" aria-label="Today's Adsterra earnings">
+      <time dateTime={day} className="block text-sm text-muted-foreground">
+        {day && new Date(day).toLocaleDateString("en-US", {
+          month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+        })}
+      </time>
+      <div className="mt-2 text-2xl font-semibold tabular-nums text-blue-400 sm:text-3xl">
+        {isError ? "—" : data === undefined ? <Skeleton className="h-9 w-20" /> : "$" + data.toFixed(2)}
+      </div>
+    </div>
   );
 }
