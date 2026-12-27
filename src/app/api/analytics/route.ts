@@ -7,6 +7,24 @@ import {
 } from "@/lib/analytics";
 import { getDemoLinks } from "@/lib/demo-store";
 
+function dashboardRange(key: string, now = Date.now()) {
+  // Pakistan Standard Time (UTC+5). Use UTC arithmetic for month rollover.
+  const offset = 5 * 3600000;
+  const local = new Date(now + offset);
+  const year = local.getUTCFullYear();
+  const month = local.getUTCMonth();
+  const day = local.getUTCDate();
+  const start = (m: number, d = 1) => new Date(Date.UTC(year, m, d) - offset).toISOString();
+  switch (key) {
+    case "today": return { since: start(month, day) };
+    case "week": return { since: start(month, day - 6) };
+    case "thisMonth": return { since: start(month) };
+    case "lastMonth": return { since: start(month - 1), until: start(month) };
+    case "threeMonths": return { since: start(month - 2) };
+    default: return null;
+  }
+}
+
 export async function GET(request: Request) {
   const session = await getSessionUser(false);
 
@@ -61,7 +79,8 @@ export async function GET(request: Request) {
     );
   }
 
-  const since = getDateRangeFilter(period).toISOString();
+  const range = dashboardRange(period);
+  const since = range?.since ?? getDateRangeFilter(period).toISOString();
 
   let query = supabase
     .from("links")
@@ -69,6 +88,7 @@ export async function GET(request: Request) {
     .eq("user_id", session.id)
     .gte("click_events.created_at", since)
     .order("created_at", { ascending: false });
+  if (range?.until) query = query.lt("click_events.created_at", range.until);
   if (linkId) query = query.eq("id", linkId);
   const { data: userLinks, error } = await query;
   if (error) return NextResponse.json({ error: "Unable to load views" }, { status: 503 });

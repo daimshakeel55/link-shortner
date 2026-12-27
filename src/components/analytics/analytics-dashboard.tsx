@@ -5,42 +5,33 @@ import { LinkTable } from "@/components/links/link-table";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { useAnalytics } from "@/hooks/use-links";
-import type { AnalyticsPeriod } from "@/types";
 
-const ranges = [["daily", "1 Day"], ["weekly", "1 Week"], ["monthly", "1 Month"]] as const;
+const ranges = [
+  ["today", "Today"], ["week", "Week"], ["thisMonth", "This month"],
+  ["lastMonth", "Last month"], ["threeMonths", "3 months"],
+] as const;
 
 export function AnalyticsContent() {
-  const [period, setPeriod] = useState<AnalyticsPeriod>("daily");
-  const reports = {
-    daily: useAnalytics("daily", undefined, true),
-    weekly: useAnalytics("weekly", undefined, true),
-    monthly: useAnalytics("monthly", undefined, true),
-  };
-  const { data, refetch, isError } = reports[period];
+  const [period, setPeriod] = useState<(typeof ranges)[number][0]>("today");
+  const { data, refetch, isError } = useAnalytics(period, undefined, true);
   return (
     <section id="top-links" className="space-y-5 scroll-mt-20">
-      <h2 className="text-lg font-semibold">Views across all links</h2>
-      <div role="group" aria-label="Reporting period" className="grid grid-cols-3 gap-2 sm:gap-5">
-        {ranges.map(([key, label]) => {
-          const report = reports[key];
-          return (
-            <button key={key} type="button" aria-pressed={key === period}
-              onClick={() => setPeriod(key)}
-              className="cursor-pointer rounded-xl border border-border/60 bg-card/50 p-3 text-left transition-colors hover:border-primary/60 aria-pressed:border-primary aria-pressed:bg-primary/10 sm:p-6">
-              <span className="block text-sm text-muted-foreground">{label}</span>
-              <span className="mt-2 block text-lg font-semibold tabular-nums sm:text-3xl">
-                {report.data?.totalClicks.toLocaleString() ?? (report.isError ? "—" : "…")}
-              </span>
-            </button>
-          );
-        })}
+      <div className="flex w-fit max-w-full flex-wrap justify-center gap-0.5 rounded-3xl border border-border bg-card/60 p-1 sm:rounded-full"
+        role="group" aria-label="Reporting period">
+        {ranges.map(([key, label]) => (
+          <button key={key} type="button" aria-pressed={period === key} onClick={() => setPeriod(key)}
+            className="cursor-pointer rounded-full px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-primary aria-pressed:bg-white/10 aria-pressed:text-foreground sm:px-5 sm:text-sm">
+            {label}
+          </button>
+        ))}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-4">
-        <h2 className="text-lg font-semibold">Top Performing Links</h2>
-        <span className="text-sm text-muted-foreground">
-          {period === "daily" ? "Last 24 hours" : period === "weekly" ? "Last 7 days" : "Last 30 days"}
-        </span>
+      <div className="rounded-xl border border-border/60 bg-card/50 p-6" aria-live="polite">
+        <h2 className="text-sm text-muted-foreground">Views across all links</h2>
+        <div className="mt-2 text-3xl font-semibold tabular-nums">
+          {data ? data.totalClicks.toLocaleString() : isError ? "—" : <Skeleton className="h-9 w-24" />}
+        </div>
       </div>
+      <h2 className="pt-4 text-lg font-semibold">Top Performing Links</h2>
       {isError && <div className="flex items-center gap-3 text-sm">Could not refresh views.
         <Button size="sm" variant="outline" onClick={() => refetch()}>Retry</Button>
       </div>}
