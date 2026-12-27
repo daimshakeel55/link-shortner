@@ -72,7 +72,7 @@ export function LinkForm({ link, mode = "create" }: LinkFormProps) {
             <Link2 className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-primary" />
             <Input
               id="originalUrl"
-              placeholder="https://example.com/your-long-url"
+              placeholder="Paste your link here"
               className="h-12 pl-10"
               autoFocus
               {...register("originalUrl")}

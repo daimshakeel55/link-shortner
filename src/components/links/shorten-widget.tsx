@@ -72,7 +72,7 @@ export function ShortenWidget() {
               <Input
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
-                placeholder="https://example.com/my-long-url"
+                placeholder="Paste your link here"
                 className="h-12 border-primary/20 bg-background/50 pl-10 transition-all focus:border-primary/50 focus:shadow-[0_0_20px_rgba(59,130,246,0.2)]"
               />
             </div>
