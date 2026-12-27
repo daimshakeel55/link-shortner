@@ -1,43 +1,18 @@
-.hint { display:block; color:#94a3b8; opacity:0 }
-.typed,.result { position:absolute; left:0; top:0 }
-.typed { font: 13px/20px monospace; overflow:hidden; width:0; border-right:2px solid #60a5fa; opacity:0 }
-.result { color:#7dd3fc; font-weight:500 }
-.label,.done { display:flex; gap:9px; align-items:center; grid-area:1/1 }
-.label,.cursor { opacity:0 }
-.cursor { position:absolute; pointer-events:none; filter:drop-shadow(0 3px 5px #0008); left:22%; top:22px }
-@media (prefers-reduced-motion:no-preference) {
-  .cursor,.hint,.typed,.result,.action,.label,.done,.field { animation:8s ease-in-out infinite }
-  .cursor { animation-name:move }
-  .hint { animation-name:hint }
-  .typed { animation-name:type }
-  .result,.done { animation-name:reveal }
-  .action { animation-name:press }
-  .label { animation-name:label }
-  .field { animation-name:focusField }
+.cursor {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  left: 46%;
+  top: 39px;
+  filter: drop-shadow(0 2px 4px #020617aa);
+  transition: left .55s ease-in-out, top .55s ease-in-out, transform .1s ease;
 }
-@keyframes move {
-  0%,88%,100% { opacity:0; left:45%; top:48px }
-  8%,45% { opacity:1; left:22%; top:23px }
-  11% { transform:scale(.8) }
-  15%,52%,61% { transform:scale(1) }
-  54%,61% { opacity:1; left:calc(100% - 56px); top:28px }
-  57% { transform:scale(.78) }
-  72% { opacity:0; left:calc(100% - 35px); top:45px }
+.cursor[data-target="input"] { left: 17%; top: 24px; }
+.cursor[data-target="button"] { left: calc(100% - 48px); top: 25px; }
+.cursor[data-target="result"] { left: min(60%, 210px); top: 30px; }
+.cursor[data-pressed="true"] { transform: scale(.73); }
+.field[data-typing="true"] { border-color:#408aff; box-shadow:0 0 18px #2563eb30; }
+.action[data-pressed="true"] { transform:scale(.94); transition:transform .1s; }
+@media (max-width:639px) {
+  .cursor[data-target="button"] { left:60%; top:85px; }
 }
-@media(prefers-reduced-motion:no-preference) and (max-width:639px) { .cursor { animation-name:mobileMove } }
-@keyframes mobileMove {
-  0%,88%,100% { opacity:0; left:45%; top:48px }
-  8%,45% { opacity:1; left:22%; top:23px }
-  54%,61% { opacity:1; left:57%; top:84px }
-  72% { opacity:0; left:64%; top:96px }
-}
-@keyframes hint { 0%,10%,99%,100% {opacity:1} 12%,96% {opacity:0} }
-@keyframes type {
-  0%,11%,100% {opacity:0} 61% {opacity:0; width:min(37ch,100%)}
-  12% {opacity:1; width:0; animation-timing-function:steps(37)}
-  46%,59% {opacity:1; width:min(37ch,100%)}
-}
-@keyframes reveal { 0%,61%,96%,100% {opacity:0; transform:translateY(4px)} 65%,92% {opacity:1; transform:none} }
-@keyframes label { 0%,58%,98%,100% {opacity:1} 61%,94% {opacity:0} }
-@keyframes press { 54%,61% {transform:none} 57% {transform:scale(.95)} }
-@keyframes focusField { 12%,57% {border-color:#408aff;box-shadow:0 0 18px #2563eb30} }
