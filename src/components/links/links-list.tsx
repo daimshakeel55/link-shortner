@@ -8,10 +8,9 @@ import {
 } from "lucide-react";
 import { DashboardHeader } from "@/components/dashboard/sidebar";
 import { LinkButton } from "@/components/shared/link-button";
-import { LinkActions } from "@/components/links/link-actions";
+import { LinkTable } from "@/components/links/link-table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
@@ -26,7 +25,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useLinks } from "@/hooks/use-links";
-import { getShortUrl } from "@/lib/slug";
 
 const STATUS_LABELS: Record<string, string> = {
   all: "All",
@@ -112,41 +110,7 @@ export function LinksPageContent() {
           </div>
         ) : (
           <>
-            <div data-sequence="" className="divide-y divide-border/60 rounded-xl border border-border/60">
-              {data.data.map((link) => {
-                const shortUrl = link.shortUrl ?? getShortUrl(link.slug);
-
-                return (
-                  <div
-                    key={link.id}
-                    className="flex flex-col gap-3 px-4 py-4 first:rounded-t-xl last:rounded-b-xl sm:flex-row sm:items-center sm:gap-4 sm:px-5"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <p className="max-w-full truncate text-base font-semibold sm:text-[17px]">
-                          {shortUrl}
-                        </p>
-                        {!link.is_active && (
-                          <Badge variant="secondary">Off</Badge>
-                        )}
-                      </div>
-                      <p className="mt-1 truncate text-xs text-muted-foreground">
-                        {link.original_url}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-3 sm:shrink-0 sm:justify-end">
-                      <div className="text-left sm:text-right">
-                        <p className="text-base font-semibold">{link.click_count}</p>
-                        <p className="text-sm text-muted-foreground">views</p>
-                      </div>
-
-                      <LinkActions id={link.id} shortUrl={shortUrl} destination={link.original_url} onQr={() => setQrId(link.id)} />
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
+            <LinkTable links={data.data} onQr={setQrId} />
 
             {data.totalPages > 1 && (
               <div className="flex items-center justify-center gap-2">

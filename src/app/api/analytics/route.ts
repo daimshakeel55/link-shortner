@@ -29,6 +29,10 @@ export async function GET(request: Request) {
       slug: l.slug,
       title: l.title,
       click_count: l.click_count,
+      original_url: l.original_url,
+      created_at: l.created_at,
+      expires_at: l.expires_at,
+      is_active: l.is_active,
     }));
     const totalClicks = links.reduce((sum, l) => sum + l.click_count, 0);
 
@@ -62,7 +66,7 @@ export async function GET(request: Request) {
 
   const { data: userLinks } = await supabase
     .from("links")
-    .select("id, slug, title, original_url, click_count")
+    .select("id, slug, title, original_url, click_count, created_at, expires_at, is_active")
     .eq("user_id", session.id)
     .order("click_count", { ascending: false });
 

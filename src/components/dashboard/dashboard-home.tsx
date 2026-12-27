@@ -4,12 +4,10 @@ import styles from "./dashboard-motion.module.css";
 import { Suspense, use } from "react";
 import type { DashboardStats } from "@/hooks/use-links";
 import { Link2 } from "lucide-react";
-import { LinkActions } from "@/components/links/link-actions";
+import { LinkTable } from "@/components/links/link-table";
 import { ShortenWidget } from "@/components/links/shorten-widget";
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useDashboardStats, useLinks } from "@/hooks/use-links";
-import { getShortUrl } from "@/lib/slug";
 
 interface DashboardHomeProps {
   userName?: string;
@@ -64,35 +62,7 @@ export function DashboardHome({ userName, initialStats }: DashboardHomeProps) {
             </p>
           </div>
         ) : (
-          <div className={`${styles.rows} divide-y divide-border/60 rounded-xl border border-border/60`}>
-            {links.map((link) => (
-              <div
-                key={link.id}
-                className="flex flex-col gap-3 px-4 py-4 first:rounded-t-xl last:rounded-b-xl sm:flex-row sm:items-center sm:gap-4 sm:px-5"
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="max-w-full truncate text-base font-semibold sm:text-[17px]">
-                      {link.shortUrl ?? getShortUrl(link.slug)}
-                    </p>
-                    {!link.is_active && (
-                      <Badge variant="secondary">Off</Badge>
-                    )}
-                  </div>
-                  <p className="mt-1 truncate text-xs text-muted-foreground">
-                    {link.original_url}
-                  </p>
-                </div>
-                <div className="flex items-center justify-between gap-3 sm:shrink-0 sm:justify-end">
-                  <div className="text-left sm:text-right">
-                    <p className="text-base font-semibold">{link.click_count}</p>
-                    <p className="text-sm text-muted-foreground">views</p>
-                  </div>
-                  <LinkActions id={link.id} shortUrl={link.shortUrl ?? getShortUrl(link.slug)} destination={link.original_url} />
-                </div>
-              </div>
-            ))}
-          </div>
+          <LinkTable links={links} />
         )}
       </div>
     </div>

@@ -18,6 +18,10 @@ export interface AnalyticsSummary {
     slug: string;
     title: string | null;
     click_count: number;
+    original_url: string;
+    created_at: string;
+    expires_at: string | null;
+    is_active: boolean;
   }>;
 }
 
