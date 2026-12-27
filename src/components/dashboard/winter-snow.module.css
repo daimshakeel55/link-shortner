@@ -1,0 +1,42 @@
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.snow i {
+  position: absolute;
+  top: -6px;
+  animation: fall linear infinite;
+}
+
+.snow i::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #eef6ff;
+  border-radius: 50%;
+  animation: sway var(--sway) ease-in-out infinite alternate;
+  animation-delay: inherit;
+}
+
+@keyframes fall {
+  to { transform: translate3d(0, calc(100dvh + 12px), 0); }
+}
+
+@keyframes sway {
+  from { transform: translateX(calc(-1 * var(--drift))); }
+  to { transform: translateX(var(--drift)); }
+}
+
+@media (max-width: 800px) {
+  .snow i:nth-child(odd) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .snow { display: none; }
+}
