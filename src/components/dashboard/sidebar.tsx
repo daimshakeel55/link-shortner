@@ -23,9 +23,41 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
+function WinterHat() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    let timer: number;
+    function sync() {
+      window.clearTimeout(timer);
+      const now = new Date();
+      const month = now.getMonth();
+      setVisible(month === 11 || month < 2);
+      const midnight = new Date(now.getFullYear(), month, now.getDate() + 1);
+      timer = window.setTimeout(sync, midnight.getTime() - now.getTime() + 100);
+    }
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  if (!visible) return null;
+  return (
+    <svg aria-hidden="true" viewBox="0 0 40 36"
+      className="pointer-events-none absolute -top-5 left-1 h-8 w-9 -rotate-[16deg]">
+      <path fill="#dc303b" d="M3 26C7 13 16 3 25 4c6 0 9 6 10 14l-5 1-6-7c-3 3-1 9 1 14Z" />
+      <path fill="#a9192d" d="M25 4q8 2 10 14l-5 1-6-7-3 4q0-8 4-12" />
+      <rect x="1" y="23" width="27" height="9" rx="4.5" fill="#f8fafc" />
+      <circle cx="34" cy="19" r="5" fill="#f8fafc" />
+    </svg>
+  );
+}
+
 const navItems = [
   { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
-  { href: "/dashboard/links/new", label: "Create", icon: Plus },
   { href: "/dashboard/links", label: "Links", icon: Link2 },
   { href: "/dashboard/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/dashboard/earnings", label: "Earnings", icon: Wallet, ownerOnly: true },
@@ -59,6 +91,16 @@ export function DashboardSidebar({ showEarnings }: { showEarnings: boolean }) {
         <Logo href="/dashboard" />
       </div>
       <Separator />
+      <Link
+        href="/dashboard/links/new"
+        aria-current={pathname === "/dashboard/links/new" ? "page" : undefined}
+        onClick={() => setMobileOpen(false)}
+        className="relative mx-3 mt-6 mb-1 flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-blue-600 text-sm font-semibold text-white shadow-lg shadow-blue-600/15 hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 motion-safe:transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98]"
+      >
+        <WinterHat />
+        <Plus aria-hidden="true" className="size-4" />
+        Create link
+      </Link>
       <ScrollArea className="flex-1 px-3 py-4">
         <nav className={cn(styles.navigation, "space-y-1")}>
           {navItems.filter(item => !item.ownerOnly || showEarnings).map((item) => {
