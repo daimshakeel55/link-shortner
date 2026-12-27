@@ -1,23 +1,9 @@
-import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import {
-  createDemoUserId,
-  DEMO_COOKIE,
-} from "@/lib/demo-store";
+import { DEMO_COOKIE } from "@/lib/demo-store";
+import { NextResponse } from "next/server";
 
-export async function POST() {
-  const userId = createDemoUserId();
-  const cookieStore = await cookies();
-
-  cookieStore.set(DEMO_COOKIE, userId, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 60 * 60 * 24 * 7,
-    path: "/",
-  });
-
-  return NextResponse.json({ success: true, userId });
+export function POST() {
+  return NextResponse.json({ error: "SharkVault is invite only." }, { status: 403 });
 }
 
 export async function DELETE() {

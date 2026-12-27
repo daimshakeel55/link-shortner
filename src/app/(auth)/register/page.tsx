@@ -1,10 +1,5 @@
-import { Suspense } from "react";
-import { RegisterForm } from "@/components/auth/register-form";
+import { redirect } from "next/navigation";
 
 export default function RegisterPage() {
-  return (
-    <Suspense>
-      <RegisterForm />
-    </Suspense>
-  );
+  redirect("/login");
 }

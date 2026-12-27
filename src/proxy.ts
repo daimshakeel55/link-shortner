@@ -1,6 +1,6 @@
+import { hasAccess } from "@/lib/auth/access";
 import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
-import { DEMO_COOKIE } from "@/lib/demo-store";
 
 const protectedPrefixes = [
   "/dashboard",
@@ -23,10 +23,6 @@ function matchesPrefix(pathname: string, prefixes: string[]) {
   );
 }
 
-function hasDemoSession(req: NextRequest) {
-  const cookie = req.headers.get("cookie") ?? "";
-  return cookie.includes(`${DEMO_COOKIE}=demo_`);
-}
 
 export default async function proxy(request: NextRequest) {
   try {
@@ -48,13 +44,13 @@ export default async function proxy(request: NextRequest) {
         searchParams.get("error_code") ??
         searchParams.get("error") ??
         "Authentication failed";
-      const registerUrl = new URL("/register", request.url);
+      const registerUrl = new URL("/login", request.url);
       registerUrl.searchParams.set("error", message);
       return NextResponse.redirect(registerUrl);
     }
 
     const { supabaseResponse, user } = await updateSession(request);
-    const isAuthenticated = Boolean(user) || hasDemoSession(request);
+    const isAuthenticated = hasAccess(user);
 
     if (matchesPrefix(pathname, protectedPrefixes) && !isAuthenticated) {
       const loginUrl = new URL("/login", request.url);
@@ -62,7 +58,7 @@ export default async function proxy(request: NextRequest) {
       return NextResponse.redirect(loginUrl);
     }
 
-    if (matchesPrefix(pathname, authPrefixes) && user) {
+    if (matchesPrefix(pathname, authPrefixes) && isAuthenticated) {
       const redirectParam = request.nextUrl.searchParams.get("redirect");
       const destination =
         redirectParam?.startsWith("/") && !redirectParam.startsWith("//")

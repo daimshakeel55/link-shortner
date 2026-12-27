@@ -17,7 +17,7 @@ export function Pricing() {
               Simple, transparent pricing
             </h2>
             <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-              Start free, upgrade when you need more. No hidden fees.
+              New accounts are available by invitation only.
             </p>
           </div>
         </FadeIn>
@@ -61,9 +61,9 @@ export function Pricing() {
                 <LinkButton
                   className="mt-8 w-full"
                   variant={plan.highlighted ? "default" : "outline"}
-                  href="/register"
+                  href="/login"
                 >
-                  {plan.cta}
+                  Sign in
                 </LinkButton>
               </div>
             </StaggerItem>

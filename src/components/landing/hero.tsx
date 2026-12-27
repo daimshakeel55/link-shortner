@@ -53,8 +53,8 @@ export function Hero() {
 
         <FadeIn delay={3}>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <LinkButton href="/register" size="lg" className="glow-btn btn-brand h-12 px-8 text-base">
-              Start for free
+            <LinkButton href="/login" size="lg" className="glow-btn btn-brand h-12 px-8 text-base">
+              Member login
               <ArrowRight className="ml-2 size-4" />
             </LinkButton>
             <LinkButton

@@ -43,18 +43,14 @@ export function LandingAuthNav({ variant }: { variant: "desktop" | "mobile" }) {
         <LinkButton href="/login" variant="outline">
           Log in
         </LinkButton>
-        <LinkButton href="/register">Get Started</LinkButton>
       </div>
     );
   }
 
   return (
     <>
-      <LinkButton href="/login" variant="ghost" size="sm">
+      <LinkButton href="/login" size="sm">
         Log in
-      </LinkButton>
-      <LinkButton href="/register" size="sm">
-        Get Started
       </LinkButton>
     </>
   );

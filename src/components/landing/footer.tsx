@@ -59,12 +59,6 @@ export function Footer() {
             >
               Log in
             </Link>
-            <Link
-              href="/register"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Sign up
-            </Link>
           </div>
         </div>
       </div>

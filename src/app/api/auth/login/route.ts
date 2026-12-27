@@ -1,3 +1,4 @@
+import { hasAccess } from "@/lib/auth/access";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -116,28 +117,12 @@ export async function POST(request: Request) {
       );
     }
 
-    console.log(
-      "[POST /api/auth/login] BEFORE signInWithPassword",
-      JSON.stringify(
-        {
-          NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL ?? null,
-          email: resolved.email,
-          supabaseClientCreated: supabase !== null,
-        },
-        null,
-        2
-      )
-    );
 
     const result = await supabase.auth.signInWithPassword({
       email: resolved.email,
       password: parsed.data.password,
     });
 
-    console.log(
-      "[POST /api/auth/login] AFTER signInWithPassword complete result:",
-      JSON.stringify(result, null, 2)
-    );
 
     const { data, error } = result;
 
@@ -179,9 +164,14 @@ export async function POST(request: Request) {
       );
     }
 
+    if (!hasAccess(data.user)) {
+      await supabase.auth.signOut({ scope: "local" });
+      return NextResponse.json({ error: "An invitation is required." }, { status: 403 });
+    }
+
     if (!data.session) {
       logLoginFailure("create_session", "No session returned after sign-in", {
-        userId: data.user?.id ?? null,
+        userId: data.user.id,
       });
       return NextResponse.json(
         { error: "Sign in succeeded but session was not created" },

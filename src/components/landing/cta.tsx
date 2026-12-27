@@ -19,11 +19,10 @@ export function CTA() {
                 Ready to shorten smarter?
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-                Join thousands of teams using {APP_NAME} to create, manage, and
-                analyze their links. Free to start, no credit card required.
+                {APP_NAME} is invite only. Sign in to manage your links.
               </p>
-              <LinkButton href="/register" size="lg" className="mt-8 h-12 px-8">
-                Get started for free
+              <LinkButton href="/login" size="lg" className="mt-8 h-12 px-8">
+                Sign in
                 <ArrowRight className="ml-2 size-4" />
               </LinkButton>
             </div>

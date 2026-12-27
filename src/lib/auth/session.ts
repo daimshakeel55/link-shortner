@@ -1,3 +1,4 @@
+import { hasAccess } from "@/lib/auth/access";
 import { cookies } from "next/headers";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
@@ -6,8 +7,6 @@ import {
 } from "@/lib/supabase/server";
 import {
   DEMO_COOKIE,
-  getDemoUserIdFromCookies,
-  isDemoUserId,
 } from "@/lib/demo-store";
 import type { Database } from "@/types/database";
 
@@ -136,7 +135,7 @@ export async function getSessionUser(): Promise<SessionUser | null> {
         console.error("Auth session lookup failed:", authError.message);
       }
 
-      if (user) {
+      if (hasAccess(user)) {
         const metadata = user.user_metadata ?? {};
         let profile: ProfileRow | null = null;
 
@@ -162,11 +161,6 @@ export async function getSessionUser(): Promise<SessionUser | null> {
               : undefined),
         };
       }
-    }
-
-    const demoId = await getDemoUserIdFromCookies();
-    if (isDemoUserId(demoId)) {
-      return { id: demoId, isDemo: true, fullName: "Demo User" };
     }
 
     return null;
