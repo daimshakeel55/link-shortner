@@ -12,29 +12,15 @@ import { LinkTable } from "@/components/links/link-table";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-} from "@/components/ui/select";
 import { useLinks } from "@/hooks/use-links";
-
-const STATUS_LABELS: Record<string, string> = {
-  all: "All",
-  active: "Active",
-  inactive: "Inactive",
-};
 
 export function LinksPageContent() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState<string>("all");
 
   const { data, isLoading } = useLinks({
     page,
     search: search || undefined,
-    status: status === "all" ? undefined : status,
   });
 
   return (
@@ -58,22 +44,6 @@ export function LinksPageContent() {
               }}
             />
           </div>
-          <Select
-            value={status}
-            onValueChange={(v) => {
-              if (v) setStatus(v);
-              setPage(1);
-            }}
-          >
-            <SelectTrigger className="w-full sm:w-40">
-              <span className="flex flex-1 text-left">{STATUS_LABELS[status]}</span>
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All</SelectItem>
-              <SelectItem value="active">Active</SelectItem>
-              <SelectItem value="inactive">Inactive</SelectItem>
-            </SelectContent>
-          </Select>
         </div>
 
         {isLoading ? (
