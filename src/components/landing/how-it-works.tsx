@@ -13,7 +13,7 @@ const steps = [
     step: "02",
     title: "Get your short link",
     description:
-      "SharkVault generates a short link automatically. You can also download a QR code.",
+      "SharkVault generates a short link automatically.",
   },
   {
     step: "03",

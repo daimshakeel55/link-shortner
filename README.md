@@ -7,7 +7,7 @@ A production-ready SaaS URL shortener built with Next.js 15, TypeScript, Tailwin
 - **Landing Page** — Premium marketing site with hero, features, pricing, FAQ, and CTA
 - **Authentication** — Email, username, and password via Supabase Auth
 - **Dashboard** — Overview with stats, recent links, and quick actions
-- **Link Management** — Create, edit, delete, copy, QR codes, custom slugs, expiration, password protection
+- **Link Management** — Create, edit, delete, copy, expiration, password protection
 - **Analytics** — Clicks, visitors, countries, devices, browsers, referrers with interactive charts
 - **Settings** — Profile, password, billing, account deletion
 - **Security** — Row Level Security, rate limiting, input validation, secure redirects

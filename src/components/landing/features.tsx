@@ -4,7 +4,7 @@ import {
   BarChart3,
   Code2,
   Link2,
-  QrCode,
+  PencilLine,
   Shield,
   Zap,
   type LucideIcon,
@@ -16,7 +16,7 @@ const iconMap: Record<string, LucideIcon> = {
   Zap,
   BarChart3,
   Link2,
-  QrCode,
+  PencilLine,
   Shield,
   Code2,
 };

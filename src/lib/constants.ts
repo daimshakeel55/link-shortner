@@ -56,7 +56,7 @@ export const PRICING_PLANS = [
     features: [
       "50 links",
       "Basic analytics",
-      "QR codes",
+
       "Automatic short links",
       "Link expiration",
     ],
@@ -111,7 +111,7 @@ export const FAQ_ITEMS = [
   {
     question: "Is there a free plan?",
     answer:
-      "Yes. The free plan includes 50 links, basic analytics, and QR codes — no credit card required.",
+      "Yes. The free plan includes 50 links and basic analytics — no credit card required.",
   },
   {
     question: "How secure are my links?",
@@ -150,10 +150,10 @@ export const FEATURES = [
     icon: "Link2" as const,
   },
   {
-    title: "QR Codes",
+    title: "Link Management",
     description:
-      "Generate downloadable QR codes for any link — perfect for print and events.",
-    icon: "QrCode" as const,
+      "Edit destinations and manage your short links from one dashboard.",
+    icon: "PencilLine" as const,
   },
   {
     title: "Password Protection",

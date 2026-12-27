@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink, Pencil, QrCode, Trash2 } from "lucide-react";
+import { ExternalLink, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { CopyButton } from "@/components/shared/copy-button";
 import { LinkButton } from "@/components/shared/link-button";
@@ -22,10 +22,9 @@ interface Props {
   id: string;
   shortUrl: string;
   destination?: string;
-  onQr?: () => void;
 }
 
-export function LinkActions({ id, shortUrl, destination, onQr }: Props) {
+export function LinkActions({ id, shortUrl, destination }: Props) {
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const size = "size-10";
   const url = destination && /^https?:\/\//i.test(destination) ? destination : shortUrl;
@@ -52,9 +51,6 @@ export function LinkActions({ id, shortUrl, destination, onQr }: Props) {
       <LinkButton href={`/dashboard/links/${id}`} prefetch={false} variant="ghost" size="icon" className={size} title="Edit link" aria-label="Edit link">
         <Pencil className="size-4" />
       </LinkButton>
-      {onQr && <Button variant="ghost" size="icon" className={size} title="QR code" aria-label="QR code" onClick={onQr}>
-        <QrCode className="size-4" />
-      </Button>}
       <Button variant="ghost" size="icon" className={size + " hover:text-destructive"} title="Delete link" aria-label="Delete link" disabled={deleteLink.isPending} onClick={() => setDeleteId(id)}>
         <Trash2 className="size-4" />
       </Button>

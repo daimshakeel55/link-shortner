@@ -18,12 +18,6 @@ import {
   SelectItem,
   SelectTrigger,
 } from "@/components/ui/select";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import { useLinks } from "@/hooks/use-links";
 
 const STATUS_LABELS: Record<string, string> = {
@@ -36,7 +30,6 @@ export function LinksPageContent() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState<string>("all");
-  const [qrId, setQrId] = useState<string | null>(null);
 
   const { data, isLoading } = useLinks({
     page,
@@ -110,7 +103,7 @@ export function LinksPageContent() {
           </div>
         ) : (
           <>
-            <LinkTable links={data.data} onQr={setQrId} />
+            <LinkTable links={data.data} />
 
             {data.totalPages > 1 && (
               <div className="flex items-center justify-center gap-2">
@@ -138,31 +131,6 @@ export function LinksPageContent() {
           </>
         )}
       </div>
-
-
-
-      <Dialog open={!!qrId} onOpenChange={() => setQrId(null)}>
-        <DialogContent className="sm:max-w-sm">
-          <DialogHeader>
-            <DialogTitle>QR Code</DialogTitle>
-          </DialogHeader>
-          {qrId && (
-            <div data-enter="third" className="flex flex-col items-center gap-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`/api/qr/${qrId}`}
-                alt="QR Code"
-                className="rounded-xl border border-border"
-                width={256}
-                height={256}
-              />
-              <LinkButton href={`/api/qr/${qrId}`} variant="outline" download={`qr-${qrId}.png`}>
-                Download PNG
-              </LinkButton>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
     </>
   );
 }

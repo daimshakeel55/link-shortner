@@ -9,12 +9,11 @@ type Row = Pick<Link, "id" | "slug" | "original_url" | "created_at" | "click_cou
 interface Props {
   links: Row[];
   ranked?: boolean;
-  onQr?: (id: string) => void;
 }
 
 const date = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
 
-export function LinkTable({ links, ranked, onQr }: Props) {
+export function LinkTable({ links, ranked }: Props) {
   return (
     <div className="@container overflow-hidden rounded-xl border border-border/60 bg-card/40">
       <table aria-label={ranked ? "Top links" : "Your links"} className="block w-full text-left text-sm @3xl:table @3xl:table-fixed">
@@ -46,8 +45,7 @@ export function LinkTable({ links, ranked, onQr }: Props) {
                 <td className="hidden px-6 text-sm text-muted-foreground @3xl:table-cell">{created}</td>
                 <td className="col-span-2 px-2 pb-3 @3xl:pr-4 @3xl:pb-0">
                   <div className="flex items-center justify-end">
-                    <LinkActions id={link.id} shortUrl={shortUrl} destination={link.original_url}
-                      onQr={onQr ? () => onQr(link.id) : undefined} />
+                    <LinkActions id={link.id} shortUrl={shortUrl} destination={link.original_url} />
                   </div>
                 </td>
               </tr>

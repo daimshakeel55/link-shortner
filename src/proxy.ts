@@ -7,7 +7,7 @@ const protectedPrefixes = [
   "/api/links",
   "/api/analytics",
   "/api/account",
-  "/api/qr",
+
 ];
 
 const authPrefixes = [

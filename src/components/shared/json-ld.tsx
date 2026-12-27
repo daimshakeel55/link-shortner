@@ -9,7 +9,7 @@ export function JsonLd() {
     operatingSystem: "Web",
     url: APP_URL,
     description:
-      "Premium URL shortener with analytics, QR codes, and link management.",
+      "Premium URL shortener with analytics and link management.",
     offers: {
       "@type": "Offer",
       price: "0",

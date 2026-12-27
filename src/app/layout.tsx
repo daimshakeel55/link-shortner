@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     "link shortener",
     "short links",
     "link analytics",
-    "qr codes",
+
     "branded links",
   ],
   authors: [{ name: APP_NAME }],
