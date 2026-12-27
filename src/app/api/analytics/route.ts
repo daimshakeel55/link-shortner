@@ -80,6 +80,9 @@ export async function GET(request: Request) {
   })).filter(link => link.click_count > 0).sort((a,b) => b.click_count - a.click_count);
   const topLinks = ranked.slice(0, 5);
   const totalClicks = ranked.reduce((sum, link) => sum + link.click_count, 0);
+  if (searchParams.get("viewsOnly") === "1") {
+    return NextResponse.json({ totalClicks, topLinks });
+  }
   const linkIds = ranked.map(link => link.id);
 
   if (linkIds.length === 0) {

@@ -135,11 +135,12 @@ export function useDeleteLink() {
   });
 }
 
-export function useAnalytics(period: string, linkId?: string) {
+export function useAnalytics(period: string, linkId?: string, viewsOnly = false) {
   return useQuery({
-    queryKey: ["analytics", period, linkId],
+    queryKey: ["analytics", period, linkId, viewsOnly],
     queryFn: async () => {
       const params = new URLSearchParams({ period });
+      if (viewsOnly) params.set("viewsOnly", "1");
       if (linkId) params.set("linkId", linkId);
       const res = await apiFetch(`/api/analytics?${params}`);
       if (!res.ok) throw new Error("Failed to fetch analytics");
