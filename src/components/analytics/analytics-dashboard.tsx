@@ -38,7 +38,7 @@ export function AnalyticsContent({ showEarnings = false }: { showEarnings?: bool
         ))}
       </div>
 
-        <div className="flex-1 rounded-xl border border-border/60 bg-card/50 p-4 sm:p-6" aria-live="polite">
+        <div data-dashboard-card="" className="flex-1 rounded-xl border border-border/60 bg-card/50 p-4 sm:p-6" aria-live="polite">
         <h3 className="text-sm text-muted-foreground">{viewLabels[period]}</h3>
         <div className="mt-2 text-3xl font-semibold tabular-nums">
           {data ? data.totalClicks.toLocaleString() : isError ? "—" : <Skeleton className="h-9 w-24" />}
@@ -52,7 +52,7 @@ export function AnalyticsContent({ showEarnings = false }: { showEarnings?: bool
         <Button size="sm" variant="outline" onClick={() => refetch()}>Retry</Button>
       </div>}
       {data ? (data.topLinks.length ? <LinkTable links={data.topLinks} ranked /> :
-        <p className="rounded-xl border border-border/60 p-6 text-sm text-muted-foreground">No views during this period.</p>
+        <p data-dashboard-card="" className="rounded-xl border border-border/60 p-6 text-sm text-muted-foreground">No views during this period.</p>
       ) : !isError && <Skeleton className="h-40 rounded-xl" />}
     </section>
   );
@@ -105,7 +105,7 @@ function EarningsSummary() {
         ))}
       </div>
 
-      <div className="flex-1 rounded-xl border border-border/60 bg-card/50 p-4 text-left sm:p-6" aria-live="polite">
+      <div data-dashboard-card="" className="flex-1 rounded-xl border border-border/60 bg-card/50 p-4 text-left sm:p-6" aria-live="polite">
         <h3 className="text-sm text-white">{period === "today" ? "Today’s earnings" : "Last 7 days’ earnings"}</h3>
         <div className="mt-2 text-2xl font-semibold tabular-nums text-white sm:text-3xl">
           {isError ? "—" : !data ? <Skeleton className="h-9 w-20" /> : "$" + data[period].toFixed(2)}

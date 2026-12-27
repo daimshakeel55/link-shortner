@@ -15,7 +15,7 @@ const date = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", 
 
 export function LinkTable({ links, ranked }: Props) {
   return (
-    <div className="@container overflow-hidden rounded-xl border border-border/60 bg-card/40">
+    <div data-dashboard-card="" className="@container overflow-hidden rounded-xl border border-border/60 bg-card/40">
       <table aria-label={ranked ? "Top links" : "Your links"} className="block w-full text-left text-sm @3xl:table @3xl:table-fixed">
         <thead className="block bg-secondary/50 text-sm uppercase tracking-wider text-muted-foreground @3xl:table-header-group">
           <tr className="flex items-center justify-between @3xl:table-row">

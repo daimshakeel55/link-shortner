@@ -26,7 +26,8 @@
   .page :is([data-sequence], tbody, .rows) > :nth-child(n+5) { animation-delay: 180ms; }
   .page tfoot > tr { animation-delay: 225ms; }
 
-  .stats > div {
+  .stats > div,
+  .page :is([data-dashboard-card], [data-slot="card"], :global(.glow-card)) {
     transition: transform 200ms ease-out, border-color 200ms, box-shadow 200ms;
   }
 
@@ -58,7 +59,8 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .stats > div:hover {
+  .stats > div:hover,
+  .page :is([data-dashboard-card], [data-slot="card"], :global(.glow-card)):hover {
     transform: translateY(-3px);
     border-color: rgb(96 165 250 / 36%);
     box-shadow: 0 8px 24px rgb(29 78 216 / 10%);

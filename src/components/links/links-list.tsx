@@ -88,7 +88,7 @@ export function LinksPageContent() {
             ))}
           </div>
         ) : !data?.data.length ? (
-          <div data-enter="" className="rounded-xl border border-dashed border-border/60 py-12 text-center">
+          <div data-dashboard-card="" data-enter="" className="rounded-xl border border-dashed border-border/60 py-12 text-center">
             <Link2 className="mx-auto size-8 text-muted-foreground" />
             <p className="mt-3 text-base font-medium">No links found</p>
             <p className="mt-1 text-sm text-muted-foreground">

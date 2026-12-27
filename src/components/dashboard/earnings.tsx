@@ -47,7 +47,7 @@ export function Earnings() {
       <Button variant="outline" size="sm" onClick={() => refetch()}>Retry</Button>
     </div>}
     {!data ? (!isError && <Skeleton className="h-[540px] w-full rounded-xl" />) :
-      <div className="overflow-x-auto overflow-y-hidden rounded-xl border border-border/60 bg-card/50">
+      <div data-dashboard-card="" className="overflow-x-auto overflow-y-hidden rounded-xl border border-border/60 bg-card/50">
         <table aria-label="Daily earnings for the last five days" className="w-full whitespace-nowrap text-right text-base tabular-nums">
           <thead className="bg-secondary/50 text-muted-foreground">
             <tr>{["Date","Impressions","Clicks","CTR","CPM","Revenue"].map(label =>
