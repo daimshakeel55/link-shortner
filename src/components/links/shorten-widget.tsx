@@ -67,7 +67,7 @@ export function ShortenWidget() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          <Input aria-label="Link title (optional)" placeholder="Link title (optional)"
+          <Input aria-label="Link title" placeholder="Enter a title"
             maxLength={100} value={title} onChange={(e) => setTitle(e.target.value)}
             className="h-12 border-primary/20 bg-background/50" />
           <div className="flex flex-col gap-3 sm:flex-row">

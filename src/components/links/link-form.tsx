@@ -74,8 +74,8 @@ export function LinkForm({ link, onClose, mode = "create" }: LinkFormProps) {
       }} />}
       <form data-sequence="" onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         <div className="space-y-2">
-          <Label htmlFor="linkTitle">Link title (optional)</Label>
-          <Input id="linkTitle" className="h-12" placeholder="e.g. My latest video"
+          <Label htmlFor="linkTitle">Link title</Label>
+          <Input id="linkTitle" className="h-12" placeholder="Enter a title"
             maxLength={100} {...register("title")} />
           {errors.title && <p className="text-xs text-destructive">{errors.title.message}</p>}
         </div>
