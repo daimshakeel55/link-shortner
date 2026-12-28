@@ -272,20 +272,6 @@ export function SettingsContent() {
           </CardContent>
         </Card>
 
-        <Card className="glow-card border-0">
-          <CardHeader>
-            <CardTitle className="text-base">Billing</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">
-              You are currently on the <strong>Free</strong> plan.
-            </p>
-            <Button className="mt-4" variant="outline" disabled>
-              Upgrade to Pro
-            </Button>
-          </CardContent>
-        </Card>
-
         <Separator />
 
         <Card className="glow-card border-destructive/30">
