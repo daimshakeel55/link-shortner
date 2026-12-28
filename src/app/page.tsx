@@ -7,7 +7,7 @@ import { LinkButton } from "@/components/shared/link-button";
 import { Logo } from "@/components/shared/logo";
 import { JsonLd } from "@/components/shared/json-ld";
 
-import { ArrowDown, ArrowUp, Layers, Plus } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, Layers, Plus } from "lucide-react";
 import { Menu, ActivityGrid, Walkthrough } from "@/components/landing/vault-motion";
 import s from "./vault.module.css";
 
@@ -26,6 +26,44 @@ const questions = [
   ["Can I change a destination?", "Yes. In Links, choose Edit, update the destination and save. The address you already shared stays the same."],
   ["Are these my real view counts?", "The homepage uses example numbers. Your actual views are available only in your dashboard."],
 ];
+
+async function HomeFooter() {
+  const owner = await getSessionUser(false);
+  return <footer className={s.siteFooter}>
+    <div className={s.footerLead}>
+      <h2>Ready to share a shorter link?</h2>
+      <a href={owner ? "/dashboard" : "/login"}>
+        {owner ? "Go to dashboard" : "Log in"} <ArrowRight size={17}/>
+      </a>
+    </div>
+    <div className={s.footerGrid}>
+      <div className={s.credit}>
+        <Logo href="#home" showHat={false}/>
+        <span>Engineered by</span>
+        <strong>Daim</strong>
+      </div>
+      <nav aria-label="Product">
+        <h3>Product</h3>
+        <a href="#shorten">Shorten a link</a>
+        <a href="#how">How it works</a>
+      </nav>
+      <nav aria-label="SharkVault information">
+        <h3>SharkVault</h3>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <nav aria-label="Account">
+        <h3>Account</h3>
+        {owner ? <><a href="/dashboard">Dashboard</a><a href="/dashboard/settings">Settings</a></> :
+          <><a href="/login">Log in</a><a href="/forgot-password">Reset password</a></>}
+      </nav>
+    </div>
+    <div className={s.footerEnd}>
+      <span>© {new Date().getFullYear()} SharkVault. All rights reserved.</span>
+      <a href="#home"><ArrowUp size={17}/> Back to top</a>
+    </div>
+  </footer>;
+}
 
 export default function HomePage() {
   return <main className={s.canvas} id="home">
@@ -73,7 +111,7 @@ export default function HomePage() {
         <div className={s.copy}><span className={s.tag}>FAQ</span><h2>Quick answers</h2></div>
         <div className={s.questions}>{questions.map(([q,a]) => <details key={q}><summary>{q}<Plus size={18}/></summary><p>{a}</p></details>)}</div>
       </section>
-      <a href="#home" className={s.down} aria-label="Back to top"><ArrowUp size={19}/></a>
+      <Suspense fallback={null}><HomeFooter /></Suspense>
     </div>
   </main>;
 }
