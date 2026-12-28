@@ -1,5 +1,6 @@
 "use client";
 
+import { usePrefetchLinks } from "@/hooks/use-links";
 import styles from "./dashboard-motion.module.css";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -30,6 +31,7 @@ const navItems = [
 ];
 
 export function DashboardSidebar({name, email}: {name: string; email?: string}) {
+  const prefetchLinks = usePrefetchLinks();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -83,6 +85,10 @@ export function DashboardSidebar({name, email}: {name: string; email?: string}) 
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={true}
+                onMouseEnter={item.href === "/dashboard/links" ? prefetchLinks : undefined}
+                onFocus={item.href === "/dashboard/links" ? prefetchLinks : undefined}
+                onTouchStart={item.href === "/dashboard/links" ? prefetchLinks : undefined}
                 aria-current={isActive ? "page" : undefined}
                 onClick={() => setMobileOpen(false)}
                 className={cn(

@@ -69,11 +69,23 @@ async function deleteLink(id: string): Promise<void> {
   }
 }
 
+export function usePrefetchLinks() {
+  const client = useQueryClient();
+  return () => {
+    const params = { page: 1 };
+    void client.prefetchQuery({
+      queryKey: ["links", params],
+      queryFn: () => fetchLinks(params),
+      staleTime: 10_000,
+    });
+  };
+}
+
 export function useLinks(params: LinksQueryParams = {}, options?: { refetchInterval?: number }) {
   return useQuery({
     queryKey: ["links", params],
     queryFn: () => fetchLinks(params),
-    staleTime: 0,
+    staleTime: 10_000,
     refetchInterval: options?.refetchInterval,
   });
 }

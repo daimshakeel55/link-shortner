@@ -15,6 +15,7 @@ export interface SessionUser {
   id: string;
   isDemo: boolean;
   email?: string;
+  avatarUrl?: string | null;
   fullName?: string;
   username?: string;
 }
@@ -27,6 +28,7 @@ export interface SessionDiagnostics {
 
 type ProfileRow = {
   email: string;
+  avatar_url: string | null;
   full_name: string | null;
 };
 
@@ -36,7 +38,7 @@ async function fetchProfile(
 ): Promise<ProfileRow | null> {
   const { data, error } = await supabase
     .from("profiles")
-    .select("email, full_name")
+    .select("email, full_name, avatar_url")
     .eq("id", userId)
     .maybeSingle();
 
@@ -141,6 +143,7 @@ export const getSessionUser = cache(async function getSessionUser(includeProfile
           id: user.id,
           isDemo: false,
           email: profile?.email ?? user.email ?? undefined,
+          avatarUrl: profile?.avatar_url ?? null,
           fullName:
             profile?.full_name ??
             (typeof metadata.full_name === "string"

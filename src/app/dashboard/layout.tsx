@@ -1,3 +1,4 @@
+import { DashboardProfileProvider } from "@/components/dashboard/dashboard-profile";
 import { redirect } from "next/navigation";
 import { getSessionUser } from "@/lib/auth/session";
 import { DashboardSidebar } from "@/components/dashboard/sidebar";
@@ -44,7 +45,13 @@ export default async function DashboardLayout({
         <DashboardSidebar name={session.fullName || session.username || session.email?.split("@")[0] || "Account"} email={session.email} />
         <GlowBackground>
           <main className="min-h-screen flex-1 overflow-x-hidden overflow-y-auto pt-14 md:pt-0">
-            {children}
+            <DashboardProfileProvider value={{
+              fullName: session.fullName ?? "",
+              email: session.email ?? "",
+              avatarUrl: session.avatarUrl ?? null,
+            }}>
+              {children}
+            </DashboardProfileProvider>
           </main>
         </GlowBackground>
       </div>

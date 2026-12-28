@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useDashboardProfile } from "@/components/dashboard/dashboard-profile";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -33,55 +34,19 @@ import {
 
 export function SettingsContent() {
   const router = useRouter();
-  const [loading, setLoading] = useState(true);
+  const { fullName, email, avatarUrl } = useDashboardProfile();
   const [saving, setSaving] = useState(false);
   const [passwordSaving, setPasswordSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
-  const [email, setEmail] = useState("");
-  const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
 
   const profileForm = useForm<ProfileInput>({
     resolver: zodResolver(profileSchema),
+    defaultValues: { fullName, email },
   });
 
   const passwordForm = useForm<PasswordChangeInput>({
     resolver: zodResolver(passwordChangeSchema),
   });
-
-  useEffect(() => {
-    async function loadProfile() {
-      try {
-        const res = await fetch("/api/account/profile");
-        if (res.status === 401) {
-          router.push("/login");
-          return;
-        }
-
-        if (!res.ok) {
-          toast.error("Could not load profile");
-          return;
-        }
-
-        const profile = (await res.json()) as {
-          fullName: string;
-          email: string;
-          avatarUrl: string | null;
-        };
-
-        setEmail(profile.email);
-        setAvatarUrl(profile.avatarUrl);
-        profileForm.reset({
-          fullName: profile.fullName,
-          email: profile.email,
-        });
-      } catch {
-        toast.error("Could not load profile");
-      } finally {
-        setLoading(false);
-      }
-    }
-    loadProfile();
-  }, [profileForm, router]);
 
   async function onProfileSubmit(data: ProfileInput) {
     setSaving(true);
@@ -148,14 +113,6 @@ export function SettingsContent() {
       toast.error("Failed to delete account");
       setDeleting(false);
     }
-  }
-
-  if (loading) {
-    return (
-      <div className="flex h-96 items-center justify-center">
-        <Loader2 className="size-6 animate-spin text-muted-foreground" />
-      </div>
-    );
   }
 
   const initials = profileForm
