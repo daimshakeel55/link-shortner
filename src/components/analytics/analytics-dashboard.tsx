@@ -1,5 +1,6 @@
 "use client";
 
+import { Audience } from "./audience";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -49,6 +50,7 @@ export function AnalyticsContent({ showEarnings = false }: { showEarnings?: bool
       {isError && <div className="flex items-center gap-3 text-sm">Could not refresh views.
         <Button size="sm" variant="outline" onClick={() => refetch()}>Retry</Button>
       </div>}
+      <Audience period={period} />
     </section>
   );
 }

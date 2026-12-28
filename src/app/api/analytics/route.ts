@@ -82,6 +82,36 @@ export async function GET(request: Request) {
   const range = dashboardRange(period);
   const since = range?.since ?? getDateRangeFilter(period).toISOString();
 
+  const audience = searchParams.get("audience");
+  if (audience === "devices" || audience === "browsers") {
+    const groups = audience === "devices"
+      ? [["Desktop", "desktop"], ["Mobile", "mobile"], ["Tablet", "tablet"]]
+      : [["Chrome", "Chrome%"], ["Safari", "%Safari%"], ["Firefox", "Firefox%"],
+         ["Edge", "Edge%"], ["Opera", "Opera%"], ["Samsung Internet", "Samsung Internet%"]];
+    const until = range?.until ?? new Date().toISOString();
+    const db = supabase;
+    const userId = session.id;
+    async function countGroup(pattern?: string) {
+      let q = db.from("click_events")
+        .select("id, links!inner(user_id)", {head:true, count:"exact"})
+        .eq("links.user_id", userId).gte("created_at", since).lt("created_at", until);
+      if (linkId) q = q.eq("link_id", linkId);
+      if (pattern) q = audience === "devices" ? q.eq("device", pattern) : q.ilike("browser", pattern);
+      const result = await q;
+      if (result.error || result.count == null) throw new Error("Audience unavailable");
+      return result.count;
+    }
+    try {
+      const [total, ...counts] = await Promise.all([countGroup(), ...groups.map(([,pattern]) => countGroup(pattern))]);
+      const rows = groups.map(([name], i) => ({name, count: counts[i]}));
+      rows.push({name:"Other", count:total - counts.reduce((a,b) => a+b,0)});
+      return NextResponse.json({total, rows:rows.filter(row => row.count > 0).sort((a,b) => b.count-a.count)},
+        {headers:{"Cache-Control":"private, no-store"}});
+    } catch {
+      return NextResponse.json({error:"Audience unavailable"}, {status:503});
+    }
+  }
+
   let query = supabase
     .from("links")
     .select("id, slug, title, original_url, click_count, created_at, expires_at, is_active, click_events(count)")
