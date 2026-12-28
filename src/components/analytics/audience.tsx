@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Users, Monitor, Smartphone, Tablet, Globe, Layers } from "lucide-react";
 
-const colors = ["#438aff","#38c9e9","#a78bfa","#34d399","#fbbf24","#f472b6","#94a3b8"];
+const colors = ["#438aff","#ffffff","#1d4ed8","#bfdbfe","#2563eb","#93c5fd","#608fff"];
 type Report = {total:number; rows:{name:string;count:number}[]};
 const percent = (n:number) => n > 0 && n < 0.5 ? "<1%" : Math.round(n) + "%";
 
