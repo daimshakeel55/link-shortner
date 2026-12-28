@@ -7,14 +7,15 @@ import { cn } from "@/lib/utils";
 interface LogoProps {
   className?: string;
   showText?: boolean;
+  showHat?: boolean;
   href?: string;
 }
 
-export function Logo({ className, showText = true, href = "/" }: LogoProps) {
+export function Logo({ className, showText = true, showHat = true, href = "/" }: LogoProps) {
   return (
     <Link href={href} className={cn("flex items-center gap-2.5", className)}>
       <span className="relative size-9 shrink-0">
-        <WinterHat compact />
+        {showHat && <WinterHat compact />}
       <Image
         src="/sharkvault-logo.png"
         alt={`${APP_NAME} logo`}
