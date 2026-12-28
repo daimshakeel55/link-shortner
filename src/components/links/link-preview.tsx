@@ -2,10 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Script from "next/script";
-import { WinterHat } from "@/components/shared/winter-hat";
-import { WinterSnow } from "@/components/dashboard/winter-snow";
 import { PointerGlow } from "@/components/shared/pointer-glow";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/shared/logo";
 import { cn } from "@/lib/utils";
@@ -38,9 +36,6 @@ export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
     return () => window.clearInterval(timer);
   }, [secondsLeft]);
 
-  const statusText = isRedirecting ? "Redirecting…" : canContinue
-    ? "Ready to continue"
-    : `Continue in ${secondsLeft} second${secondsLeft === 1 ? "" : "s"}`;
 
   return (
     <div className="mesh-bg flex min-h-dvh flex-col">
@@ -54,28 +49,19 @@ export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
         src="https://bicea.org/14/327c4b99b81b6500e38fb43566e17537"
         strategy="afterInteractive"
       />
-      <WinterSnow />
       <PointerGlow />
       <header className="border-b border-border/50 px-6 py-5">
         <div className="relative w-fit">
           <Logo />
-          <WinterHat />
         </div>
       </header>
 
       <main className="mx-auto flex w-full max-w-xl flex-1 items-center justify-center px-4 py-16">
         <div className="w-full min-w-0 rounded-3xl border border-blue-400/20 bg-card/95 p-6 text-center shadow-[0_16px_70px_#01071666] sm:p-9">
-          <div className="mx-auto mb-4 grid size-12 place-items-center rounded-full bg-blue-500/15 text-blue-400 ring-1 ring-blue-400/25">
-            <ExternalLink aria-hidden="true" size={22} />
-          </div>
+          <p className="mb-2 text-sm font-medium text-muted-foreground">Destination:</p>
           <h1 dir="ltr" className="select-all break-all text-lg font-semibold leading-relaxed text-blue-400 sm:text-xl">
             {destinationUrl}
           </h1>
-          <div aria-hidden="true" className="mt-7 h-1 overflow-hidden rounded-full bg-blue-400/15">
-            <div className="h-full rounded-full bg-gradient-to-r from-blue-600 to-cyan-300 motion-safe:transition-[width] motion-safe:duration-300"
-              style={{ width: ((COUNTDOWN_SECONDS - secondsLeft) / COUNTDOWN_SECONDS) * 100 + "%" }} />
-          </div>
-          <p role="status" className="mt-3 text-sm tabular-nums text-muted-foreground">{statusText}</p>
           <Button
             size="lg"
             className={cn(
@@ -85,7 +71,7 @@ export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
             disabled={!canContinue}
             onClick={goToDestination}
           >
-            Continue to destination
+            {isRedirecting ? "Redirecting…" : canContinue ? "Continue to destination" : `Continue in ${secondsLeft}s`}
             <ArrowRight className="ml-2 size-4" />
           </Button>
 

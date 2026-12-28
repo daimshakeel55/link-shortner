@@ -1,3 +1,4 @@
+import { WinterHat } from "./winter-hat";
 import Link from "next/link";
 import Image from "next/image";
 import { APP_NAME } from "@/lib/constants";
@@ -12,6 +13,8 @@ interface LogoProps {
 export function Logo({ className, showText = true, href = "/" }: LogoProps) {
   return (
     <Link href={href} className={cn("flex items-center gap-2.5", className)}>
+      <span className="relative size-9 shrink-0">
+        <WinterHat compact />
       <Image
         src="/sharkvault-logo.png"
         alt={`${APP_NAME} logo`}
@@ -20,6 +23,7 @@ export function Logo({ className, showText = true, href = "/" }: LogoProps) {
         className="size-9 shrink-0 object-contain"
         priority
       />
+      </span>
       {showText && (
         <span className="text-lg font-semibold tracking-tight">{APP_NAME}</span>
       )}
