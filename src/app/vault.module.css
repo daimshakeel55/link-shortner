@@ -50,7 +50,7 @@
 .preview{background:radial-gradient(ellipse at top left,#2865c5,transparent 80%),#0a244b;align-items:center;overflow:hidden}
 .window,.phone{width:min(100%,410px);padding:24px;background:#071527ed;border:var(--edge);border-radius:22px;box-shadow:0 14px 55px #030a1a66}
 .window i{width:7px;height:7px;border-radius:50%;background:#86a7c9}
-.typing{max-width:100%;width:30ch;font:13px/2 monospace;white-space:nowrap;overflow:hidden;border-right:2px solid var(--blue);color:#bfd5ef}
+.typing{max-width:100%;width:30ch;font:13px/2 monospace;white-space:nowrap;overflow:hidden;border-right:2px solid #2263dc;color:#bfd5ef}
 .short{padding:12px;background:#277aca33;border-radius:14px;color:#82dcff;overflow-wrap:anywhere}
 .preview.deviceStage{padding:36px 12px 0;justify-content:flex-end;background:radial-gradient(ellipse at bottom,#1263bd,#0b2247 65%,#09172c)}
 .phone{position:relative;max-width:292px;height:408px;padding:42px 20px 0;border:7px solid #435673;border-bottom:0;border-radius:42px 42px 0 0;background:linear-gradient(155deg,#162942,#040c19 55%,#082452);box-shadow:0 0 60px #0284ff45,inset 0 0 0 1px #ffffff12;mask-image:linear-gradient(black 78%,transparent)}
