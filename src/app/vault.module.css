@@ -157,3 +157,5 @@
   15%,70% { opacity:1; transform:translateY(0) }
   100% { opacity:0; transform:translateY(-8px) }
 }
+
+.window .typing,.window .short,.window > svg{color:#fff}
