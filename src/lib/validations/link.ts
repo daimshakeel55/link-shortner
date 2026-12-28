@@ -9,7 +9,7 @@ export const createLinkSchema = z.object({
       (url) => url.startsWith("http://") || url.startsWith("https://"),
       "URL must start with http:// or https://"
     ),
-  title: z.string().max(100, "Title must be at most 100 characters").optional(),
+  title: z.string().trim().max(100, "Title must be at most 100 characters").optional(),
   description: z
     .string()
     .max(500, "Description must be at most 500 characters")

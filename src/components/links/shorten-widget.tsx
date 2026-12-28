@@ -12,6 +12,7 @@ import { useCreateLink } from "@/hooks/use-links";
 import type { LinkWithShortUrl } from "@/types";
 
 export function ShortenWidget() {
+  const [title, setTitle] = useState("");
   const [url, setUrl] = useState("");
   const [createdLink, setCreatedLink] = useState<LinkWithShortUrl | null>(null);
   const createLink = useCreateLink();
@@ -31,11 +32,13 @@ export function ShortenWidget() {
 
     try {
       const link = await createLink.mutateAsync({
+        title: title.trim(),
         originalUrl: formattedUrl,
         isActive: true,
       });
       setCreatedLink(link);
       setUrl("");
+      setTitle("");
       toast.success("Link created!");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to create link");
@@ -66,6 +69,9 @@ export function ShortenWidget() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          <Input aria-label="Link title (optional)" placeholder="Link title (optional)"
+            maxLength={100} value={title} onChange={(e) => setTitle(e.target.value)}
+            className="h-12 border-primary/20 bg-background/50" />
           <div className="flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
               <Link2 className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-primary" />

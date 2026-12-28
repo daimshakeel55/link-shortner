@@ -17,7 +17,7 @@ import { useCreateLink, useUpdateLink } from "@/hooks/use-links";
 import type { Link } from "@/types/database";
 
 interface LinkFormProps {
-  link?: Pick<Link, "id" | "original_url" | "is_active">;
+  link?: Pick<Link, "id" | "title" | "original_url" | "is_active">;
   onClose?: () => void;
   mode?: "create" | "edit";
 }
@@ -35,6 +35,7 @@ export function LinkForm({ link, onClose, mode = "create" }: LinkFormProps) {
   } = useForm<CreateLinkInput>({
     resolver: zodResolver(createLinkSchema),
     defaultValues: {
+      title: link?.title ?? "",
       originalUrl: link?.original_url ?? "",
       isActive: link?.is_active ?? true,
     },
@@ -65,7 +66,13 @@ export function LinkForm({ link, onClose, mode = "create" }: LinkFormProps) {
     <div className={onClose ? undefined : "glow-card p-6 md:p-8"}>
       <form data-sequence="" onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         <div className="space-y-2">
-          <Label htmlFor="originalUrl">Paste your long URL</Label>
+          <Label htmlFor="linkTitle">Link title (optional)</Label>
+          <Input id="linkTitle" className="h-12" placeholder="e.g. My latest video"
+            maxLength={100} {...register("title")} />
+          {errors.title && <p className="text-xs text-destructive">{errors.title.message}</p>}
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="originalUrl">Destination URL</Label>
           <div className="relative">
             <Link2 className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-primary" />
             <Input

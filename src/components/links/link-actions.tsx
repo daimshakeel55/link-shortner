@@ -23,10 +23,11 @@ interface Props {
   id: string;
   shortUrl: string;
   destination: string;
+  title: string | null;
   active: boolean;
 }
 
-export function LinkActions({ id, shortUrl, destination, active }: Props) {
+export function LinkActions({ title, id, shortUrl, destination, active }: Props) {
   const [editing, setEditing] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const size = "size-10";
@@ -58,7 +59,7 @@ export function LinkActions({ id, shortUrl, destination, active }: Props) {
         <Dialog open={editing} onOpenChange={setEditing}>
           <DialogContent className="sm:max-w-xl">
             <DialogHeader><DialogTitle>Edit link</DialogTitle></DialogHeader>
-            <LinkForm mode="edit" link={{ id, original_url: destination, is_active: active }}
+            <LinkForm mode="edit" link={{ title, id, original_url: destination, is_active: active }}
               onClose={() => setEditing(false)} />
           </DialogContent>
         </Dialog>

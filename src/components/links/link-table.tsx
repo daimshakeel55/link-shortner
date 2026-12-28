@@ -5,7 +5,7 @@ import type { Link } from "@/types";
 import { getShortUrl } from "@/lib/slug";
 import { LinkActions } from "./link-actions";
 
-type Row = Pick<Link, "id" | "slug" | "original_url" | "created_at" | "click_count" | "is_active"> & { shortUrl?: string };
+type Row = Pick<Link, "id" | "slug" | "title" | "original_url" | "created_at" | "click_count" | "is_active"> & { shortUrl?: string };
 interface Props {
   links: Row[];
   ranked?: boolean;
@@ -34,7 +34,8 @@ export function LinkTable({ links, ranked }: Props) {
             return (
               <tr key={link.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center border-t border-border/60 @3xl:table-row">
                 <td className="min-w-0 py-4 pl-4 pr-1 @3xl:py-6 @3xl:pl-6">
-                  <div title={shortUrl} className="truncate text-base font-semibold">
+                  {link.title && <div title={link.title} className="truncate text-base font-semibold">{link.title}</div>}
+                  <div title={shortUrl} className={link.title ? "mt-1 truncate text-sm text-blue-400" : "truncate text-base font-semibold"}>
                     {ranked && <span className="mr-2 text-base text-muted-foreground">{index + 1}.</span>}
                     {shortUrl}
                   </div>
@@ -45,7 +46,7 @@ export function LinkTable({ links, ranked }: Props) {
                 <td className="hidden px-6 text-base whitespace-nowrap text-foreground/85 @3xl:table-cell">{created}</td>
                 {!ranked && (<td className="col-span-2 px-2 pb-3 @3xl:pr-4 @3xl:pb-0">
                   <div className="flex items-center justify-end">
-                    <LinkActions id={link.id} shortUrl={shortUrl} destination={link.original_url} active={link.is_active} />
+                    <LinkActions title={link.title} id={link.id} shortUrl={shortUrl} destination={link.original_url} active={link.is_active} />
                   </div>
                 </td>)}
               </tr>
