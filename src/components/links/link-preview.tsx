@@ -15,21 +15,12 @@ interface LinkPreviewProps {
   slug: string;
 }
 
-function displayDestination(url: string) {
-  try {
-    return new URL(url).host;
-  } catch {
-    return url;
-  }
-}
-
 const COUNTDOWN_SECONDS = 5;
 
 export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
   const [secondsLeft, setSecondsLeft] = useState(COUNTDOWN_SECONDS);
   const [isRedirecting, setIsRedirecting] = useState(false);
   const canContinue = secondsLeft === 0 && !isRedirecting;
-  const displayUrl = displayDestination(destinationUrl);
 
   const goToDestination = useCallback(() => {
     if (isRedirecting) return;
@@ -77,12 +68,9 @@ export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
           <div className="mx-auto mb-4 grid size-12 place-items-center rounded-full bg-blue-500/15 text-blue-400 ring-1 ring-blue-400/25">
             <ExternalLink aria-hidden="true" size={22} />
           </div>
-          <p className="text-sm text-muted-foreground">Your destination</p>
-          <h1 dir="ltr" className="mt-1 break-all text-2xl font-semibold tracking-tight sm:text-3xl">{displayUrl}</h1>
-          <details className="mt-3 text-sm">
-            <summary className="mx-auto w-fit cursor-pointer text-blue-400 hover:text-blue-300">Full URL</summary>
-            <p dir="ltr" className="mt-3 max-h-32 select-all overflow-y-auto rounded-xl bg-background/70 p-3 text-left break-all text-muted-foreground">{destinationUrl}</p>
-          </details>
+          <h1 dir="ltr" className="select-all break-all text-lg font-semibold leading-relaxed text-blue-400 sm:text-xl">
+            {destinationUrl}
+          </h1>
           <div aria-hidden="true" className="mt-7 h-1 overflow-hidden rounded-full bg-blue-400/15">
             <div className="h-full rounded-full bg-gradient-to-r from-blue-600 to-cyan-300 motion-safe:transition-[width] motion-safe:duration-300"
               style={{ width: ((COUNTDOWN_SECONDS - secondsLeft) / COUNTDOWN_SECONDS) * 100 + "%" }} />
