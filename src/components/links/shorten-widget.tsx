@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Link2, Loader2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
@@ -10,7 +10,8 @@ import { LinkCreated } from "./link-created";
 import { useCreateLink } from "@/hooks/use-links";
 import type { LinkWithShortUrl } from "@/types";
 
-export function ShortenWidget() {
+export function ShortenWidget({ focusOnEmpty = false }: { focusOnEmpty?: boolean }) {
+  const urlInput = useRef<HTMLInputElement>(null);
   const [title, setTitle] = useState("");
   const [url, setUrl] = useState("");
   const [createdLink, setCreatedLink] = useState<LinkWithShortUrl | null>(null);
@@ -20,7 +21,8 @@ export function ShortenWidget() {
     e.preventDefault();
 
     if (!url.trim()) {
-      toast.error("Please enter a URL");
+      if (focusOnEmpty) urlInput.current?.focus();
+      else toast.error("Please enter a URL");
       return;
     }
 
@@ -74,6 +76,7 @@ export function ShortenWidget() {
             <div className="relative flex-1">
               <Link2 className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-primary" />
               <Input
+                ref={urlInput}
                 value={url}
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="Paste your link here"

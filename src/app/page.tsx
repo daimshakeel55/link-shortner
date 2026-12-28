@@ -37,7 +37,7 @@ export default function HomePage() {
           </Suspense>
         </div>
         <div className="mt-12 w-full max-w-[1200px] text-left">
-          <ShortenWidget />
+          <ShortenWidget focusOnEmpty />
         </div>
       </section>
     </main>
