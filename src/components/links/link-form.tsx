@@ -1,5 +1,7 @@
 "use client";
 
+import { LinkCreated } from "./link-created";
+
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -50,7 +52,7 @@ export function LinkForm({ link, onClose, mode = "create" }: LinkFormProps) {
         toast.success("Link updated");
       } else {
         await createLink.mutateAsync(data);
-        toast.success("Link created");
+        return;
       }
       if (onClose) return onClose();
       router.push("/dashboard");
@@ -64,6 +66,12 @@ export function LinkForm({ link, onClose, mode = "create" }: LinkFormProps) {
 
   return (
     <div className={onClose ? undefined : "glow-card p-6 md:p-8"}>
+      {mode === "create" && createLink.data && <LinkCreated link={createLink.data} onDone={() => {
+        createLink.reset();
+        if (onClose) return onClose();
+        router.push("/dashboard");
+        router.refresh();
+      }} />}
       <form data-sequence="" onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         <div className="space-y-2">
           <Label htmlFor="linkTitle">Link title (optional)</Label>

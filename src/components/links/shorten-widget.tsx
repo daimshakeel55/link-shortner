@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Check, Link2, Loader2, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Link2, Loader2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { CopyButton } from "@/components/shared/copy-button";
-import { smoothSpring } from "@/components/shared/motion";
+import { LinkCreated } from "./link-created";
 import { useCreateLink } from "@/hooks/use-links";
 import type { LinkWithShortUrl } from "@/types";
 
@@ -39,7 +38,6 @@ export function ShortenWidget() {
       setCreatedLink(link);
       setUrl("");
       setTitle("");
-      toast.success("Link created!");
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to create link");
     }
@@ -100,32 +98,7 @@ export function ShortenWidget() {
           </div>
         </form>
 
-        <AnimatePresence mode="wait">
-          {createdLink && (
-            <motion.div
-              initial={{ opacity: 0, y: 10, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -6, scale: 0.98 }}
-              transition={smoothSpring}
-              className="mt-6 rounded-xl border border-brand-light/30 bg-gradient-to-r from-primary/10 to-brand-light/10 p-4"
-              style={{ boxShadow: "0 0 30px rgba(59, 130, 246, 0.15)" }}
-            >
-              <div className="flex items-center gap-2 text-sm text-brand-light">
-                <Check className="size-4" />
-                Your link is ready
-              </div>
-              <div className="mt-3 flex items-center gap-2">
-                <p className="flex-1 truncate font-medium text-gradient-vibrant">
-                  {createdLink.shortUrl}
-                </p>
-                <CopyButton value={createdLink.shortUrl} />
-              </div>
-              <p className="mt-2 truncate text-xs text-muted-foreground">
-                → {createdLink.original_url}
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {createdLink && <LinkCreated link={createdLink} onDone={() => setCreatedLink(null)} />}
       </div>
     </div>
   );
