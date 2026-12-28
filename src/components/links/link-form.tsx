@@ -9,7 +9,6 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import {
   createLinkSchema,
   type CreateLinkInput,
@@ -32,8 +31,6 @@ export function LinkForm({ link, onClose, mode = "create" }: LinkFormProps) {
   const {
     register,
     handleSubmit,
-    watch,
-    setValue,
     formState: { errors },
   } = useForm<CreateLinkInput>({
     resolver: zodResolver(createLinkSchema),
@@ -43,7 +40,6 @@ export function LinkForm({ link, onClose, mode = "create" }: LinkFormProps) {
     },
   });
 
-  const isActive = watch("isActive");
 
   async function onSubmit(data: CreateLinkInput) {
     setLoading(true);
@@ -85,22 +81,11 @@ export function LinkForm({ link, onClose, mode = "create" }: LinkFormProps) {
           )}
         </div>
 
-        {mode === "edit" && (
-          <div className="flex items-center justify-between rounded-xl border border-primary/15 p-4">
-            <Label htmlFor="isActive">Link is active</Label>
-            <Switch
-              id="isActive"
-              checked={isActive}
-              onCheckedChange={(checked) => setValue("isActive", checked)}
-            />
-          </div>
-        )}
-
         <div className="flex flex-col gap-3 pt-2 sm:flex-row">
           <Button
             type="submit"
             disabled={loading}
-            className="glow-btn btn-brand h-11 w-full px-6 sm:w-auto"
+            className="glow-btn btn-brand h-11 w-full px-6 sm:w-28"
           >
             {loading ? (
               <Loader2 className="size-4 animate-spin" />
@@ -111,7 +96,7 @@ export function LinkForm({ link, onClose, mode = "create" }: LinkFormProps) {
               </>
             )}
           </Button>
-          <Button type="button" variant="outline" className="w-full sm:w-auto" onClick={() => onClose ? onClose() : router.back()}>
+          <Button type="button" variant="outline" className="h-11 w-full px-6 sm:w-28" onClick={() => onClose ? onClose() : router.back()}>
             Cancel
           </Button>
         </div>
