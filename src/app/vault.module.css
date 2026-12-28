@@ -122,7 +122,7 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .form, .pair[id="how"] { position: relative; }
-  .form:hover::after, .pair[id="how"]:hover::after {
+  .grid > .card:hover::after, .form:hover::after, .pair[id="how"]:hover::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -136,4 +136,24 @@
 @keyframes cardShine {
   from { background-position: 100% 0; }
   to { background-position: 0% 0; }
+}
+
+.card .gain {
+  display:inline-block;
+  margin-left:8px;
+  vertical-align:top;
+  position:static;
+  color:#53ccff;
+  font-size:14px;
+  line-height:1.6;
+  letter-spacing:0;
+  opacity:0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gain { animation: gainRise 2.1s ease-out; }
+}
+@keyframes gainRise {
+  0% { opacity:0; transform:translateY(7px) }
+  15%,70% { opacity:1; transform:translateY(0) }
+  100% { opacity:0; transform:translateY(-8px) }
 }

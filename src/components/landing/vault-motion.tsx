@@ -51,13 +51,39 @@ function Count({value}:{value:number}) {
   return <span ref={ref}>{value.toLocaleString("en-US")}</span>;
 }
 
+// Public illustration only. Keep actual account metrics in the dashboard.
+function ActivityCount({ initial, step, delay }: { initial: number; step: number; delay: number }) {
+  const [ticks, setTicks] = useState(0);
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      window.clearInterval(timer);
+      if (entry.isIntersecting) {
+        timer = window.setInterval(() => {
+          if (!document.hidden && !reduced.matches) setTicks(n => n + 1);
+        }, delay);
+      }
+    });
+    observer.observe(element);
+    return () => { observer.disconnect(); window.clearInterval(timer); };
+  }, [delay]);
+  return <strong ref={ref}>
+    {ticks ? (initial + ticks * step).toLocaleString("en-US") : <Count value={initial}/>}
+    {ticks > 0 && <sup key={ticks} className={s.gain} aria-hidden="true">+{step}</sup>}
+  </strong>;
+}
+
 export function Pulse() {
   return <div className={s.card}>
     <div className={s.line}>Links</div>
-    <strong><Count value={48}/></strong>
+    <ActivityCount initial={48} step={1} delay={4800}/>
     <div className={s.orbit} aria-hidden="true"><i/><Image src="/sharkvault-logo.png" width={38} height={38} alt=""/></div>
     <div className={s.line}>Total views</div>
-    <strong><Count value={1284}/></strong>
+    <ActivityCount initial={1284} step={3} delay={3200}/>
     <div className={s.track}><i/></div>
   </div>
 }
