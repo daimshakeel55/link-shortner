@@ -94,7 +94,7 @@ export function Chart() {
 }
 
 const steps = [
-  ["Create","Paste your destination and give it a title so you can find it later.","Video Pack","drive.google.com/file/d/…/view"],
+  ["Create","Paste your destination and give it a title so you can find it later.","My File","drive.google.com/file/d/…/view"],
   ["Share","Copy the short URL and share it with your audience.","Link created","sharkvault.net/a7K9pQ2"],
   ["Track","Compare daily and weekly views in your private dashboard.","Weekly views","1,284 views"],
 ];
