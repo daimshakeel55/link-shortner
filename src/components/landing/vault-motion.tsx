@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, Check, Pause, Play, Link2, Copy, ChartNoAxesCombined } from "lucide-react";
+import { ArrowLeft, Check, Link2, Copy, ChartNoAxesCombined } from "lucide-react";
 import s from "@/app/vault.module.css";
 
 const sections = [["home","Home"],["shorten","Shorten"],["about","About"],["how","How it works"],["faq","FAQ"]];
@@ -119,8 +119,7 @@ export function Walkthrough(){
       <span className={s.tag}>How it works</span>
       <h2>{step+1}. {steps[step][0]} your link</h2>
       <p>{steps[step][1]}</p>
-      <div className={s.controls}>{steps.map(([name],i)=><button key={name} aria-pressed={step===i} onClick={()=>{setPlaying(false);setStep(i)}}>{name}</button>)}
-      <button aria-label={playing?"Pause steps":"Play steps"} onClick={()=>setPlaying(!playing)}>{playing?<Pause size={15}/>:<Play size={15}/>}</button></div>
+      <div className={s.controls}>{steps.map(([name],i)=><button key={name} aria-pressed={step===i} onClick={()=>setStep(i)}>{name}</button>)}</div>
       <div className={s.progress}>{playing && <i key={step}/>}</div>
     </div>
     <div className={s.preview+" "+s.deviceStage}>
