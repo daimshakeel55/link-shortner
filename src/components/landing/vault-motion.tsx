@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Pause, Play, Link2, Copy, ChartNoAxesCombined } from "lucide-react";
+import { ArrowLeft, Check, Pause, Play, Link2, Copy, ChartNoAxesCombined } from "lucide-react";
 import s from "@/app/vault.module.css";
 
 const sections = [["home","Home"],["shorten","Shorten"],["about","About"],["how","How it works"],["faq","FAQ"]];
@@ -123,9 +123,23 @@ export function Walkthrough(){
       <button aria-label={playing?"Pause steps":"Play steps"} onClick={()=>setPlaying(!playing)}>{playing?<Pause size={15}/>:<Play size={15}/>}</button></div>
       <div className={s.progress}>{playing && <i key={step}/>}</div>
     </div>
-    <div className={s.preview}><div key={step} className={s.phone}>
-      <Icon size={36} className="text-sky-300"/><strong>{steps[step][2]}</strong>
-      <div className={s.short}>{steps[step][3]}</div>
-    </div></div>
+    <div className={s.preview+" "+s.deviceStage}>
+      <div className={s.phone} aria-hidden="true">
+        <div className="flex items-center justify-between"><ArrowLeft size={16}/><Icon size={17} className="text-sky-300"/></div>
+        <div key={step} className={s.screen}>
+          <strong>{["New link","Link created","Weekly views"][step]}</strong>
+          <p>{["Add a title and destination.","Your link is ready to share.","Last 7 days"][step]}</p>
+          {step === 2 ? <>
+            <strong>1,284</strong>
+            <div className={s.bars}>{values.map((v,i)=><i key={v} style={{height:v/3.1+"%",animationDelay:i*65+"ms"}}/>)}</div>
+          </> : <>
+            Title <div>{steps[0][2]}</div>
+            {step ? "Short link" : "Destination URL"}
+            <div>{step ? steps[1][3] : "drive.google.com/file/d/…"}</div>
+          </>}
+          <b><Check size={15}/>{["Link created","Link copied","Views updated"][step]}</b>
+        </div>
+      </div>
+    </div>
   </section>
 }

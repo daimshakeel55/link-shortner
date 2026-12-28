@@ -52,7 +52,17 @@
 .window i{width:7px;height:7px;border-radius:50%;background:#86a7c9}
 .typing{max-width:100%;width:30ch;font:13px/2 monospace;white-space:nowrap;overflow:hidden;border-right:2px solid var(--blue);color:#bfd5ef}
 .short{padding:12px;background:#277aca33;border-radius:14px;color:#82dcff;overflow-wrap:anywhere}
-.phone{max-width:300px;display:grid;gap:20px;justify-items:center;text-align:center;padding:34px 18px;border:6px solid #183657;border-radius:36px}
+.preview.deviceStage{padding:36px 12px 0;justify-content:flex-end;background:radial-gradient(ellipse at bottom,#1263bd,#0b2247 65%,#09172c)}
+.phone{position:relative;max-width:292px;height:408px;padding:42px 20px 0;border:7px solid #435673;border-bottom:0;border-radius:42px 42px 0 0;background:linear-gradient(155deg,#162942,#040c19 55%,#082452);box-shadow:0 0 60px #0284ff45,inset 0 0 0 1px #ffffff12;mask-image:linear-gradient(black 78%,transparent)}
+.phone:before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:#435673;width:98px;height:20px;border-radius:0 0 13px 13px}
+.screen{margin-top:17px;font-size:12px;color:#cad8ee}
+.screen strong{display:block;font-size:18px;color:white}
+.screen p{margin:2px 0 16px}
+.screen>div:not(.bars){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:4px 0 12px;padding:10px;border:1px solid #c4deff38;border-radius:10px;background:#a4cfff17;color:white}
+.screen b{display:flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(110deg,#367ff6,#1953c8);color:white;border-radius:11px;padding:11px;margin-top:16px;box-shadow:0 7px 22px #157aff50}
+.bars{display:flex;align-items:end;height:100px;gap:8px}
+.bars i{flex:1;background:linear-gradient(#62dcff,#2269ef);border-radius:6px;transform-origin:bottom}
+@media(prefers-reduced-motion:no-preference){.screen{animation:arrive .45s ease-out backwards}.screen b{animation:arrive .5s .8s backwards}.bars i{animation:fill .7s backwards}}
 .controls{flex-wrap:wrap}
 .controls button{cursor:pointer;padding:8px 12px}
 .progress,.questions details{width:100%}
