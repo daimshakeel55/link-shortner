@@ -52,9 +52,16 @@ function Count({value}:{value:number}) {
 }
 
 // Public illustration only. Keep actual account metrics in the dashboard.
-function ActivityCount({ initial, step, delay }: { initial: number; step: number; delay: number }) {
-  const [ticks, setTicks] = useState(0);
-  const ref = useRef<HTMLElement>(null);
+function ActivityCount({ initial, step, ticks }: { initial: number; step: number; ticks: number }) {
+  return <strong>
+    {ticks ? (initial + ticks * step).toLocaleString("en-US") : <Count value={initial}/>}
+    {ticks > 0 && <sup key={ticks} className={s.gain} aria-hidden="true">+{step}</sup>}
+  </strong>;
+}
+
+export function Pulse() {
+  const [beat, setBeat] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
@@ -63,27 +70,21 @@ function ActivityCount({ initial, step, delay }: { initial: number; step: number
     const observer = new IntersectionObserver(([entry]) => {
       window.clearInterval(timer);
       if (entry.isIntersecting) {
+        // A shared 24-beat loop keeps both resets together every 32 seconds.
         timer = window.setInterval(() => {
-          if (!document.hidden && !reduced.matches) setTicks(n => n + 1);
-        }, delay);
+          if (!document.hidden && !reduced.matches) setBeat(n => (n + 1) % 24);
+        }, 4000 / 3);
       }
     });
     observer.observe(element);
     return () => { observer.disconnect(); window.clearInterval(timer); };
-  }, [delay]);
-  return <strong ref={ref}>
-    {ticks ? (initial + ticks * step).toLocaleString("en-US") : <Count value={initial}/>}
-    {ticks > 0 && <sup key={ticks} className={s.gain} aria-hidden="true">+{step}</sup>}
-  </strong>;
-}
-
-export function Pulse() {
-  return <div className={s.card}>
+  }, []);
+  return <div ref={ref} className={s.card}>
     <div className={s.line}>Links</div>
-    <ActivityCount initial={48} step={1} delay={4000}/>
+    <ActivityCount initial={48} step={1} ticks={Math.floor(beat / 3)}/>
     <div className={s.orbit} aria-hidden="true"><i/><Image src="/sharkvault-logo.png" width={38} height={38} alt=""/></div>
     <div className={s.line}>Total views</div>
-    <ActivityCount initial={1284} step={3} delay={2650}/>
+    <ActivityCount initial={1284} step={3} ticks={Math.floor(beat / 2)}/>
     <div className={s.track}><i/></div>
   </div>
 }
