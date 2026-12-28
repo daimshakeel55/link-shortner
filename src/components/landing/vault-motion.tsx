@@ -59,7 +59,7 @@ function ActivityCount({ initial, step, ticks }: { initial: number; step: number
   </strong>;
 }
 
-export function Pulse() {
+export function ActivityGrid({ children }: { children: React.ReactNode }) {
   const [beat, setBeat] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -79,19 +79,29 @@ export function Pulse() {
     observer.observe(element);
     return () => { observer.disconnect(); window.clearInterval(timer); };
   }, []);
-  return <div ref={ref} className={s.card}>
+  const ticks = Math.floor(beat / 2);
+  return <div ref={ref} className={s.grid} id="shorten">
+    <Pulse beat={beat} ticks={ticks}/>
+    {children}
+    <Chart ticks={ticks}/>
+  </div>;
+}
+
+function Pulse({ beat, ticks }: { beat: number; ticks: number }) {
+  return <div className={s.card}>
     <div className={s.line}>Links</div>
     <ActivityCount initial={48} step={1} ticks={Math.floor(beat / 3)}/>
     <div className={s.orbit} aria-hidden="true"><i/><Image src="/sharkvault-logo.png" width={38} height={38} alt=""/></div>
     <div className={s.line}>Total views</div>
-    <ActivityCount initial={1284} step={3} ticks={Math.floor(beat / 2)}/>
+    <ActivityCount initial={1284} step={3} ticks={ticks}/>
     <div className={s.track}><i/></div>
   </div>
 }
 
-const values = [92,156,118,208,170,304,236];
+const baseViews = [92,156,118,208,170,304,236];
 const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-export function Chart() {
+function Chart({ ticks }: { ticks: number }) {
+  const values = baseViews.map((v, i) => i === 6 ? v + ticks * 3 : v);
   const [day,setDay] = useState(5);
   const [hover,setHover] = useState<number|null>(null);
   useEffect(()=>{
@@ -104,7 +114,7 @@ export function Chart() {
   const line=points.map(([x,y],i)=>i ? "C"+(x-20)+" "+points[i-1][1]+" "+(x-20)+" "+y+" "+x+" "+y : "M"+x+" "+y).join(" ");
   return <div className={s.card}>
     <div className={s.line}>Weekly views</div>
-    <strong><Count value={1284}/></strong>
+    <ActivityCount initial={1284} step={3} ticks={ticks}/>
     <div className={s.line}>Last 7 days</div>
     <div className={s.chart} onMouseLeave={()=>setHover(null)}>
       <span style={{left:(12+current*12.6)+"%"}}>{days[current]} · {values[current]}</span>

@@ -8,7 +8,7 @@ import { Logo } from "@/components/shared/logo";
 import { JsonLd } from "@/components/shared/json-ld";
 
 import { ArrowDown, ArrowUp, Layers, Plus } from "lucide-react";
-import { Menu, Pulse, Chart, Walkthrough } from "@/components/landing/vault-motion";
+import { Menu, ActivityGrid, Walkthrough } from "@/components/landing/vault-motion";
 import s from "./vault.module.css";
 
 export const dynamic = "force-dynamic";
@@ -43,11 +43,9 @@ export default function HomePage() {
         <h1>Link <span>Shortener</span></h1>
         <p>Share a clean URL in your videos, posts, and chats.<br/>See which links people open.</p>
       </div>
-      <div className={s.grid} id="shorten">
-        <Pulse />
+      <ActivityGrid>
         <div className={s.form}><ShortenWidget focusOnEmpty /></div>
-        <Chart />
-      </div>
+        </ActivityGrid>
       <a href="#about" className={s.down} aria-label="About SharkVault"><ArrowDown size={19}/></a>
     </section>
     <div className={s.lower}>
