@@ -14,7 +14,6 @@ const authPrefixes = [
   "/login",
   "/register",
   "/forgot-password",
-  "/reset-password",
 ];
 
 function matchesPrefix(pathname: string, prefixes: string[]) {
