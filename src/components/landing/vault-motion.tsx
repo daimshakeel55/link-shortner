@@ -80,10 +80,10 @@ function ActivityCount({ initial, step, delay }: { initial: number; step: number
 export function Pulse() {
   return <div className={s.card}>
     <div className={s.line}>Links</div>
-    <ActivityCount initial={48} step={1} delay={4800}/>
+    <ActivityCount initial={48} step={1} delay={4000}/>
     <div className={s.orbit} aria-hidden="true"><i/><Image src="/sharkvault-logo.png" width={38} height={38} alt=""/></div>
     <div className={s.line}>Total views</div>
-    <ActivityCount initial={1284} step={3} delay={3200}/>
+    <ActivityCount initial={1284} step={3} delay={2650}/>
     <div className={s.track}><i/></div>
   </div>
 }

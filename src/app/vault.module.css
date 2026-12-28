@@ -150,7 +150,7 @@
   opacity:0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .gain { animation: gainRise 2.1s ease-out; }
+  .gain { animation: gainRise 1.75s ease-out; }
 }
 @keyframes gainRise {
   0% { opacity:0; transform:translateY(7px) }
