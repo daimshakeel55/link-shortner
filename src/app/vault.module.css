@@ -121,8 +121,8 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .form { position: relative; }
-  .form:hover::after {
+  .form, .pair[id="how"] { position: relative; }
+  .form:hover::after, .pair[id="how"]:hover::after {
     content: "";
     position: absolute;
     inset: 0;
