@@ -51,21 +51,26 @@ export function SettingsContent() {
   async function onProfileSubmit(data: ProfileInput) {
     setSaving(true);
 
-    const res = await fetch("/api/account/profile", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
+    try {
+      const res = await fetch("/api/account/profile", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
 
-    const result = (await res.json()) as { error?: string };
+      const result = (await res.json()) as { error?: string };
 
-    if (!res.ok) {
-      toast.error(result.error ?? "Failed to update profile");
-    } else {
-      toast.success("Profile updated");
-      router.refresh();
+      if (!res.ok) {
+        toast.error(result.error ?? "Failed to update profile");
+      } else {
+        toast.success("Profile updated");
+        router.refresh();
+      }
+    } catch {
+      toast.error("Could not confirm the profile update. Please try again.");
+    } finally {
+      setSaving(false);
     }
-    setSaving(false);
   }
 
   async function onPasswordSubmit(data: PasswordChangeInput) {

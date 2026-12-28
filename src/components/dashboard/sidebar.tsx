@@ -1,6 +1,8 @@
 "use client";
 
 import { usePrefetchLinks } from "@/hooks/use-links";
+import { useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import styles from "./dashboard-motion.module.css";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -31,6 +33,7 @@ const navItems = [
 ];
 
 export function DashboardSidebar({name, email}: {name: string; email?: string}) {
+  const queryClient = useQueryClient();
   const prefetchLinks = usePrefetchLinks();
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -44,12 +47,13 @@ export function DashboardSidebar({name, email}: {name: string; email?: string}) 
 
   async function handleSignOut() {
     try {
-      await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
-      await fetch("/api/demo/login", { method: "DELETE" });
+      const response = await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
+      if (!response.ok) throw new Error("Logout failed");
+      queryClient.clear();
+      window.location.replace("/login");
     } catch {
-      // ignore
+      toast.error("Couldn’t sign out. Please try again.");
     }
-    window.location.href = "/login";
   }
 
   const sidebarContent = (

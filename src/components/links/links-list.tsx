@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Link2,
   Plus,
@@ -18,10 +18,16 @@ export function LinksPageContent() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
 
-  const { data, isLoading } = useLinks({
+  const { data, isLoading, isError, refetch } = useLinks({
     page,
     search: search || undefined,
   });
+
+  useEffect(() => {
+    if (data && page > Math.max(1, data.totalPages)) {
+      setPage(Math.max(1, data.totalPages));
+    }
+  }, [data, page]);
 
   return (
     <>
@@ -46,7 +52,13 @@ export function LinksPageContent() {
           </div>
         </div>
 
-        {isLoading ? (
+        {isError && (
+          <div role="alert" className="flex items-center justify-between gap-3">
+            <span>{data ? "Couldn’t refresh links. Showing saved results." : "Couldn’t load links."}</span>
+            <Button variant="outline" onClick={() => void refetch()}>Retry</Button>
+          </div>
+        )}
+        {isError && !data ? null : isLoading || (data && page > Math.max(1, data.totalPages)) ? (
           <div className="space-y-2">
             {Array.from({ length: 5 }).map((_, i) => (
               <Skeleton key={i} className="h-16 w-full rounded-lg" />

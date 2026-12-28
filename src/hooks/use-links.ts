@@ -11,6 +11,7 @@ interface LinksQueryParams {
 
 async function apiFetch(url: string, options?: RequestInit) {
   const res = await fetch(url, {
+    cache: "no-store",
     ...options,
     credentials: "same-origin",
   });
@@ -110,15 +111,21 @@ export function useDashboardStats(initialData?: DashboardStats) {
   });
 }
 
+async function refreshLinkData(client: ReturnType<typeof useQueryClient>) {
+  await Promise.all(["links", "analytics", "dashboard-stats"].map(async (key) => {
+    const filter = { queryKey: [key] };
+    // A prefetch started before the write could otherwise repopulate stale data.
+    await client.cancelQueries(filter);
+    client.removeQueries({ ...filter, type: "inactive" });
+    void client.invalidateQueries(filter);
+  }));
+}
+
 export function useCreateLink() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: createLink,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["links"] });
-      queryClient.invalidateQueries({ queryKey: ["analytics"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
-    },
+    onSuccess: () => refreshLinkData(queryClient),
   });
 }
 
@@ -127,11 +134,7 @@ export function useUpdateLink() {
   return useMutation({
     mutationFn: ({ id, data }: { id: string; data: Record<string, unknown> }) =>
       updateLink(id, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["links"] });
-      queryClient.invalidateQueries({ queryKey: ["analytics"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
-    },
+    onSuccess: () => refreshLinkData(queryClient),
   });
 }
 
@@ -139,11 +142,7 @@ export function useDeleteLink() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: deleteLink,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["links"] });
-      queryClient.invalidateQueries({ queryKey: ["analytics"] });
-      queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
-    },
+    onSuccess: () => refreshLinkData(queryClient),
   });
 }
 
