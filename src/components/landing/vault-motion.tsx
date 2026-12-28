@@ -167,7 +167,7 @@ export function Walkthrough(){
           <p>{["Add a title and destination.","Your link is ready to share.","Last 7 days"][step]}</p>
           {step === 2 ? <>
             <strong>1,284</strong>
-            <div className={s.bars}>{values.map((v,i)=><i key={v} style={{height:v/3.1+"%",animationDelay:i*65+"ms"}}/>)}</div>
+            <div className={s.bars}>{baseViews.map((v,i)=><i key={v} style={{height:v/3.1+"%",animationDelay:i*65+"ms"}}/>)}</div>
           </> : <>
             Title <div>{steps[0][2]}</div>
             {step ? "Short link" : "Destination URL"}
