@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Logo } from "@/components/shared/logo";
 import { LinkButton } from "@/components/shared/link-button";
@@ -19,6 +19,8 @@ import {
   type ResetPasswordInput,
 } from "@/lib/validations/auth";
 import { navigateAfterAuth } from "@/lib/auth/redirect";
+
+const actionStyle = "btn-brand glow-btn h-12 w-full gap-3 rounded-xl font-semibold";
 
 export function RecoveryForm({ reset = false, expired = false }: { reset?: boolean; expired?: boolean }) {
   const [loading, setLoading] = useState(false);
@@ -98,7 +100,7 @@ export function RecoveryForm({ reset = false, expired = false }: { reset?: boole
           </p>
         </div>
 
-        {sent ? <Button className="w-full" onClick={() => setSent(false)}>Try again</Button> : !reset ? (
+        {sent ? <Button className={actionStyle} onClick={() => setSent(false)}>Try again <ArrowRight aria-hidden="true" /></Button> : !reset ? (
           <form
             onSubmit={emailForm.handleSubmit(sendLink)}
             className="space-y-4"
@@ -123,9 +125,10 @@ export function RecoveryForm({ reset = false, expired = false }: { reset?: boole
               <p className="text-xs text-destructive">{formError}</p>
             )}
 
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" className={actionStyle} disabled={loading}>
               {loading && <Loader2 className="mr-2 size-4 animate-spin" />}
               Send reset link
+              {!loading && <ArrowRight aria-hidden="true" />}
             </Button>
           </form>
         ) : (
@@ -164,9 +167,10 @@ export function RecoveryForm({ reset = false, expired = false }: { reset?: boole
               <p className="text-xs text-destructive">{formError}</p>
             )}
 
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" className={actionStyle} disabled={loading}>
               {loading && <Loader2 className="mr-2 size-4 animate-spin" />}
               Set new password
+              {!loading && <ArrowRight aria-hidden="true" />}
             </Button>
           </form>
         )}
