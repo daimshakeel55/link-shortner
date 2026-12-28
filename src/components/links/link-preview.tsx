@@ -6,6 +6,7 @@ import { PointerGlow } from "@/components/shared/pointer-glow";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/shared/logo";
+import styles from "./continue-shine.module.css";
 import { cn } from "@/lib/utils";
 
 interface LinkPreviewProps {
@@ -108,6 +109,7 @@ export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
             size="lg"
             className={cn(
               "glow-btn btn-brand mt-5 h-12 w-full text-base",
+              canContinue && !isRedirecting && styles.shine,
               !canContinue && "pointer-events-none opacity-50"
             )}
             disabled={!canContinue}

@@ -1,0 +1,20 @@
+@media (prefers-reduced-motion: no-preference) {
+  .shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 34%, #ffffff12 43%, #ffffff45 50%, #ffffff12 57%, transparent 66%);
+    animation: sweep 3.6s ease-in-out infinite;
+  }
+
+  @keyframes sweep {
+    0% { transform: translateX(-80%); }
+    36%, 100% { transform: translateX(80%); }
+  }
+}
