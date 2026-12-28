@@ -98,6 +98,7 @@ export function SettingsContent() {
       toast.error(result.error ?? "Failed to update profile");
     } else {
       toast.success("Profile updated");
+      router.refresh();
     }
     setSaving(false);
   }

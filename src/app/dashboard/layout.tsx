@@ -41,7 +41,7 @@ export default async function DashboardLayout({
 
     return (
       <div className="flex min-h-screen">
-        <DashboardSidebar />
+        <DashboardSidebar name={session.fullName || session.username || session.email?.split("@")[0] || "Account"} email={session.email} />
         <GlowBackground>
           <main className="min-h-screen flex-1 overflow-x-hidden overflow-y-auto pt-14 md:pt-0">
             {children}

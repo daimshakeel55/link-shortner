@@ -29,7 +29,7 @@ const navItems = [
   { href: "/dashboard/settings", label: "Settings", icon: Settings },
 ];
 
-export function DashboardSidebar() {
+export function DashboardSidebar({name, email}: {name: string; email?: string}) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -66,7 +66,7 @@ export function DashboardSidebar() {
         <Plus aria-hidden="true" className="size-4" />
         Create link
       </Link>
-      <ScrollArea className="flex-1 px-3 py-4">
+      <ScrollArea className="min-h-0 flex-1 px-3 py-4">
         <nav className={cn(styles.navigation, "space-y-1")}>
           {navItems.map((item) => {
             const isActive =
@@ -101,15 +101,22 @@ export function DashboardSidebar() {
         </nav>
       </ScrollArea>
       <Separator />
-      <div className="p-3">
-        <Button
-          variant="ghost"
-          className="w-full justify-start gap-3 text-muted-foreground"
-          onClick={handleSignOut}
-        >
-          <LogOut className="size-4" />
-          Sign out
-        </Button>
+      <div className="shrink-0 space-y-3 p-3">
+        <Link href="/dashboard/settings" onClick={() => setMobileOpen(false)}
+          className="flex min-w-0 items-center gap-3 rounded-xl p-1 transition-colors hover:bg-accent/60">
+          <span className="grid size-9 shrink-0 place-items-center rounded-full border border-border bg-secondary text-sm font-semibold">
+            {name.trim().charAt(0).toUpperCase() || "A"}
+          </span>
+          <span className="min-w-0 text-sm">
+            <span className="block truncate font-semibold">{name}</span>
+            <span className="block truncate text-xs text-muted-foreground" title={email}>{email}</span>
+          </span>
+        </Link>
+        <div className="flex gap-2">
+          <Button variant="outline" className="h-10 flex-1 gap-2 rounded-xl" onClick={handleSignOut}>
+            <LogOut className="size-4" /> Sign out
+          </Button>
+        </div>
       </div>
     </div>
   );
@@ -125,7 +132,7 @@ export function DashboardSidebar() {
         <Menu className="size-5" />
       </Button>
 
-      <aside className="hidden w-64 shrink-0 border-r border-border bg-sidebar md:block">
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 border-r border-border bg-sidebar md:block">
         {sidebarContent}
       </aside>
 
