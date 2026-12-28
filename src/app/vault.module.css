@@ -119,3 +119,21 @@
   .intro p{padding:0 12px}
   .intro h1{font-size:clamp(35px,10.7vw,55px)}
 }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .form { position: relative; }
+  .form:hover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(110deg, transparent 36%, #ffffff0a 43%, #ffffff32 50%, #ffffff0a 57%, transparent 64%) 100% 0 / 300% 100% no-repeat;
+    animation: cardShine 950ms ease-in-out;
+  }
+}
+@keyframes cardShine {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
