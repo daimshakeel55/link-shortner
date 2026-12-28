@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2, Trash2 } from "lucide-react";
+import { ArrowRight, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { DashboardHeader } from "@/components/dashboard/sidebar";
 import { Button } from "@/components/ui/button";
@@ -203,9 +203,10 @@ export function SettingsContent() {
                 <Label htmlFor="email">Email</Label>
                 <Input id="email" value={email} disabled />
               </div>
-              <Button type="submit" disabled={saving}>
+              <Button type="submit" size="lg" className="glow-btn btn-brand h-12 px-8" disabled={saving}>
                 {saving && <Loader2 className="mr-2 size-4 animate-spin" />}
                 Save changes
+                {!saving && <ArrowRight aria-hidden="true" className="ml-2 size-4" />}
               </Button>
             </form>
           </CardContent>
@@ -262,11 +263,12 @@ export function SettingsContent() {
                   </p>
                 )}
               </div>
-              <Button type="submit" disabled={passwordSaving}>
+              <Button type="submit" size="lg" className="glow-btn btn-brand h-12 px-8" disabled={passwordSaving}>
                 {passwordSaving && (
                   <Loader2 className="mr-2 size-4 animate-spin" />
                 )}
                 Update password
+                {!passwordSaving && <ArrowRight aria-hidden="true" className="ml-2 size-4" />}
               </Button>
             </form>
           </CardContent>
