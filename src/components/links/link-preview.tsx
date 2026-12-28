@@ -56,12 +56,18 @@ export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
 
   const goToDestination = useCallback((event: MouseEvent<HTMLButtonElement>) => {
     if (!canContinue || pending.current !== null) return;
-    setIsRedirecting(true);
-    const go = () => window.location.assign(destinationUrl);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-        !event.currentTarget.animate) return go();
-    pending.current = window.setTimeout(go, 350);
-    burst(event.currentTarget);
+    const button = event.currentTarget;
+    // Let document-level click listeners finish before changing the button or DOM.
+    pending.current = window.setTimeout(() => {
+      const go = () => window.location.assign(destinationUrl);
+      if (!button.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        go();
+        return;
+      }
+      pending.current = window.setTimeout(go, 350);
+      setIsRedirecting(true);
+      burst(button);
+    }, 0);
   }, [destinationUrl, canContinue]);
 
   useEffect(() => {
