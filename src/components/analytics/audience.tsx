@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Users, Monitor, Smartphone, Tablet, Globe, Layers } from "lucide-react";
 
-const colors = ["#438aff","#ffffff","#1d4ed8","#bfdbfe","#2563eb","#93c5fd","#608fff"];
+const colors = ["#2864eb","#438aff","#63a3ff","#88bbff","#b1d4ff","#d8eaff","#ffffff"];
 type Report = {total:number; rows:{name:string;count:number}[]};
 const percent = (n:number) => n > 0 && n < 0.5 ? "<1%" : Math.round(n) + "%";
 
@@ -20,11 +20,11 @@ export function Audience({period}:{period:string}) {
     staleTime:60000,refetchInterval:120000,retry:1,
   });
   let offset = 0;
-  const rows = (data?.rows ?? []).map(({name,count},i) => {
+  const rows = (data?.rows ?? []).map(({name,count},i,items) => {
     const share = count * 100 / (data?.total || 1);
     const start = offset;
     offset += share;
-    return {name,count,share,color:colors[i],start,end:offset};
+    return {name,count,share,color:colors[Math.round(i * (colors.length - 1) / Math.max(1, items.length - 1))],start,end:offset};
   });
   const first = rows[0];
   return (
