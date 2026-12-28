@@ -50,7 +50,7 @@
 .preview{background:radial-gradient(ellipse at top left,#2865c5,transparent 80%),#0a244b;align-items:center;overflow:hidden}
 .window,.phone{width:min(100%,410px);padding:24px;background:#071527ed;border:var(--edge);border-radius:22px;box-shadow:0 14px 55px #030a1a66}
 .window i{width:7px;height:7px;border-radius:50%;background:#86a7c9}
-.typing{max-width:100%;width:31ch;font:13px/2 monospace;white-space:nowrap;overflow:hidden;border-right:2px solid var(--blue);color:#bfd5ef}
+.typing{max-width:100%;width:30ch;font:13px/2 monospace;white-space:nowrap;overflow:hidden;border-right:2px solid var(--blue);color:#bfd5ef}
 .short{padding:12px;background:#277aca33;border-radius:14px;color:#82dcff;overflow-wrap:anywhere}
 .phone{max-width:300px;display:grid;gap:20px;justify-items:center;text-align:center;padding:34px 18px;border:6px solid #183657;border-radius:36px}
 .controls{flex-wrap:wrap}
@@ -66,7 +66,7 @@
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes fill{from{transform:scaleX(0)}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@keyframes type{0%,10%{width:0}65%,100%{width:31ch}}
+@keyframes type{0%,10%{width:0}65%,100%{width:30ch}}
 @media(prefers-reduced-motion:no-preference){
   
   .intro>*,.grid>*,.pair[data-shown]>* ,.phone,.questions details[open] p{animation:arrive .7s ease-out backwards}
@@ -79,7 +79,7 @@
   .track i{animation:fill 1.6s ease-out}
   .progress i{animation:fill 5.5s linear}
   .chart path[stroke]{stroke-dasharray:1;animation:draw 2s ease-out}
-  .typing{animation:type 5s steps(31) infinite}
+  .typing{animation:type 5s steps(30) infinite}
 }
 @media(max-width:1050px){
   .grid{grid-template-columns:1fr 1fr}

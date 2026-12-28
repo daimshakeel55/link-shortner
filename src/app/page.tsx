@@ -63,8 +63,8 @@ export default function HomePage() {
             <div className="flex items-center gap-2 border-b border-white/10 pb-4 text-xs text-slate-300">
               <i/><i/><i/><span className="ml-2">sharkvault.net / links</span>
             </div>
-            <strong className="mt-6 block">Creator guide</strong>
-            <div className={s.typing}>example.com/resources/guide.pdf</div>
+            <strong className="mt-6 block">Video Pack</strong>
+            <div className={s.typing}>drive.google.com/file/d/…/view</div>
             <ArrowDown className="my-4 text-sky-300" size={18}/>
             <div className={s.short}>sharkvault.net/a7K9pQ2</div>
           </div>
