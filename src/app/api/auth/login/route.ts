@@ -38,11 +38,12 @@ async function resolveEmail(identifier: string) {
     };
   }
 
-  const { data: profile, error } = await admin
-    .from("profiles")
-    .select("email")
-    .eq("username", trimmed)
-    .maybeSingle();
+  const ownerId = process.env.SHARKVAULT_OWNER_ID;
+  if (!ownerId || !trimmed) {
+    return { email: null, source: "username_lookup" as const };
+  }
+
+  const { data, error } = await admin.auth.admin.getUserById(ownerId);
 
   if (error) {
     return {
@@ -54,7 +55,9 @@ async function resolveEmail(identifier: string) {
   }
 
   return {
-    email: profile?.email ?? null,
+    email: hasAccess(data.user) && data.user.user_metadata?.username === trimmed
+      ? data.user.email ?? null
+      : null,
     source: "username_lookup" as const,
   };
 }
@@ -101,7 +104,6 @@ export async function POST(request: Request) {
         "resolve_email",
         resolved.lookupError ?? "No account found for that email or username",
         {
-          identifier: parsed.data.email.trim(),
           source: resolved.source,
           lookupCode:
             "lookupCode" in resolved ? resolved.lookupCode : undefined,
@@ -109,9 +111,7 @@ export async function POST(request: Request) {
       );
       return NextResponse.json(
         {
-          error:
-            resolved.lookupError ??
-            "No account found for that email or username",
+          error: "Invalid login credentials",
         },
         { status: 401 }
       );
@@ -138,7 +138,6 @@ export async function POST(request: Request) {
           status: error.status,
           code: error.code,
         },
-        email: resolved.email,
         stack: error.stack,
       });
 

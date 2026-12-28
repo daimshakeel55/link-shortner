@@ -28,7 +28,6 @@ export interface SessionDiagnostics {
 type ProfileRow = {
   email: string;
   full_name: string | null;
-  username?: string | null;
 };
 
 async function fetchProfile(
@@ -37,21 +36,12 @@ async function fetchProfile(
 ): Promise<ProfileRow | null> {
   const { data, error } = await supabase
     .from("profiles")
-    .select("email, full_name, username")
-    .eq("id", userId)
-    .maybeSingle();
-
-  if (!error) return data;
-
-  console.error("Profile fetch failed:", error.message);
-
-  const { data: fallback } = await supabase
-    .from("profiles")
     .select("email, full_name")
     .eq("id", userId)
     .maybeSingle();
 
-  return fallback;
+  if (error) throw new Error(error.message);
+  return data;
 }
 
 export async function diagnoseSession(): Promise<SessionDiagnostics[]> {
@@ -132,7 +122,7 @@ export const getSessionUser = cache(async function getSessionUser(includeProfile
         error: authError,
       } = await supabase.auth.getUser();
 
-      if (authError) {
+      if (authError && authError.name !== "AuthSessionMissingError") {
         console.error("Auth session lookup failed:", authError.message);
       }
 
@@ -157,7 +147,6 @@ export const getSessionUser = cache(async function getSessionUser(includeProfile
               ? metadata.full_name
               : undefined),
           username:
-            profile?.username ??
             (typeof metadata.username === "string"
               ? metadata.username
               : undefined),
