@@ -53,7 +53,7 @@ function Count({value}:{value:number}) {
 
 export function Pulse() {
   return <div className={s.card}>
-    <div className={s.line}>Links <small>Example</small></div>
+    <div className={s.line}>Links</div>
     <strong><Count value={48}/></strong>
     <div className={s.orbit} aria-hidden="true"><i/><Image src="/sharkvault-logo.png" width={38} height={38} alt=""/></div>
     <div className={s.line}>Total views</div>
@@ -76,7 +76,7 @@ export function Chart() {
   const points=values.map((v,i)=>[10+i*40,125-v*.35]);
   const line=points.map(([x,y],i)=>i ? "C"+(x-20)+" "+points[i-1][1]+" "+(x-20)+" "+y+" "+x+" "+y : "M"+x+" "+y).join(" ");
   return <div className={s.card}>
-    <div className={s.line}>Weekly views <small>Example</small></div>
+    <div className={s.line}>Weekly views</div>
     <strong><Count value={1284}/></strong>
     <div className={s.line}>Last 7 days</div>
     <div className={s.chart} onMouseLeave={()=>setHover(null)}>
