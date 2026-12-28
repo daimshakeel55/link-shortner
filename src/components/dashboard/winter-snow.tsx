@@ -25,26 +25,18 @@ export function WinterSnow() {
   const [particles, setParticles] = useState<CSSProperties[]>([]);
   useEffect(() => {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let timer: number;
     function sync() {
-      window.clearTimeout(timer);
-      const now = new Date();
-      const month = now.getMonth();
-      const winter = month === 11 || month < 2;
-      if (winter && !motion.matches && !document.hidden) {
+      if (!motion.matches && !document.hidden) {
         const next = flakes();
         setParticles(current => current.length ? current : next);
       } else {
         setParticles([]);
       }
-      const midnight = new Date(now.getFullYear(), month, now.getDate() + 1);
-      timer = window.setTimeout(sync, midnight.getTime() - now.getTime() + 100);
     }
     sync();
     document.addEventListener("visibilitychange", sync);
     motion.addEventListener("change", sync);
     return () => {
-      window.clearTimeout(timer);
       document.removeEventListener("visibilitychange", sync);
       motion.removeEventListener("change", sync);
     };
