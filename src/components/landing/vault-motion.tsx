@@ -9,7 +9,12 @@ const sections = [["home","Home"],["shorten","Shorten"],["about","About"],["how"
 export function Menu() {
   const [active, setActive] = useState("home");
   useEffect(() => {
+    let frame = 0;
+    function queue() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
     function update() {
+      frame = 0;
       let current = "home";
       for (const [id] of sections) {
         const el = document.getElementById(id);
@@ -19,15 +24,15 @@ export function Menu() {
       setActive(current);
     }
     const observer = new IntersectionObserver(items => items.forEach(item => {
-      if (item.isIntersecting) item.target.setAttribute("data-shown","true");
+      if (item.isIntersecting) { item.target.setAttribute("data-shown","true"); observer.unobserve(item.target); }
     }), {threshold:.08});
     for (const [id] of sections.slice(2)) {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     }
     update();
-    window.addEventListener("scroll", update, {passive:true});
-    return () => {observer.disconnect();window.removeEventListener("scroll",update)};
+    window.addEventListener("scroll", queue, {passive:true});
+    return () => {observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener("scroll",queue)};
   },[]);
   return <nav aria-label="Page sections">{sections.map(([id,label]) =>
     <a href={"#"+id} key={id} aria-current={active === id ? "location" : undefined}>{label}</a>)}</nav>;
@@ -59,31 +64,46 @@ function ActivityCount({ initial, step, ticks }: { initial: number; step: number
   </strong>;
 }
 
-export function ActivityGrid({ children }: { children: React.ReactNode }) {
-  const [beat, setBeat] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
+function usePlayback<T extends HTMLElement>() {
+  const ref = useRef<T>(null);
+  const [playing, setPlaying] = useState(false);
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let timer: number | undefined;
+    let visible = false;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    function sync() {
+      setPlaying(visible && !document.hidden && !motion.matches);
+    }
     const observer = new IntersectionObserver(([entry]) => {
-      window.clearInterval(timer);
-      if (entry.isIntersecting) {
-        // A shared 24-beat loop keeps both resets together every 32 seconds.
-        timer = window.setInterval(() => {
-          if (!document.hidden && !reduced.matches) setBeat(n => (n + 1) % 24);
-        }, 4000 / 3);
-      }
+      visible = entry.isIntersecting;
+      sync();
     });
     observer.observe(element);
-    return () => { observer.disconnect(); window.clearInterval(timer); };
+    motion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
   }, []);
+  return { ref, playing };
+}
+
+export function ActivityGrid({ children }: { children: React.ReactNode }) {
+  const [beat, setBeat] = useState(0);
+  const {ref, playing} = usePlayback<HTMLDivElement>();
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => setBeat(n => (n + 1) % 24), 4000 / 3);
+    return () => window.clearInterval(timer);
+  }, [playing]);
   const ticks = Math.floor(beat / 2);
   return <div ref={ref} className={s.grid} id="shorten">
     <Pulse beat={beat} ticks={ticks}/>
     {children}
-    <Chart ticks={ticks}/>
+    <Chart ticks={ticks} playing={playing}/>
   </div>;
 }
 
@@ -100,15 +120,15 @@ function Pulse({ beat, ticks }: { beat: number; ticks: number }) {
 
 const baseViews = [92,156,118,208,170,304,236];
 const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-function Chart({ ticks }: { ticks: number }) {
+function Chart({ ticks, playing }: { ticks: number; playing: boolean }) {
   const values = baseViews.map((v, i) => i === 6 ? v + ticks * 3 : v);
   const [day,setDay] = useState(5);
   const [hover,setHover] = useState<number|null>(null);
   useEffect(()=>{
-    if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if(!playing || hover !== null) return;
     const timer=setInterval(()=>setDay(n=>(n+1)%7),1800);
     return ()=>clearInterval(timer);
-  },[]);
+  },[playing,hover]);
   const current=hover ?? day;
   const points=values.map((v,i)=>[10+i*40,125-v*.35]);
   const line=points.map(([x,y],i)=>i ? "C"+(x-20)+" "+points[i-1][1]+" "+(x-20)+" "+y+" "+x+" "+y : "M"+x+" "+y).join(" ");
@@ -137,14 +157,7 @@ const steps = [
 ];
 export function Walkthrough(){
   const [step,setStep]=useState(0);
-  const [playing,setPlaying]=useState(false);
-  const root=useRef<HTMLElement>(null);
-  useEffect(()=>{
-    if(!root.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const observer=new IntersectionObserver(([entry])=>{if(entry.isIntersecting){setPlaying(true);observer.disconnect()}});
-    observer.observe(root.current);
-    return ()=>observer.disconnect();
-  },[]);
+  const {ref:root, playing} = usePlayback<HTMLElement>();
   useEffect(()=>{
     if(!playing)return;
     const timer=setTimeout(()=>setStep(n=>(n+1)%3),5500);

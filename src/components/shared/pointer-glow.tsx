@@ -9,20 +9,27 @@ export function PointerGlow({ cardsOnly = false }: { cardsOnly?: boolean }) {
     const layer = glow.current;
     let active: HTMLElement | null = null;
     let frame = 0;
+    let x = 0, y = 0;
+    let target: EventTarget | null = null;
     function clear() {
       cancelAnimationFrame(frame);
+      frame = 0;
+      target = null;
       active?.removeAttribute("data-lit");
       active = null;
       if (layer) layer.style.opacity = "0";
     }
     function move(event: PointerEvent) {
       if (!media.matches || event.pointerType === "touch") return clear();
-      const { clientX: x, clientY: y, target } = event;
-      cancelAnimationFrame(frame);
+      x = event.clientX;
+      y = event.clientY;
+      target = event.target;
+      if (frame) return;
       frame = requestAnimationFrame(() => {
+        frame = 0;
         if (layer) {
           layer.style.transform = `translate3d(${x}px,${y}px,0)`;
-          layer.style.opacity = "1";
+          if (layer.style.opacity !== "1") layer.style.opacity = "1";
           return;
         }
         const card = target instanceof Element
@@ -34,7 +41,7 @@ export function PointerGlow({ cardsOnly = false }: { cardsOnly?: boolean }) {
         const rect = card.getBoundingClientRect();
         card.style.setProperty("--spot-x", x - rect.left + "px");
         card.style.setProperty("--spot-y", y - rect.top + "px");
-        card.setAttribute("data-lit", "");
+        if (!card.hasAttribute("data-lit")) card.setAttribute("data-lit", "");
       });
     }
     document.addEventListener("pointermove", move, { passive: true });

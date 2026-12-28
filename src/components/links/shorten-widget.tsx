@@ -1,14 +1,16 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
+import dynamic from "next/dynamic";
 import { ArrowRight, Link2, Loader2, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { LinkCreated } from "./link-created";
+
 import { useCreateLink } from "@/hooks/use-links";
 import type { LinkWithShortUrl } from "@/types";
+
+const LinkCreated = dynamic(() => import("./link-created").then(m => m.LinkCreated));
 
 export function ShortenWidget({ focusOnEmpty = false }: { focusOnEmpty?: boolean }) {
   const urlInput = useRef<HTMLInputElement>(null);
@@ -53,13 +55,10 @@ export function ShortenWidget({ focusOnEmpty = false }: { focusOnEmpty?: boolean
 
       <div className="relative">
         <div className="mb-6 flex items-center gap-3">
-          <motion.div
-            animate={{ rotate: [0, 4, -4, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: [0.45, 0, 0.55, 1] }}
-            className="flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary/30 to-brand-light/20 ring-1 ring-primary/30"
+          <div className="shorten-spark flex size-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary/30 to-brand-light/20 ring-1 ring-primary/30"
           >
             <Sparkles className="size-5 text-primary" />
-          </motion.div>
+          </div>
           <div>
             <h2 className="text-lg font-semibold">Shorten a link</h2>
             <p className="text-sm text-muted-foreground">

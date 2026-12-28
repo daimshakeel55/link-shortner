@@ -14,17 +14,17 @@
   .page :is(thead, tbody, tfoot) > tr,
   .stats > div,
   .rows > div {
-    animation: arrive 420ms cubic-bezier(.22, 1, .36, 1) backwards;
+    animation: arrive 320ms cubic-bezier(.22, 1, .36, 1) backwards;
   }
 
-  .page [data-enter="second"] { animation-delay: 55ms; }
-  .page [data-enter="third"] { animation-delay: 110ms; }
+  .page [data-enter="second"] { animation-delay: 33ms; }
+  .page [data-enter="third"] { animation-delay: 66ms; }
 
-  .page :is([data-sequence], tbody, .stats, .rows) > :nth-child(2) { animation-delay: 45ms; }
-  .page :is([data-sequence], tbody, .stats, .rows) > :nth-child(3) { animation-delay: 90ms; }
-  .page :is([data-sequence], tbody, .rows) > :nth-child(4) { animation-delay: 135ms; }
-  .page :is([data-sequence], tbody, .rows) > :nth-child(n+5) { animation-delay: 180ms; }
-  .page tfoot > tr { animation-delay: 225ms; }
+  .page :is([data-sequence], tbody, .stats, .rows) > :nth-child(2) { animation-delay: 27ms; }
+  .page :is([data-sequence], tbody, .stats, .rows) > :nth-child(3) { animation-delay: 54ms; }
+  .page :is([data-sequence], tbody, .rows) > :nth-child(4) { animation-delay: 81ms; }
+  .page :is([data-sequence], tbody, .rows) > :nth-child(n+5) { animation-delay: 108ms; }
+  .page tfoot > tr { animation-delay: 135ms; }
 
   .stats > div,
   .page :is([data-dashboard-card], [data-slot="card"], :global(.glow-card)) {
@@ -74,12 +74,12 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .navigation > a { animation: arrive 360ms cubic-bezier(.22, 1, .36, 1) backwards; }
-  .navigation > a:nth-child(2) { animation-delay: 35ms; }
-  .navigation > a:nth-child(3) { animation-delay: 70ms; }
-  .navigation > a:nth-child(4) { animation-delay: 105ms; }
-  .navigation > a:nth-child(5) { animation-delay: 140ms; }
-  .navigation > a:nth-child(6) { animation-delay: 175ms; }
+  .navigation > a { animation: arrive 280ms cubic-bezier(.22, 1, .36, 1) backwards; }
+  .navigation > a:nth-child(2) { animation-delay: 21ms; }
+  .navigation > a:nth-child(3) { animation-delay: 42ms; }
+  .navigation > a:nth-child(4) { animation-delay: 63ms; }
+  .navigation > a:nth-child(5) { animation-delay: 84ms; }
+  .navigation > a:nth-child(6) { animation-delay: 105ms; }
 }
 
 .page :is(h1, h2, h3, strong, :global(.font-semibold), :global(.font-bold)) {

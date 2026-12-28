@@ -10,31 +10,17 @@
 .snow i {
   position: absolute;
   top: -6px;
+  background: #eef6ff;
+  border-radius: 50%;
   animation: fall linear infinite;
 }
 
-.snow i::before {
-  content: "";
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: #eef6ff;
-  border-radius: 50%;
-  animation: sway var(--sway) ease-in-out infinite alternate;
-  animation-delay: inherit;
-}
-
 @keyframes fall {
-  to { transform: translate3d(0, calc(100dvh + 12px), 0); }
-}
-
-@keyframes sway {
-  from { transform: translateX(calc(-1 * var(--drift))); }
-  to { transform: translateX(var(--drift)); }
-}
-
-@media (max-width: 800px) {
-  .snow i:nth-child(odd) { display: none; }
+  0% { transform: translate3d(0,0,0); }
+  25% { transform: translate3d(var(--drift),25lvh,0); }
+  50% { transform: translate3d(0,50lvh,0); }
+  75% { transform: translate3d(calc(-1 * var(--drift)),75lvh,0); }
+  100% { transform: translate3d(0,calc(100lvh + 12px),0); }
 }
 
 @media (prefers-reduced-motion: reduce), print {
