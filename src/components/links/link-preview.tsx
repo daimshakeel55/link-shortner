@@ -13,6 +13,32 @@ interface LinkPreviewProps {
   slug: string;
 }
 
+const topBannerHtml = `<!doctype html>
+<html><body style="margin:0;overflow:hidden">
+<script>
+  window.atOptions = {
+    key: 'ab1c9c8339d06731f9de408d7c5f594c',
+    format: 'iframe', height: 60, width: 468, params: {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/ab1c9c8339d06731f9de408d7c5f594c"></script>
+</body></html>`;
+
+function TopBanner() {
+  return (
+    <div className="w-full max-w-[468px] overflow-x-auto">
+      <iframe
+        title="Advertisement"
+        width={468}
+        height={60}
+        className="block min-w-[468px] border-0"
+        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+        srcDoc={topBannerHtml}
+      />
+    </div>
+  );
+}
+
 function BannerAd() {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -91,6 +117,7 @@ export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
       </header>
 
       <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col items-center justify-center gap-8 px-4 py-16">
+        <TopBanner />
         <div className="w-full min-w-0 max-w-[544px] rounded-3xl border border-blue-400/20 bg-card/95 p-6 text-center shadow-[0_16px_70px_#01071666] sm:p-9">
           <p className="mb-2 text-sm font-medium text-muted-foreground">Destination:</p>
           <h1 dir="ltr" className="select-all break-all text-lg font-semibold leading-relaxed text-blue-400 sm:text-xl">
