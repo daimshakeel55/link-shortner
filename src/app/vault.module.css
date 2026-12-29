@@ -220,3 +220,24 @@
     transition-duration:140ms,.3s,.3s;
   }
 }
+
+/* Taper the orbit into a glowing droplet, with the bright tip leading. */
+.orbit i::after {
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 68%,#268aff55 82%,#6be4ff 100%);
+  mask:radial-gradient(closest-side,transparent 94%,#000 97%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit i { animation-duration: 2.6667s; }
+  .orbit img { animation: sharkDrop 2.6667s ease-in-out infinite; }
+}
+@keyframes sharkDrop {
+  0%, 9% { transform:translateY(0) perspective(160px) rotateY(0deg); }
+  20% { transform:translateY(-5px) perspective(160px) rotateY(-12deg); }
+  42% { transform:translateY(4px) perspective(160px) rotateY(360deg); }
+  52% { transform:translateY(-1.5px) perspective(160px) rotateY(360deg); }
+  60%, 100% { transform:translateY(0) perspective(160px) rotateY(360deg); }
+}
