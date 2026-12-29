@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartNoAxesCombined, Wallet } from "lucide-react";
+import { ChartNoAxesCombined, DollarSign } from "lucide-react";
 
 import { CountryViews } from "./country-views";
 import { Audience } from "./audience";
@@ -110,7 +110,7 @@ function EarningsSummary() {
 
       <div data-dashboard-card="" className="flex-1 rounded-xl border border-border/60 bg-card/50 p-4 text-left sm:p-6" aria-live="polite">
         <h3 className="flex items-center gap-3 text-sm text-white">
-            <span className="shrink-0 rounded-full bg-primary/10 p-2 text-primary"><Wallet size={18} aria-hidden="true" /></span>
+            <span className="shrink-0 rounded-full bg-primary/10 p-2 text-primary"><DollarSign size={18} aria-hidden="true" /></span>
             {period === "today" ? "Today’s earnings" : "Last 7 days’ earnings"}</h3>
         <div className="mt-2 text-2xl font-semibold tabular-nums text-white sm:text-3xl">
           {isError ? "—" : !data ? <Skeleton className="h-9 w-20" /> : "$" + data[period].toFixed(2)}
