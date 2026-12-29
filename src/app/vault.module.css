@@ -241,3 +241,22 @@
   52% { transform:translateY(-1.5px) perspective(160px) rotateY(360deg); }
   60%, 100% { transform:translateY(0) perspective(160px) rotateY(360deg); }
 }
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip:text) or (-webkit-background-clip:text) {
+    .credit > strong {
+      padding-inline:.05em;
+      margin-inline:-.05em;
+      background:linear-gradient(112deg,#eaf2ff 36%,#80bcff 43%,#69e2ff 47%,white 50%,#baf6ff 53%,#75adff 57%,#eaf2ff 64%) 100% 50% / 320% 100% no-repeat;
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      animation:daimLight 4.8s ease-in-out infinite;
+    }
+  }
+}
+@keyframes daimLight {
+  0%, 8% { background-position:100% 50%; filter:none; }
+  26% { filter:drop-shadow(0 0 9px #58caff80); }
+  44%, 100% { background-position:0% 50%; filter:none; }
+}
