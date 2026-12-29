@@ -59,7 +59,7 @@ export function DashboardSidebar({name, email}: {name: string; email?: string}) 
   const sidebarContent = (
     <div className="flex h-full flex-col">
       <div className="flex h-16 items-center px-6">
-        <Logo href="/dashboard" showHat={false} />
+        <Logo href="/" showHat={false} />
       </div>
       <Separator />
       <Link
