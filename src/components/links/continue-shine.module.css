@@ -8,10 +8,10 @@
     position: absolute;
     inset: 0;
     background: linear-gradient(110deg, transparent 32%, #ffffff20 43%, #ffffff85 50%, #ffffff20 57%, transparent 68%);
-    animation: sweep 3s cubic-bezier(.3,.1,.25,1) infinite;
+    animation: sweep 1.5s cubic-bezier(.3,.1,.25,1) infinite;
   }
 }
 @keyframes sweep {
   from { transform: translateX(-100%); }
-  30%, 100% { transform: translateX(100%); }
+  60%, 100% { transform: translateX(100%); }
 }
