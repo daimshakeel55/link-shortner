@@ -158,19 +158,19 @@ export function SettingsContent() {
         description="Manage your account and preferences"
       />
 
-      <nav aria-label="Settings sections" className="flex gap-2 overflow-x-auto border-b border-border px-4 sm:gap-5 sm:px-8">
+      <div className="mx-auto max-w-7xl p-4 sm:p-6 md:p-8">
+      <nav aria-label="Settings sections" className="mb-5 flex w-fit max-w-full flex-wrap justify-center gap-0.5 rounded-3xl border border-border bg-card/60 p-1 sm:rounded-full">
         {[
           {name:"Profile", Icon: UserRound},
           {name:"Security", Icon: Shield},
           {name:"Account", Icon: Settings2},
         ].map(({name, Icon}) => (
           <button type="button" key={name} aria-pressed={section === name} onClick={() => setSection(name)}
-            className="flex shrink-0 items-center gap-2 border-b-2 border-transparent px-2 py-4 text-sm font-medium text-muted-foreground transition-colors hover:text-white aria-pressed:border-blue-500 aria-pressed:text-white">
+            className="flex cursor-pointer items-center gap-1.5 rounded-full px-2 py-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-primary aria-pressed:bg-white/10 aria-pressed:text-foreground sm:px-5 sm:text-sm">
             <Icon size={16} className={section === name ? "text-blue-400" : ""} />{name}
           </button>
         ))}
       </nav>
-      <div className="mx-auto max-w-7xl p-4 sm:p-6 md:p-8">
         <div hidden={section !== "Profile"}>
           <section className="rounded-2xl border border-border/70 bg-card/50 p-5 sm:p-6">
             <h2 className="text-sm font-semibold">Personal information</h2>
