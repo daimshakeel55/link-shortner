@@ -291,13 +291,13 @@
     place-items:center;
     visibility:hidden;
     background:radial-gradient(circle at center,#09203a 0,transparent 145px),#050910;
-    animation:homeReveal 2500ms ease-in-out backwards;
+    animation:homeReveal 2000ms ease-in-out backwards;
   }
   .homeSplash img {
     width:clamp(74px,12vw,92px);
     height:auto;
     filter:drop-shadow(0 0 16px #159cff44);
-    animation:sharkArrival 680ms cubic-bezier(.2,.85,.35,1) backwards;
+    animation:sharkArrival 1350ms ease-in-out backwards;
   }
   .canvas:focus-within .homeSplash { display:none; }
 }
@@ -306,7 +306,8 @@
   100% { visibility:visible; opacity:0; }
 }
 @keyframes sharkArrival {
-  from { opacity:.35; transform:scale(.82); }
-  68% { opacity:1; transform:scale(1.015); }
-  to { opacity:1; transform:scale(1); }
+  0% { opacity:.35; transform:perspective(420px) translateY(5px) rotateY(0deg) scale(.85); }
+  22% { opacity:1; transform:perspective(420px) translateY(-7px) rotateY(-10deg) scale(1); }
+  78% { transform:perspective(420px) translateY(3px) rotateY(360deg) scale(1); }
+  100% { transform:perspective(420px) translateY(0) rotateY(360deg) scale(1); }
 }
