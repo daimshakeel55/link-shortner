@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./country-views.module.css";
 import { useQuery } from "@tanstack/react-query";
 import { Globe2 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -31,7 +32,7 @@ export function CountryViews({ period, label }: { period: string; label: string 
         <button className="ml-3 text-blue-400 underline" onClick={() => void refetch()}>Retry</button></p>}
       {!data ? (!isError && <Skeleton className="mt-5 h-32 w-full" />) :
         !data.length ? <p className="mt-5 text-sm text-muted-foreground">No views in this period.</p> :
-        <div className="mt-4 max-h-[26rem] overflow-y-auto">
+        <div className={`${styles.scroll} mt-4 max-h-[26rem] overflow-y-auto pr-3`}>
           <table className="w-full text-left text-sm" aria-labelledby="country-title">
             <thead className="sticky top-0 z-10 bg-card text-xs uppercase tracking-wide text-muted-foreground">
               <tr><th scope="col" className="py-3 font-medium">Country</th><th scope="col" className="py-3 pr-2 text-right font-medium">Views</th></tr>

@@ -1,0 +1,13 @@
+.scroll {
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: #42689c transparent;
+}
+@supports selector(::-webkit-scrollbar) {
+  .scroll { scrollbar-width: auto; scrollbar-color: auto; }
+  .scroll::-webkit-scrollbar { width: 6px; }
+  .scroll::-webkit-scrollbar-track { background: transparent; }
+  .scroll::-webkit-scrollbar-button { display: none; height: 0; }
+  .scroll::-webkit-scrollbar-thumb { background: #42689c; border-radius: 999px; }
+  .scroll::-webkit-scrollbar-thumb:hover { background: #629dfa; }
+}
