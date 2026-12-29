@@ -242,16 +242,9 @@
   60%, 100% { transform:translateY(0) perspective(160px) rotateY(360deg); }
 }
 
-@font-face {
-  font-family:"Daim Display";
-  src:local("Frisans Pro Black"),local("FrisansPro-Black"),local("Helvetica Bold"),local("Helvetica-Bold");
-  font-weight:700;
-  font-display:swap;
-}
 .credit > strong {
   text-transform:uppercase;
-  font-family:"Daim Display",Helvetica,Arial,sans-serif;
-  font-weight:700;
+  font-weight:900;
   letter-spacing:-.045em;
   transform:skewX(-12deg);
   padding-inline:.12em;
