@@ -1,5 +1,7 @@
 "use client";
 
+import { Link2, Eye } from "lucide-react";
+
 import styles from "./dashboard-motion.module.css";
 import { Suspense, use } from "react";
 import type { DashboardStats } from "@/hooks/use-links";
@@ -60,11 +62,15 @@ function StatCards({ stats, isError }: { stats?: DashboardStats; isError?: boole
   return (
       <div className={`${styles.stats} grid grid-cols-1 gap-5 sm:grid-cols-2`}>
         <div data-dashboard-card="" className="rounded-xl border border-border/60 bg-card/50 px-6 py-6">
-          <p className="text-sm text-muted-foreground">Total Links</p>
+          <p className="flex items-center gap-3 text-sm text-muted-foreground">
+            <span className="shrink-0 rounded-full bg-primary/10 p-2 text-primary"><Link2 size={18} aria-hidden="true" /></span>
+            Total Links</p>
           <p className="mt-2 text-3xl font-semibold">{stats?.totalLinks ?? pending}</p>
         </div>
         <div data-dashboard-card="" className="rounded-xl border border-border/60 bg-card/50 px-6 py-6">
-          <p className="text-sm text-muted-foreground">Total Views</p>
+          <p className="flex items-center gap-3 text-sm text-muted-foreground">
+            <span className="shrink-0 rounded-full bg-primary/10 p-2 text-primary"><Eye size={18} aria-hidden="true" /></span>
+            Total Views</p>
           <p className="mt-2 text-3xl font-semibold">
             {stats?.totalViews.toLocaleString() ?? pending}
           </p>

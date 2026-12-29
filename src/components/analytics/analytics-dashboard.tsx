@@ -1,5 +1,7 @@
 "use client";
 
+import { ChartNoAxesCombined, Wallet } from "lucide-react";
+
 import { CountryViews } from "./country-views";
 import { Audience } from "./audience";
 import { useQuery } from "@tanstack/react-query";
@@ -40,7 +42,9 @@ export function AnalyticsContent({ showEarnings = false }: { showEarnings?: bool
       </div>
 
         <div data-dashboard-card="" className="flex-1 rounded-xl border border-border/60 bg-card/50 p-4 sm:p-6" aria-live="polite">
-        <h3 className="text-sm text-muted-foreground">{viewLabels[period]}</h3>
+        <h3 className="flex items-center gap-3 text-sm text-muted-foreground">
+            <span className="shrink-0 rounded-full bg-primary/10 p-2 text-primary"><ChartNoAxesCombined size={18} aria-hidden="true" /></span>
+            {viewLabels[period]}</h3>
         <div className="mt-2 text-3xl font-semibold tabular-nums">
           {data ? data.totalClicks.toLocaleString() : isError ? "—" : <Skeleton className="h-9 w-24" />}
         </div>
@@ -105,7 +109,9 @@ function EarningsSummary() {
       </div>
 
       <div data-dashboard-card="" className="flex-1 rounded-xl border border-border/60 bg-card/50 p-4 text-left sm:p-6" aria-live="polite">
-        <h3 className="text-sm text-white">{period === "today" ? "Today’s earnings" : "Last 7 days’ earnings"}</h3>
+        <h3 className="flex items-center gap-3 text-sm text-white">
+            <span className="shrink-0 rounded-full bg-primary/10 p-2 text-primary"><Wallet size={18} aria-hidden="true" /></span>
+            {period === "today" ? "Today’s earnings" : "Last 7 days’ earnings"}</h3>
         <div className="mt-2 text-2xl font-semibold tabular-nums text-white sm:text-3xl">
           {isError ? "—" : !data ? <Skeleton className="h-9 w-20" /> : "$" + data[period].toFixed(2)}
         </div>
