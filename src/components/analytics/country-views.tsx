@@ -34,7 +34,7 @@ export function CountryViews({ period, label }: { period: string; label: string 
         !data.length ? <p className="mt-5 text-sm text-muted-foreground">No views in this period.</p> :
         <div className={`${styles.scroll} mt-4 max-h-[26rem] overflow-y-auto pr-3`}>
           <table className="w-full text-left text-sm" aria-labelledby="country-title">
-            <thead className="sticky top-0 z-10 bg-card text-xs uppercase tracking-wide text-muted-foreground">
+            <thead className="bg-transparent text-xs uppercase tracking-wide text-muted-foreground">
               <tr><th scope="col" className="py-3 font-medium">Country</th><th scope="col" className="py-3 pr-2 text-right font-medium">Views</th></tr>
             </thead>
             <tbody>{data.map(({code, views}) => {
