@@ -1,5 +1,6 @@
 "use client";
 
+import { CountryViews } from "./country-views";
 import { Audience } from "./audience";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -51,6 +52,7 @@ export function AnalyticsContent({ showEarnings = false }: { showEarnings?: bool
         <Button size="sm" variant="outline" onClick={() => refetch()}>Retry</Button>
       </div>}
       <Audience period={period} />
+      <CountryViews period={period} label={viewLabels[period]} />
     </section>
   );
 }

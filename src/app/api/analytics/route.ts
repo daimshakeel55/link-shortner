@@ -83,6 +83,37 @@ export async function GET(request: Request) {
   const since = range?.since ?? getDateRangeFilter(period).toISOString();
 
   const audience = searchParams.get("audience");
+  if (audience === "countries") {
+    const until = range?.until ?? new Date().toISOString();
+    const counts = new Map<string, number>();
+    let offset = 0;
+    let total: number | null = null;
+    // Keep the date boundary fixed and page past the database response limit.
+    for (;;) {
+      let events = supabase.from("click_events")
+        .select("country, links!inner(user_id)", offset === 0 ? {count:"exact"} : {})
+        .eq("links.user_id", session.id)
+        .gte("created_at", since).lt("created_at", until)
+        .order("created_at").order("id");
+      if (linkId) events = events.eq("link_id", linkId);
+      const { data, error, count } = await events.range(offset, offset + 999);
+      if (error || !data) {
+        return NextResponse.json({error:"Country views unavailable"}, {status:503});
+      }
+      if (offset === 0) total = count;
+      if (!data.length) break;
+      for (const event of data) {
+        const raw = event.country?.trim().toUpperCase() ?? "";
+        const code = /^[A-Z]{2}$/.test(raw) && !["XX","ZZ"].includes(raw) ? raw : "";
+        counts.set(code, (counts.get(code) ?? 0) + 1);
+      }
+      offset += data.length;
+      if (total !== null && offset >= total) break;
+    }
+    const rows = Array.from(counts, ([code, views]) => ({code, views}))
+      .sort((a,b) => b.views - a.views || a.code.localeCompare(b.code));
+    return NextResponse.json({rows}, {headers:{"Cache-Control":"private, no-store"}});
+  }
   if (audience === "devices" || audience === "browsers") {
     const groups = audience === "devices"
       ? [["Desktop", "desktop"], ["Mobile", "mobile"], ["Tablet", "tablet"]]
