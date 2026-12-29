@@ -280,3 +280,33 @@
     filter: drop-shadow(0 4px 0 #071d57) drop-shadow(0 0 14px #378cffcc) brightness(1.22);
   }
 }
+
+.homeSplash { display:none; }
+@media (prefers-reduced-motion:no-preference) {
+  .homeSplash {
+    position:fixed;
+    inset:0;
+    z-index:10000;
+    display:grid;
+    place-items:center;
+    visibility:hidden;
+    background:radial-gradient(circle at center,#09203a 0,transparent 145px),#050910;
+    animation:homeReveal 950ms ease-in-out backwards;
+  }
+  .homeSplash img {
+    width:clamp(74px,12vw,92px);
+    height:auto;
+    filter:drop-shadow(0 0 18px #159cff66);
+    animation:sharkArrival 680ms cubic-bezier(.2,.85,.35,1) backwards;
+  }
+  .canvas:focus-within .homeSplash { display:none; }
+}
+@keyframes homeReveal {
+  0%,62% { visibility:visible; opacity:1; }
+  100% { visibility:visible; opacity:0; }
+}
+@keyframes sharkArrival {
+  from { opacity:.35; transform:scale(.82); }
+  68% { opacity:1; transform:scale(1.045); }
+  to { opacity:1; transform:scale(1); }
+}

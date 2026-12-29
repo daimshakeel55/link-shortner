@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ShortenWidget } from "@/components/links/shorten-widget";
 import { PointerGlow } from "@/components/shared/pointer-glow";
 import { AuthHashErrorHandler } from "@/components/auth/auth-hash-error-handler";
@@ -67,6 +68,9 @@ async function HomeFooter() {
 
 export default function HomePage() {
   return <main className={s.canvas} id="home">
+    <div className={s.homeSplash} aria-hidden="true">
+      <Image src="/sharkvault-logo.png" width={92} height={92} alt="" priority />
+    </div>
     <PointerGlow />
     <AuthHashErrorHandler />
     <JsonLd />
