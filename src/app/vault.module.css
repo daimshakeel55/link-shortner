@@ -247,7 +247,7 @@
     .credit > strong {
       padding-inline:.05em;
       margin-inline:-.05em;
-      background:linear-gradient(112deg,#eaf2ff 36%,#80bcff 43%,#69e2ff 47%,white 50%,#baf6ff 53%,#75adff 57%,#eaf2ff 64%) 100% 50% / 320% 100% no-repeat;
+      background:linear-gradient(112deg,white 36%,#bcbcbc 43%,#dedede 47%,white 50%,#f5f5f5 53%,#bcbcbc 57%,white 64%) 100% 50% / 320% 100% no-repeat;
       -webkit-background-clip:text;
       background-clip:text;
       color:transparent;
@@ -257,6 +257,6 @@
 }
 @keyframes daimLight {
   0%, 8% { background-position:100% 50%; filter:none; }
-  26% { filter:drop-shadow(0 0 9px #58caff80); }
+  26% { filter:drop-shadow(0 0 9px #ffffff55); }
   44%, 100% { background-position:0% 50%; filter:none; }
 }
