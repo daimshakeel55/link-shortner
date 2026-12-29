@@ -249,13 +249,13 @@
   transform:skewX(-12deg);
   padding-inline:.12em;
   margin-inline:-.06em;
-  color:#ff3546;
-  filter:drop-shadow(0 2px 0 #800019) drop-shadow(0 0 10px #ed002955);
+  color:var(--primary);
+  filter:drop-shadow(0 2px 0 #071d57) drop-shadow(0 0 10px #082a89aa);
 }
 @media (prefers-reduced-motion:no-preference) and (forced-colors:none) {
   @supports (background-clip:text) or (-webkit-background-clip:text) {
     .credit > strong {
-      background:linear-gradient(105deg,#ff3546 36%,#ef102d 43%,#ff5660 48%,#ffc2b6 50%,#ff495b 52%,#ee102d 57%,#ff3546 64%) 100% 50% / 320% 100% no-repeat;
+      background:linear-gradient(105deg,var(--primary) 36%,var(--brand-deep) 43%,var(--brand-light) 48%,#fff 50%,var(--brand-light) 52%,var(--brand-deep) 57%,var(--primary) 64%) 100% 50% / 320% 100% no-repeat;
       -webkit-background-clip:text;
       background-clip:text;
       color:transparent;
