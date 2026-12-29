@@ -269,3 +269,14 @@
   0%,67%,70%,74%,100% { opacity:1; }
   68%,72% { opacity:.84; }
 }
+
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .credit > strong {
+    transform-origin: left bottom;
+    transition: transform 320ms cubic-bezier(.22,.85,.28,1), filter 260ms ease;
+  }
+  .credit > strong:hover {
+    transform: translateY(-2px) skewX(-12deg) scale(1.055);
+    filter: drop-shadow(0 4px 0 #071d57) drop-shadow(0 0 14px #378cffcc) brightness(1.22);
+  }
+}
