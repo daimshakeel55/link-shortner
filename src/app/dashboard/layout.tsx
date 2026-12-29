@@ -48,6 +48,7 @@ export default async function DashboardLayout({
             <DashboardProfileProvider value={{
               fullName: session.fullName ?? "",
               email: session.email ?? "",
+              bio: session.bio ?? "",
               avatarUrl: session.avatarUrl ?? null,
             }}>
               {children}

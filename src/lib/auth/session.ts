@@ -15,6 +15,7 @@ export interface SessionUser {
   id: string;
   isDemo: boolean;
   email?: string;
+  bio?: string;
   avatarUrl?: string | null;
   fullName?: string;
   username?: string;
@@ -143,6 +144,7 @@ export const getSessionUser = cache(async function getSessionUser(includeProfile
           id: user.id,
           isDemo: false,
           email: profile?.email ?? user.email ?? undefined,
+          bio: typeof metadata.sharkvault_bio === "string" ? metadata.sharkvault_bio : "",
           avatarUrl: profile?.avatar_url ?? null,
           fullName:
             profile?.full_name ??

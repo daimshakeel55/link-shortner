@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionUser } from "@/lib/auth/session";
 import { getDatabaseClient } from "@/lib/supabase/database";
+import { z } from "zod";
 import { profileSchema } from "@/lib/validations/settings";
 
 export async function GET() {
@@ -61,7 +62,9 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const parsed = profileSchema.safeParse(body);
+  const parsed = profileSchema.extend({
+    picture: z.string().max(100000).regex(/^data:image\/(webp|png);base64,[A-Za-z0-9+/]+=*$/).nullable().optional(),
+  }).safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
       { error: parsed.error.issues[0]?.message ?? "Invalid input" },
@@ -82,12 +85,20 @@ export async function PATCH(request: Request) {
 
   const { error } = await admin
     .from("profiles")
-    .update({ full_name: parsed.data.fullName })
+    .update({ full_name: parsed.data.fullName,
+      ...(parsed.data.picture !== undefined ? { avatar_url: parsed.data.picture } : {}),
+    })
     .eq("id", session.id);
 
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
+  if (parsed.data.bio !== undefined && parsed.data.bio !== session.bio) {
+    const result = await admin.auth.admin.updateUserById(session.id, {
+      user_metadata: { sharkvault_bio: parsed.data.bio },
+    });
+    if (result.error) return NextResponse.json({ error: "Profile saved, but the bio could not be updated. Retry." }, { status: 503 });
+  }
   return NextResponse.json({ success: true });
 }

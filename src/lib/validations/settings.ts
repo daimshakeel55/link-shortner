@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 export const profileSchema = z.object({
-  fullName: z.string().min(2, "Name must be at least 2 characters").max(100),
+  bio: z.string().trim().max(200).optional(),
+  fullName: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
   email: z.string().email("Please enter a valid email address"),
 });
 

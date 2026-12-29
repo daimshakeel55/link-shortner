@@ -5,14 +5,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, Loader2, Trash2 } from "lucide-react";
+import { ArrowRight, Save, Shield, UserRound, Settings2, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { DashboardHeader } from "@/components/dashboard/sidebar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   AlertDialog,
@@ -34,19 +33,43 @@ import {
 
 export function SettingsContent() {
   const router = useRouter();
-  const { fullName, email, avatarUrl } = useDashboardProfile();
+  const [section, setSection] = useState("Profile");
+  const [picture, setPicture] = useState<string | null>();
+  const [processing, setProcessing] = useState(false);
+  const { fullName, email, avatarUrl, bio } = useDashboardProfile();
   const [saving, setSaving] = useState(false);
   const [passwordSaving, setPasswordSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
 
   const profileForm = useForm<ProfileInput>({
     resolver: zodResolver(profileSchema),
-    defaultValues: { fullName, email },
+    defaultValues: { fullName, email, bio },
   });
 
   const passwordForm = useForm<PasswordChangeInput>({
     resolver: zodResolver(passwordChangeSchema),
   });
+
+  async function choosePhoto(file: File) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 2097152) {
+      toast.error("Choose a PNG, JPG or WebP up to 2 MB.");
+      return;
+    }
+    setProcessing(true);
+    try {
+      const image = await createImageBitmap(file);
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = 128;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error();
+        const side = Math.min(image.width, image.height);
+        ctx.drawImage(image, (image.width-side)/2, (image.height-side)/2, side, side, 0, 0, 128, 128);
+        setPicture(canvas.toDataURL("image/webp", .9));
+      } finally { image.close(); }
+    } catch { toast.error("Couldn’t read that picture. Try another file."); }
+    finally { setProcessing(false); }
+  }
 
   async function onProfileSubmit(data: ProfileInput) {
     setSaving(true);
@@ -55,7 +78,7 @@ export function SettingsContent() {
       const res = await fetch("/api/account/profile", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({...data, picture}),
       });
 
       const result = (await res.json()) as { error?: string };
@@ -135,46 +158,67 @@ export function SettingsContent() {
         description="Manage your account and preferences"
       />
 
-      <div data-sequence="" className="mx-auto max-w-3xl space-y-8 p-6 md:p-8 xl:p-10">
-        <Card className="glow-card border-0">
-          <CardHeader>
-            <CardTitle className="text-base">Profile</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="mb-6 flex items-center gap-4">
-              <Avatar className="size-16">
-                <AvatarImage src={avatarUrl ?? undefined} />
-                <AvatarFallback className="bg-primary/10 text-primary">
-                  {initials || "?"}
-                </AvatarFallback>
-              </Avatar>
-              <div>
-                <p className="font-medium">{profileForm.watch("fullName")}</p>
-                <p className="text-sm text-muted-foreground">{email}</p>
+      <nav aria-label="Settings sections" className="flex gap-2 overflow-x-auto border-b border-border px-4 sm:gap-5 sm:px-8">
+        {[
+          {name:"Profile", Icon: UserRound},
+          {name:"Security", Icon: Shield},
+          {name:"Account", Icon: Settings2},
+        ].map(({name, Icon}) => (
+          <button type="button" key={name} aria-pressed={section === name} onClick={() => setSection(name)}
+            className="flex shrink-0 items-center gap-2 border-b-2 border-transparent px-2 py-4 text-sm font-medium text-muted-foreground transition-colors hover:text-white aria-pressed:border-blue-500 aria-pressed:text-white">
+            <Icon size={16} className={section === name ? "text-blue-400" : ""} />{name}
+          </button>
+        ))}
+      </nav>
+      <div className="mx-auto max-w-7xl p-4 sm:p-6 md:p-8">
+        <div hidden={section !== "Profile"}>
+          <section className="rounded-2xl border border-border/70 bg-card/50 p-5 sm:p-6">
+            <h2 className="text-sm font-semibold">Personal information</h2>
+            <form onSubmit={profileForm.handleSubmit(onProfileSubmit)} className="mt-6 space-y-5">
+              <div className="flex items-center gap-4">
+                <Avatar className="size-16 border border-border">
+                  <AvatarImage src={(picture === undefined ? avatarUrl : picture) ?? undefined} />
+                  <AvatarFallback className="bg-primary/10 text-xl font-semibold text-white">{initials || email[0]}</AvatarFallback>
+                </Avatar>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold">{profileForm.watch("fullName")}</p>
+                  <p className="truncate text-xs text-muted-foreground">{email}</p>
+                  <div className="my-2 flex flex-wrap items-center gap-3">
+                    <label className="cursor-pointer rounded-lg border border-border px-3 py-2 text-xs font-medium hover:bg-primary/10 focus-within:ring-2 focus-within:ring-primary">
+                      {processing ? "Preparing…" : "Upload picture"}
+                      <input type="file" className="sr-only" accept="image/png,image/jpeg,image/webp" disabled={processing || saving}
+                        onChange={event => { const file = event.target.files?.[0]; event.target.value = ""; if (file) void choosePhoto(file); }} />
+                    </label>
+                    {(picture === undefined ? avatarUrl : picture) && <button type="button" disabled={saving || processing} className="text-xs text-muted-foreground hover:text-white" onClick={() => setPicture(null)}>Remove</button>}
+                  </div>
+                  <p className="text-xs text-muted-foreground">PNG, JPG or WebP, up to 2 MB.</p>
+                </div>
               </div>
-            </div>
-
-            <form
-              onSubmit={profileForm.handleSubmit(onProfileSubmit)}
-              className="space-y-4"
-            >
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="space-y-2">
+                  <Label htmlFor="fullName">Display name</Label>
+                  <Input className="h-11 rounded-xl bg-white/5" id="fullName" {...profileForm.register("fullName")} />
+                  <p role="alert" className="text-xs text-red-400">{profileForm.formState.errors.fullName?.message}</p>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="email">Email</Label>
+                  <Input className="h-11 rounded-xl bg-white/5" id="email" value={email} disabled />
+                </div>
+              </div>
               <div className="space-y-2">
-                <Label htmlFor="fullName">Full name</Label>
-                <Input id="fullName" {...profileForm.register("fullName")} />
+                <Label htmlFor="bio">Bio <span className="text-muted-foreground">(optional)</span></Label>
+                <textarea id="bio" maxLength={200} rows={3} {...profileForm.register("bio")}
+                  placeholder="A little about you or what you share"
+                  className="block w-full resize-y rounded-xl border border-border bg-white/5 p-3 text-sm outline-none focus:ring-2 focus:ring-primary" />
+                <p className="text-xs text-muted-foreground">Visible only in your settings.</p>
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
-                <Input id="email" value={email} disabled />
-              </div>
-              <Button type="submit" size="lg" className="glow-btn btn-brand h-12 px-8" disabled={saving}>
-                {saving && <Loader2 className="mr-2 size-4 animate-spin" />}
-                Save changes
-                {!saving && <ArrowRight aria-hidden="true" className="ml-2 size-4" />}
+              <Button type="submit" className="btn-brand h-11 rounded-full px-5" disabled={saving || processing}>
+                {saving ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />} Save changes
               </Button>
             </form>
-          </CardContent>
-        </Card>
-
+          </section>
+        </div>
+        <div hidden={section !== "Security"} className="max-w-3xl">
         <Card className="glow-card border-0">
           <CardHeader>
             <CardTitle className="text-base">Password</CardTitle>
@@ -237,7 +281,8 @@ export function SettingsContent() {
           </CardContent>
         </Card>
 
-        <Separator />
+        </div>
+        <div hidden={section !== "Account"} className="max-w-3xl">
 
         <Card className="glow-card border-destructive/30">
           <CardHeader>
@@ -286,6 +331,7 @@ export function SettingsContent() {
             </AlertDialog>
           </CardContent>
         </Card>
+        </div>
       </div>
     </>
   );
