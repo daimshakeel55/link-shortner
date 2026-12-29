@@ -107,6 +107,47 @@ export function ActivityGrid({ children }: { children: React.ReactNode }) {
     const timer = window.setInterval(() => setBeat(n => n + 1), 4000 / 3);
     return () => window.clearInterval(timer);
   }, [playing]);
+  useEffect(() => {
+    const grid = ref.current;
+    if (!grid) return;
+    const enabled = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    const cleanups = Array.from(grid.children, (card) => {
+      if (!(card instanceof HTMLElement)) return () => {};
+      let frame = 0;
+      function reset() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        card.removeAttribute("data-tilting");
+      }
+      const move = (event: PointerEvent) => {
+        if (!enabled.matches || event.pointerType !== "mouse" || event.buttons) return;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const box = card.getBoundingClientRect();
+          const axis = (n: number) => Math.max(-1, Math.min(1, n * 2 - 1));
+          const x = axis((event.clientX - box.left) / box.width);
+          const y = axis((event.clientY - box.top) / box.height);
+          card.style.setProperty("--pitch", -y * 4 + "deg");
+          card.style.setProperty("--yaw", x * Math.min(4, 1500 / box.width) + "deg");
+          card.setAttribute("data-tilting", "");
+        });
+      };
+      card.addEventListener("pointermove", move);
+      card.addEventListener("pointerleave", reset);
+      card.addEventListener("pointercancel", reset);
+      enabled.addEventListener("change", reset);
+      window.addEventListener("blur", reset);
+      return () => {
+        reset();
+        card.removeEventListener("pointermove", move);
+        card.removeEventListener("pointerleave", reset);
+        card.removeEventListener("pointercancel", reset);
+        enabled.removeEventListener("change", reset);
+        window.removeEventListener("blur", reset);
+      };
+    });
+    return () => cleanups.forEach(cleanup => cleanup());
+  }, [ref]);
   const ticks = Math.floor(beat / 2);
   return <div ref={ref} className={s.grid} id="shorten">
     <Pulse beat={beat} ticks={ticks}/>
