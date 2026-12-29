@@ -276,7 +276,7 @@
     transition: transform 320ms cubic-bezier(.22,.85,.28,1), filter 260ms ease;
   }
   .credit > strong:hover {
-    transform: translateY(-2px) skewX(-12deg) scale(1.055);
+    transform: translateY(-2px) skewX(-12deg);
     filter: drop-shadow(0 4px 0 #071d57);
   }
 }
