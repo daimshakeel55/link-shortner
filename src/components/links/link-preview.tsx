@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import styles from "./continue-shine.module.css";
 import Script from "next/script";
 import { PointerGlow } from "@/components/shared/pointer-glow";
 import { ArrowRight } from "lucide-react";
@@ -107,12 +108,13 @@ export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
           <Button
             size="lg"
             className={cn(
-              "glow-btn btn-brand mt-5 h-12 w-full text-base",
+              "glow-btn btn-brand relative overflow-hidden mt-5 h-12 w-full text-base",
               !canContinue && "pointer-events-none opacity-50"
             )}
             disabled={!canContinue}
             onClick={goToDestination}
           >
+            {canContinue && <span aria-hidden="true" className={styles.shine} />}
             {isRedirecting ? "Redirecting…" : canContinue ? "Continue to destination" : `Continue in ${secondsLeft}s`}
             <ArrowRight className="ml-2 size-4" />
           </Button>
