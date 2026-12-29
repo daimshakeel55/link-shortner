@@ -99,19 +99,12 @@ function usePlayback<T extends HTMLElement>() {
   return { ref, playing };
 }
 
-export function ActivityGrid({ children }: { children: React.ReactNode }) {
-  const [beat, setBeat] = useState(0);
-  const {ref, playing} = usePlayback<HTMLDivElement>();
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setInterval(() => setBeat(n => n + 1), 4000 / 3);
-    return () => window.clearInterval(timer);
-  }, [playing]);
+function useTilt(ref: React.RefObject<HTMLDivElement | null>, childrenOnly = false) {
   useEffect(() => {
     const grid = ref.current;
     if (!grid) return;
     const enabled = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
-    const cleanups = Array.from(grid.children, (card) => {
+    const cleanups = Array.from(childrenOnly ? Array.from(grid.children) : [grid], (card) => {
       if (!(card instanceof HTMLElement)) return () => {};
       let frame = 0;
       function reset() {
@@ -147,7 +140,24 @@ export function ActivityGrid({ children }: { children: React.ReactNode }) {
       };
     });
     return () => cleanups.forEach(cleanup => cleanup());
-  }, [ref]);
+  }, [ref, childrenOnly]);
+}
+
+export function LinkPreview({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useTilt(ref);
+  return <div ref={ref} className={s.window}>{children}</div>;
+}
+
+export function ActivityGrid({ children }: { children: React.ReactNode }) {
+  const [beat, setBeat] = useState(0);
+  const {ref, playing} = usePlayback<HTMLDivElement>();
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => setBeat(n => n + 1), 4000 / 3);
+    return () => window.clearInterval(timer);
+  }, [playing]);
+  useTilt(ref, true);
   const ticks = Math.floor(beat / 2);
   return <div ref={ref} className={s.grid} id="shorten">
     <Pulse beat={beat} ticks={ticks}/>
@@ -205,6 +215,8 @@ const steps = [
   ["Track","Compare daily and weekly views in your private dashboard.","Weekly views","1,284 views"],
 ];
 export function Walkthrough(){
+  const phoneRef = useRef<HTMLDivElement>(null);
+  useTilt(phoneRef);
   const [step,setStep]=useState(0);
   const {ref:root, playing} = usePlayback<HTMLElement>();
   useEffect(()=>{
@@ -222,7 +234,7 @@ export function Walkthrough(){
       <div className={s.progress}>{playing && <i key={step}/>}</div>
     </div>
     <div className={s.preview+" "+s.deviceStage}>
-      <div className={s.phone} aria-hidden="true">
+      <div ref={phoneRef} className={s.phone} aria-hidden="true">
         <div className="flex items-center justify-between"><ArrowLeft size={16}/><Icon size={17} className="text-sky-300"/></div>
         <div key={step} className={s.screen}>
           <strong>{["New link","Link created","Weekly views"][step]}</strong>

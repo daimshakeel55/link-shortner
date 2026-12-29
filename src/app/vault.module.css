@@ -212,10 +212,10 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .grid > .card, .grid > .form {
+  .grid > .card, .grid > .form, .window, .phone {
     transition:transform 380ms cubic-bezier(.2,.75,.25,1),box-shadow .3s,border-color .3s;
   }
-  .grid > [data-tilting] {
+  .grid > [data-tilting], .window[data-tilting], .phone[data-tilting] {
     transform:perspective(1100px) rotateX(var(--pitch)) rotateY(var(--yaw));
     transition-duration:140ms,.3s,.3s;
   }
