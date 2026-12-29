@@ -69,7 +69,7 @@ async function HomeFooter() {
 export default function HomePage() {
   return <main className={s.canvas} id="home">
     <div className={s.homeSplash} aria-hidden="true">
-      <Image src="/sharkvault-logo.png" width={92} height={92} alt="" priority />
+      <Image src="/sharkvault-logo.png" width={618} height={489} alt="" priority unoptimized />
     </div>
     <PointerGlow />
     <AuthHashErrorHandler />
