@@ -28,11 +28,13 @@ export function Audience({period}:{period:string}) {
   });
   const first = rows[0];
   return (
-    <section data-dashboard-card="" className="rounded-xl border border-border/60 bg-card/50 p-5 sm:p-6">
+    <section aria-labelledby="audience-title" className="space-y-5 pt-5">
+      <h2 id="audience-title" className="text-lg font-semibold">Audience</h2>
+      <div data-dashboard-card="" className="rounded-xl border border-border/60 bg-card/50 p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <span className="rounded-xl bg-primary/10 p-2 text-primary"><Users size={19}/></span>
-          <div><h2 className="text-lg font-semibold">Audience</h2>
+          <div>
             <p className="text-sm text-muted-foreground">{data ? "Based on " + data.total.toLocaleString() + (data.total === 1 ? " view" : " views") : isError ? "Unavailable" : "Loading…"}</p>
           </div>
         </div>
@@ -65,6 +67,7 @@ export function Audience({period}:{period:string}) {
       </div> : <div className="grid min-h-32 place-items-center text-sm text-muted-foreground">
         {isError ? <button className="cursor-pointer underline" onClick={()=>refetch()}>Retry loading audience</button> : data ? "No views during this period." : <div className="size-20 animate-pulse rounded-full border-8 border-secondary"/>}
       </div>}
+      </div>
     </section>
   );
 }

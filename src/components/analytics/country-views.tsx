@@ -20,11 +20,13 @@ export function CountryViews({ period, label }: { period: string; label: string 
   });
 
   return (
-    <section data-dashboard-card="" aria-labelledby="country-title" className="rounded-xl border border-border/60 bg-card/50 p-5 sm:p-6">
+    <section aria-labelledby="country-title" className="space-y-5 pt-5">
+      <h2 id="country-title" className="text-lg font-semibold">Views by country</h2>
+      <div data-dashboard-card="" className="rounded-xl border border-border/60 bg-card/50 p-5 sm:p-6">
       <div className="flex items-center gap-3">
         <span className="rounded-full bg-primary/10 p-2 text-primary"><Globe2 size={18} /></span>
         <div>
-          <h3 id="country-title" className="font-semibold text-white">Views by country</h3>
+          
           <p className="text-sm text-muted-foreground">{label}</p>
         </div>
       </div>
@@ -57,6 +59,7 @@ export function CountryViews({ period, label }: { period: string; label: string 
             })}</tbody>
           </table>
         </div>}
+      </div>
     </section>
   );
 }
