@@ -193,3 +193,20 @@
   .footerLead a:hover svg,.cta:hover svg {translate:3px 0}
   .controls button:active,.footerLead a:active,.cta:active {transform:scale(.98)}
 }
+
+.countWindow {
+  display:inline-block;
+  vertical-align:middle;
+  overflow:hidden;
+  line-height:1.2;
+  height:1.2em;
+}
+.countRoll { display:block; transform:translateY(-50%); }
+.countRoll > span { display:block; height:1.2em; }
+@media (prefers-reduced-motion: no-preference) {
+  .countRoll { animation:countSlideUp 380ms cubic-bezier(.22,.8,.25,1); }
+}
+@keyframes countSlideUp {
+  from { transform:translateY(0); }
+  to { transform:translateY(-50%); }
+}

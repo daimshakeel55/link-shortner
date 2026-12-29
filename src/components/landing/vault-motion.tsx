@@ -57,10 +57,18 @@ function Count({value}:{value:number}) {
 }
 
 // Public illustration only. Keep actual account metrics in the dashboard.
-function ActivityCount({ initial, step, ticks }: { initial: number; step: number; ticks: number }) {
+function ActivityCount({ initial, step, ticks, cycle }: { initial: number; step: number; ticks: number; cycle: number }) {
+  const format = (tick: number) => (initial + (tick % cycle) * step).toLocaleString("en-US");
   return <strong>
-    {ticks ? (initial + ticks * step).toLocaleString("en-US") : <Count value={initial}/>}
-    {ticks > 0 && <sup key={ticks} className={s.gain} aria-hidden="true">+{step}</sup>}
+    <span className={s.countWindow}>
+      {ticks === 0 ? <Count value={initial}/> : (
+        <span key={ticks} className={s.countRoll}>
+          <span aria-hidden="true">{format(ticks - 1)}</span>
+          <span>{format(ticks)}</span>
+        </span>
+      )}
+    </span>
+    {ticks % cycle !== 0 && <sup key={ticks} className={s.gain} aria-hidden="true">+{step}</sup>}
   </strong>;
 }
 
@@ -96,7 +104,7 @@ export function ActivityGrid({ children }: { children: React.ReactNode }) {
   const {ref, playing} = usePlayback<HTMLDivElement>();
   useEffect(() => {
     if (!playing) return;
-    const timer = window.setInterval(() => setBeat(n => (n + 1) % 24), 4000 / 3);
+    const timer = window.setInterval(() => setBeat(n => n + 1), 4000 / 3);
     return () => window.clearInterval(timer);
   }, [playing]);
   const ticks = Math.floor(beat / 2);
@@ -110,10 +118,10 @@ export function ActivityGrid({ children }: { children: React.ReactNode }) {
 function Pulse({ beat, ticks }: { beat: number; ticks: number }) {
   return <div className={s.card}>
     <div className={s.line}>Links</div>
-    <ActivityCount initial={48} step={1} ticks={Math.floor(beat / 3)}/>
+    <ActivityCount cycle={8} initial={48} step={1} ticks={Math.floor(beat / 3)}/>
     <div className={s.orbit} aria-hidden="true"><i/><Image src="/sharkvault-logo.png" width={38} height={38} alt=""/></div>
     <div className={s.line}>Total views</div>
-    <ActivityCount initial={1284} step={3} ticks={ticks}/>
+    <ActivityCount cycle={12} initial={1284} step={3} ticks={ticks}/>
     <div className={s.track}><i/></div>
   </div>
 }
@@ -121,7 +129,7 @@ function Pulse({ beat, ticks }: { beat: number; ticks: number }) {
 const baseViews = [92,156,118,208,170,304,236];
 const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 function Chart({ ticks, playing }: { ticks: number; playing: boolean }) {
-  const values = baseViews.map((v, i) => i === 6 ? v + ticks * 3 : v);
+  const values = baseViews.map((v, i) => i === 6 ? v + (ticks % 12) * 3 : v);
   const [day,setDay] = useState(5);
   const [hover,setHover] = useState<number|null>(null);
   useEffect(()=>{
@@ -134,7 +142,7 @@ function Chart({ ticks, playing }: { ticks: number; playing: boolean }) {
   const line=points.map(([x,y],i)=>i ? "C"+(x-20)+" "+points[i-1][1]+" "+(x-20)+" "+y+" "+x+" "+y : "M"+x+" "+y).join(" ");
   return <div className={s.card}>
     <div className={s.line}>Weekly views</div>
-    <ActivityCount initial={1284} step={3} ticks={ticks}/>
+    <ActivityCount cycle={12} initial={1284} step={3} ticks={ticks}/>
     <div className={s.line}>Last 7 days</div>
     <div className={s.chart} onMouseLeave={()=>setHover(null)}>
       <span style={{left:(12+current*12.6)+"%"}}>{days[current]} · {values[current]}</span>
