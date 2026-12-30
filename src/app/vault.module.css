@@ -89,11 +89,11 @@
   .grid>:nth-child(2),.pair[data-shown]>:last-child{animation-delay:.10s}
   .grid>:last-child{animation-delay:.14s}
   .orbit i{animation:spin 5s linear infinite}
-  .track i{animation:fill 1.6s ease-out}
-  .progress i{animation:fill 5.5s linear}
-  .chart path[stroke]{stroke-dasharray:1;animation:draw 2s ease-out}
-  .typing{animation:type 5s steps(30) infinite}
-  .typing::after{animation:caretMove 5s steps(30) infinite}
+  .track i{animation:fill 1.36s ease-out}
+  .progress i{animation:fill 4.675s linear}
+  .chart path[stroke]{stroke-dasharray:1;animation:draw 1.7s ease-out}
+  .typing{animation:type 4.25s steps(30) infinite}
+  .typing::after{animation:caretMove 4.25s steps(30) infinite}
 }
 @media(max-width:1050px){
   .grid{grid-template-columns:1fr 1fr}
@@ -154,7 +154,7 @@
   opacity:0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .gain { animation: gainRise 1.75s ease-out; }
+  .gain { animation: gainRise 1.49s ease-out; }
 }
 @keyframes gainRise {
   0% { opacity:0; transform:translateY(7px) }
@@ -204,7 +204,7 @@
 .countRoll { display:block; transform:translateY(-50%); }
 .countRoll > span { display:block; height:1.2em; }
 @media (prefers-reduced-motion: no-preference) {
-  .countRoll { animation:countSlideUp 380ms cubic-bezier(.22,.8,.25,1); }
+  .countRoll { animation:countSlideUp 323ms cubic-bezier(.22,.8,.25,1); }
 }
 @keyframes countSlideUp {
   from { transform:translateY(0); }
@@ -231,8 +231,8 @@
   mask:radial-gradient(closest-side,transparent 94%,#000 97%);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .orbit i { animation-duration: 2.6667s; }
-  .orbit img { animation: sharkDrop 2.6667s ease-in-out infinite; }
+  .orbit i { animation-duration: 2.2667s; }
+  .orbit img { animation: sharkDrop 2.2667s ease-in-out infinite; }
 }
 @keyframes sharkDrop {
   0%, 9% { transform:translateY(0) perspective(160px) rotateY(0deg); }
