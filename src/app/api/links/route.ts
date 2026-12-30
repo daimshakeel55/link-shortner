@@ -78,7 +78,7 @@ export async function GET(request: Request) {
 
   let query = supabase
     .from("links")
-    .select("*", { count: "exact" })
+    .select("*, click_events(count)", { count: "exact" })
     .eq("user_id", session.id)
     .order("created_at", { ascending: false })
     .range(from, to);
@@ -99,7 +99,7 @@ export async function GET(request: Request) {
   }
 
   return NextResponse.json({
-    data: (data ?? []).map((link) => ({ ...link, shortUrl: resolveShortUrl(link.slug, request) })),
+    data: (data ?? []).map(({click_events, ...link}) => ({ ...link, click_count: Number(click_events[0]?.count ?? 0), shortUrl: resolveShortUrl(link.slug, request) })),
     total: count ?? 0,
     page,
     pageSize,

@@ -1,24 +1,16 @@
 "use client";
 
 import styles from "./country-views.module.css";
-import { useQuery } from "@tanstack/react-query";
+
 import { Globe2 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const regions = new Intl.DisplayNames(["en"], { type: "region", fallback: "none" });
 type Row = { code: string; views: number };
 
-export function CountryViews({ period, label }: { period: string; label: string }) {
-  const {data, isError, refetch} = useQuery<Row[]>({
-    queryKey: ["analytics", "countries", period],
-    queryFn: async ({signal}) => {
-      const response = await fetch("/api/analytics?audience=countries&period=" + encodeURIComponent(period), {signal});
-      if (!response.ok) throw new Error("Country views unavailable");
-      return (await response.json()).rows ?? [];
-    },
-    staleTime: 60000, refetchInterval: 60000, retry: 1,
-  });
-
+export function CountryViews({data, label, isError, refetch}: {
+  data?: Row[]; label:string; isError:boolean; refetch:()=>void;
+}) {
   return (
     <section aria-labelledby="country-title" className="space-y-5 pt-5">
       <h2 id="country-title" className="text-lg font-semibold">Countries</h2>

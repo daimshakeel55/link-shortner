@@ -28,10 +28,10 @@ export async function GET(request: Request) {
       const links: SummaryLink[] = [];
       do {
         const {data, count, error} = await db.from("links")
-          .select("is_active, expires_at, click_count", {count:"exact"})
+          .select("is_active, expires_at, click_events(count)", {count:"exact"})
           .eq("user_id", session.id).order("id").range(links.length, links.length + 999);
         if (error || !data || count === null) throw new Error("Link summary unavailable");
-        links.push(...data);
+        links.push(...data.map(row => ({...row, click_count: Number(row.click_events[0]?.count ?? 0)})));
         if (!data.length || links.length >= count) break;
       } while (true);
       return summarize(links);

@@ -1,24 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+
 import { Users, Monitor, Smartphone, Tablet, Globe, Layers } from "lucide-react";
 
 const colors = ["#2864eb","#438aff","#63a3ff","#88bbff","#b1d4ff","#d8eaff","#ffffff"];
 type Report = {total:number; rows:{name:string;count:number}[]};
 const percent = (n:number) => n > 0 && n < 0.5 ? "<1%" : Math.round(n) + "%";
 
-export function Audience({period}:{period:string}) {
+export function Audience({report,isError,refetch}:{
+  report?: {totalClicks:number; devices:Report["rows"]; browsers:Report["rows"]};
+  isError:boolean; refetch:()=>void;
+}) {
   const [tab,setTab] = useState("Devices");
-  const {data,isError,refetch} = useQuery<Report>({
-    queryKey:["analytics","audience",period,tab],
-    queryFn: async ({signal}) => {
-      const response = await fetch(`/api/analytics?period=${period}&audience=${tab.toLowerCase()}`,{signal});
-      if (!response.ok) throw new Error("Audience unavailable");
-      return response.json();
-    },
-    staleTime:60000,refetchInterval:120000,retry:1,
-  });
+  const data = report && {total:report.totalClicks, rows:tab === "Devices" ? report.devices : report.browsers};
   let offset = 0;
   const rows = (data?.rows ?? []).map(({name,count},i,items) => {
     const share = count * 100 / (data?.total || 1);
