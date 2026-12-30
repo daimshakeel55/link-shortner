@@ -46,7 +46,7 @@ function Count({value}:{value:number}) {
     const start = performance.now();
     let frame = 0;
     function tick(t:number) {
-      const n = Math.min(1,Math.max(0,(t-start)/1300));
+      const n = Math.min(1,Math.max(0,(t-start)/1105));
       if (el) el.textContent = Math.round(value*(1-(1-n)**3)).toLocaleString("en-US");
       if(n<1) frame=requestAnimationFrame(tick);
     }
@@ -154,7 +154,7 @@ export function ActivityGrid({ children }: { children: React.ReactNode }) {
   const {ref, playing} = usePlayback<HTMLDivElement>();
   useEffect(() => {
     if (!playing) return;
-    const timer = window.setInterval(() => setBeat(n => n + 1), 4000 / 3);
+    const timer = window.setInterval(() => setBeat(n => n + 1), 3400 / 3);
     return () => window.clearInterval(timer);
   }, [playing]);
   useTilt(ref, true);
@@ -185,7 +185,7 @@ function Chart({ ticks, playing }: { ticks: number; playing: boolean }) {
   const [hover,setHover] = useState<number|null>(null);
   useEffect(()=>{
     if(!playing || hover !== null) return;
-    const timer=setInterval(()=>setDay(n=>(n+1)%7),1800);
+    const timer=setInterval(()=>setDay(n=>(n+1)%7),1530);
     return ()=>clearInterval(timer);
   },[playing,hover]);
   const current=hover ?? day;
@@ -221,7 +221,7 @@ export function Walkthrough(){
   const {ref:root, playing} = usePlayback<HTMLElement>();
   useEffect(()=>{
     if(!playing)return;
-    const timer=setTimeout(()=>setStep(n=>(n+1)%3),5500);
+    const timer=setTimeout(()=>setStep(n=>(n+1)%3),4675);
     return ()=>clearTimeout(timer);
   },[step,playing]);
   const Icon=[Link2,Copy,ChartNoAxesCombined][step];
