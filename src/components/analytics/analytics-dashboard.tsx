@@ -8,7 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { useAnalytics } from "@/hooks/use-links";
+
 
 const viewLabels = {
   today: "Today’s views",
@@ -25,12 +25,25 @@ const ranges = [
 
 export function AnalyticsContent({ showEarnings = false }: { showEarnings?: boolean }) {
   const [period, setPeriod] = useState<(typeof ranges)[number][0]>("today");
-  const { data, refetch, isError } = useAnalytics(period, undefined, true);
+  const { data, refetch, isError } = useQuery<{
+    totalClicks:number;
+    devices:{name:string;count:number}[];
+    browsers:{name:string;count:number}[];
+    countries:{code:string;views:number}[];
+  }>({
+    queryKey:["analytics","snapshot",period],
+    queryFn:async ({signal}) => {
+      const response = await fetch("/api/analytics?snapshot=1&period="+period, {signal,cache:"no-store"});
+      if (!response.ok) throw new Error("Report unavailable");
+      return response.json();
+    },
+    staleTime:10000,refetchInterval:30000,retry:1,
+  });
   return (
     <section id="top-links" className="space-y-5 scroll-mt-20">
       <div className="flex flex-col gap-5 lg:flex-row">
         <div className="flex min-w-0 flex-1 flex-col gap-5">
-          <h2 className="text-lg font-semibold">Views</h2>
+          <h2 className="text-lg font-semibold">Views <span className="text-xs font-normal text-muted-foreground">PKT</span></h2>
       <div className="flex w-fit max-w-full flex-wrap justify-center gap-0.5 rounded-3xl border border-border bg-card/60 p-1 sm:rounded-full"
         role="group" aria-label="Reporting period">
         {ranges.map(([key, label]) => (
@@ -56,8 +69,8 @@ export function AnalyticsContent({ showEarnings = false }: { showEarnings?: bool
         <Button size="sm" variant="outline" onClick={() => refetch()}>Retry</Button>
       </div>}
       {showEarnings && <Performance />}
-      <Audience period={period} />
-      <CountryViews period={period} label={viewLabels[period]} />
+      <Audience report={data} isError={isError} refetch={refetch} />
+      <CountryViews data={data?.countries} isError={isError} refetch={refetch} label={viewLabels[period]} />
     </section>
   );
 }
@@ -69,7 +82,7 @@ function EarningsSummary() {
   const { data, isError } = useRevenue();
   return (
     <div className="flex flex-col gap-5 lg:w-1/4 lg:min-w-64">
-      <h2 className="text-lg font-semibold text-left">Earnings</h2>
+      <h2 className="text-lg font-semibold text-left">Earnings <span className="text-xs font-normal text-muted-foreground">UTC</span></h2>
       <div className="flex self-start w-fit max-w-full flex-wrap justify-center gap-0.5 rounded-3xl border border-border bg-card/60 p-1 sm:rounded-full"
         role="group" aria-label="Adsterra earnings period">
         {ranges.map(([key, label]) => (
@@ -140,7 +153,7 @@ function Performance() {
       if (!res.ok) throw new Error("Report unavailable");
       return res.json();
     },
-    retry: 1, refetchInterval: 60000, staleTime: 30000,
+    retry: 1, refetchInterval: 30000, staleTime: 10000,
   });
   const stats = data?.day === day ? data : undefined;
   const money = (n:number) => "$" + n.toFixed(2);

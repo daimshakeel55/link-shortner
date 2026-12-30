@@ -1,3 +1,4 @@
+import { getDatabaseClient } from "@/lib/supabase/database";
 import { notFound } from "next/navigation";
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
@@ -33,13 +34,11 @@ async function trackSupabaseClick(linkId: string, headersList: Headers) {
       : { browser: "Unknown", os: "Unknown", device: "desktop" };
 
     const visitorId = metadata.ip ? hashIp(metadata.ip) : crypto.randomUUID();
-    const supabase = await createClient();
-    if (!supabase) return;
+    const supabase = getDatabaseClient();
 
     const eventId = crypto.randomUUID();
-    const { error } = await supabase.from("click_events").insert({
+    const { error } = await supabase.rpc("sharkvault_record_view", {event_data: {
       id: eventId,
-      continue_tracked: true,
       link_id: linkId,
       visitor_id: visitorId,
       ip_hash: metadata.ip ? hashIp(metadata.ip) : null,
@@ -49,12 +48,11 @@ async function trackSupabaseClick(linkId: string, headersList: Headers) {
       browser: ua.browser,
       os: ua.os,
       referrer: metadata.referer,
-    });
-
-    await supabase.rpc("increment_click_count", { link_uuid: linkId });
+    }});
     if (!error) return eventId;
+    console.warn("View recording failed", error.code);
   } catch {
-    // Never block redirect if analytics fails
+    console.warn("View recording unavailable");
   }
 }
 

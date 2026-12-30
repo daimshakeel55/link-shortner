@@ -82,6 +82,35 @@ export async function GET(request: Request) {
   const range = dashboardRange(period);
   const since = range?.since ?? getDateRangeFilter(period).toISOString();
 
+  if (searchParams.get("snapshot") === "1" && range && !linkId) {
+    const until = range.until ?? new Date().toISOString();
+    const countries = new Map<string,number>();
+    const devices = new Map<string,number>();
+    const browsers = new Map<string,number>();
+    let totalClicks = 0;
+    let offset = 0;
+    for (;;) {
+      const {data, error} = await supabase.rpc("sharkvault_breakdown", {
+        owner_uuid: session.id, start_at: since, end_at: until
+      }).order("country_code").order("device_group").order("browser_group").range(offset, offset+499);
+      if (error || !data) return NextResponse.json({error:"Report unavailable"},{status:503});
+      for (const row of data) {
+        const n = Number(row.views);
+        totalClicks += n;
+        countries.set(row.country_code,(countries.get(row.country_code) ?? 0)+n);
+        devices.set(row.device_group,(devices.get(row.device_group) ?? 0)+n);
+        browsers.set(row.browser_group,(browsers.get(row.browser_group) ?? 0)+n);
+      }
+      if (data.length < 500) break;
+      offset += data.length;
+    }
+    const groups = (map: Map<string,number>) => Array.from(map, ([name,count]) => ({name,count}))
+      .sort((a,b) => b.count-a.count || a.name.localeCompare(b.name));
+    return NextResponse.json({totalClicks, devices: groups(devices), browsers: groups(browsers),
+      countries: groups(countries).map(({name,count}) => ({code:name,views:count}))},
+      {headers:{"Cache-Control":"private, no-store"}});
+  }
+
   const audience = searchParams.get("audience");
   if (audience === "countries") {
     const until = range?.until ?? new Date().toISOString();

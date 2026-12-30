@@ -172,6 +172,11 @@ export interface Database {
     };
     Views: Record<string, never>;
     Functions: {
+      sharkvault_record_view: { Args: {event_data: Json}; Returns: undefined };
+      sharkvault_breakdown: {
+        Args: {owner_uuid: string; start_at: string; end_at: string};
+        Returns: {country_code:string; device_group:string; browser_group:string; views:number}[];
+      };
       sharkvault_funnel: {
         Args: {owner_uuid: string; start_at: string; end_at: string};
         Returns: {visitors:number; tracked:number; converted:number; presses:number}[];
