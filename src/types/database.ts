@@ -89,6 +89,8 @@ export interface Database {
       };
       click_events: {
         Row: {
+          continue_tracked: boolean | null;
+          continued_at: string | null;
           id: string;
           link_id: string;
           visitor_id: string | null;
@@ -102,6 +104,7 @@ export interface Database {
           created_at: string;
         };
         Insert: {
+          continue_tracked?: boolean;
           id?: string;
           link_id: string;
           visitor_id?: string | null;
@@ -115,6 +118,7 @@ export interface Database {
           created_at?: string;
         };
         Update: {
+          continued_at?: string;
           id?: string;
           link_id?: string;
           visitor_id?: string | null;
@@ -168,6 +172,10 @@ export interface Database {
     };
     Views: Record<string, never>;
     Functions: {
+      sharkvault_funnel: {
+        Args: {owner_uuid: string; start_at: string; end_at: string};
+        Returns: {visitors:number; tracked:number; converted:number; presses:number}[];
+      };
       increment_click_count: {
         Args: { link_uuid: string };
         Returns: undefined;

@@ -36,7 +36,10 @@ async function trackSupabaseClick(linkId: string, headersList: Headers) {
     const supabase = await createClient();
     if (!supabase) return;
 
-    await supabase.from("click_events").insert({
+    const eventId = crypto.randomUUID();
+    const { error } = await supabase.from("click_events").insert({
+      id: eventId,
+      continue_tracked: true,
       link_id: linkId,
       visitor_id: visitorId,
       ip_hash: metadata.ip ? hashIp(metadata.ip) : null,
@@ -49,6 +52,7 @@ async function trackSupabaseClick(linkId: string, headersList: Headers) {
     });
 
     await supabase.rpc("increment_click_count", { link_uuid: linkId });
+    if (!error) return eventId;
   } catch {
     // Never block redirect if analytics fails
   }
@@ -112,10 +116,11 @@ export default async function SlugPage({
   }
 
   const headersList = await headers();
-  await trackSupabaseClick(link.id, headersList);
+  const eventId = await trackSupabaseClick(link.id, headersList);
 
   return (
     <LinkPreview
+      eventId={eventId}
       destinationUrl={normalizeRedirectUrl(link.original_url)}
       slug={slug}
     />

@@ -12,11 +12,12 @@ import { cn } from "@/lib/utils";
 interface LinkPreviewProps {
   destinationUrl: string;
   slug: string;
+  eventId?: string;
 }
 
 const COUNTDOWN_SECONDS = 5;
 
-export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
+export function LinkPreview({ destinationUrl, eventId }: LinkPreviewProps) {
   const [secondsLeft, setSecondsLeft] = useState(COUNTDOWN_SECONDS);
   const [isRedirecting, setIsRedirecting] = useState(false);
   const canContinue = secondsLeft === 0 && !isRedirecting;
@@ -24,8 +25,15 @@ export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
   const goToDestination = useCallback(() => {
     if (!canContinue) return;
     setIsRedirecting(true);
+    if (eventId) {
+      try {
+        if (!navigator.sendBeacon?.("/api/continue", eventId)) {
+          void fetch("/api/continue", { method: "POST", body: eventId, keepalive: true }).catch(() => {});
+        }
+      } catch { /* Analytics must never delay navigation. */ }
+    }
     window.location.assign(destinationUrl);
-  }, [destinationUrl, canContinue]);
+  }, [destinationUrl, canContinue, eventId]);
 
   useEffect(() => {
     if (secondsLeft <= 0) return;

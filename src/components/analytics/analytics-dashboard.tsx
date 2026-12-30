@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartNoAxesCombined, DollarSign } from "lucide-react";
+import { ChartNoAxesCombined, DollarSign, MousePointerClick, Percent, Users, CalendarDays } from "lucide-react";
 
 import { CountryViews } from "./country-views";
 import { Audience } from "./audience";
@@ -55,6 +55,7 @@ export function AnalyticsContent({ showEarnings = false }: { showEarnings?: bool
       {isError && <div className="flex items-center gap-3 text-sm">Could not refresh views.
         <Button size="sm" variant="outline" onClick={() => refetch()}>Retry</Button>
       </div>}
+      {showEarnings && <Performance />}
       <Audience period={period} />
       <CountryViews period={period} label={viewLabels[period]} />
     </section>
@@ -65,36 +66,7 @@ export function AnalyticsContent({ showEarnings = false }: { showEarnings?: bool
 function EarningsSummary() {
   const ranges = [["today", "Today"], ["week", "Week"]] as const;
   const [period, setPeriod] = useState<"today" | "week">("today");
-  const [day, setDay] = useState("");
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-    function sync() {
-      clearTimeout(timer);
-      const now = Date.now();
-      setDay(new Date(now).toISOString().slice(0, 10));
-      timer = setTimeout(sync, 86400000 - now % 86400000 + 50);
-    }
-    sync();
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, []);
-
-  const { data, isError } = useQuery({
-    queryKey: ["private-earnings", "seven-days", day],
-    enabled: !!day,
-    queryFn: async () => {
-      const response = await fetch("/api/earnings?days=7", { cache: "no-store" });
-      if (!response.ok) throw new Error("Report unavailable");
-      const { daily }: { daily: { date: string; revenue: number }[] } = await response.json();
-      const row = daily.find(item => item.date === day);
-      if (!row || daily.length !== 7) throw new Error("Report pending");
-      return { today: row.revenue, week: daily.reduce((sum, item) => sum + item.revenue, 0) };
-    },
-    refetchInterval: 300000, staleTime: 60000, retry: 1, gcTime: 0,
-  });
+  const { data, isError } = useRevenue();
   return (
     <div className="flex flex-col gap-5 lg:w-1/4 lg:min-w-64">
       <h2 className="text-lg font-semibold text-left">Earnings</h2>
@@ -117,5 +89,87 @@ function EarningsSummary() {
         </div>
       </div>
     </div>
+  );
+}
+
+function useRevenue() {
+  const [day, setDay] = useState("");
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    function sync() {
+      clearTimeout(timer);
+      const now = Date.now();
+      setDay(new Date(now).toISOString().slice(0, 10));
+      timer = setTimeout(sync, 86400000 - now % 86400000 + 50);
+    }
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  const report = useQuery({
+    queryKey: ["private-earnings", "seven-days", day],
+    enabled: !!day,
+    queryFn: async () => {
+      const response = await fetch("/api/earnings?days=7", { cache: "no-store" });
+      if (!response.ok) throw new Error("Report unavailable");
+      const { daily }: { daily: { date: string; revenue: number }[] } = await response.json();
+      const row = daily.find(item => item.date === day);
+      if (!row || daily.length !== 7) throw new Error("Report pending");
+      const yesterday = daily.find(item => item.date === new Date(Date.parse(day) - 86400000).toISOString().slice(0,10));
+      if (!yesterday) throw new Error("Missing previous day");
+      return { today: row.revenue, yesterday: yesterday.revenue, week: daily.reduce((sum, item) => sum + item.revenue, 0) };
+    },
+    refetchInterval: 300000, staleTime: 60000, retry: 1, gcTime: 0,
+  });
+  return { ...report, day };
+}
+
+type Funnel = {day:string; visitors:number; tracked:number; converted:number; presses:number};
+
+function Performance() {
+  const {data: revenue, day, isError: moneyError} = useRevenue();
+  const {data, isError} = useQuery<Funnel>({
+    queryKey: ["analytics","funnel",day],
+    enabled: !!day,
+    queryFn: async ({signal}) => {
+      const res = await fetch("/api/analytics/funnel", {signal, cache:"no-store"});
+      if (!res.ok) throw new Error("Report unavailable");
+      return res.json();
+    },
+    retry: 1, refetchInterval: 60000, staleTime: 30000,
+  });
+  const stats = data?.day === day ? data : undefined;
+  const money = (n:number) => "$" + n.toFixed(2);
+  const rate = stats?.tracked ? (100 * stats.converted / stats.tracked).toFixed(1) + "%" : "—";
+  const rpm = revenue && stats?.visitors ? money(1000 * revenue.today / stats.visitors) : "—";
+  const cards = [
+    {icon: MousePointerClick, label:"Continue clicks", value:stats?.presses.toLocaleString() ?? "—", detail:"One per tracked page view"},
+    {icon: Percent, label:"Conversion rate", value:rate, detail:stats ? stats.converted.toLocaleString()+" of "+stats.tracked.toLocaleString()+" tracked visitors" : "Visitors who clicked Continue"},
+    {icon: Users, label:"Revenue per 1,000 visitors", value:rpm, detail: stats ? stats.visitors.toLocaleString()+" unique visitors today" : "Estimated from today’s revenue"},
+    {icon: CalendarDays, label:"Yesterday’s earnings", value:revenue ? money(revenue.yesterday) : "—", detail:revenue ? "Today so far · "+money(revenue.today) : "Previous UTC day"},
+  ];
+  return (
+    <section className="space-y-5 pt-5" aria-labelledby="performance-title">
+      <div className="flex items-center justify-between gap-2">
+        <h2 id="performance-title" className="text-lg font-semibold">Performance</h2>
+        <span className="text-xs text-muted-foreground">Today · UTC</span>
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {cards.map(({icon:Icon,label,value,detail}) => (
+          <div key={label} data-dashboard-card="" className="flex flex-col rounded-xl border border-border/60 bg-card/50 p-5">
+            <h3 className="mb-3 flex flex-1 items-center gap-3 text-sm text-muted-foreground">
+              <span className="rounded-full bg-primary/10 p-2 text-primary"><Icon size={18} aria-hidden="true"/></span>{label}
+            </h3>
+            <div className="text-2xl font-semibold tabular-nums text-white">{value}</div>
+            <p className="mt-1 text-xs text-muted-foreground">{detail}</p>
+          </div>
+        ))}
+      </div>
+      {(moneyError || isError) && <p role="status" className="text-sm text-muted-foreground">Some metrics couldn’t refresh. Retrying automatically.</p>}
+    </section>
   );
 }
