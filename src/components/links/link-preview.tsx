@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import styles from "./continue-shine.module.css";
 import Script from "next/script";
 import { PointerGlow } from "@/components/shared/pointer-glow";
@@ -14,50 +14,9 @@ interface LinkPreviewProps {
   slug: string;
 }
 
-const banners = {
-  top: { key: "ab1c9c8339d06731f9de408d7c5f594c", width: 468, height: 60 },
-  bottom: { key: "24bad21b4aef70d3dce21986be02ee00", width: 728, height: 90 },
-};
-
-function useBannerSlots() {
-  const top = useRef<HTMLDivElement>(null);
-  const bottom = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const upper = top.current;
-    const lower = bottom.current;
-    if (!upper || !lower) return;
-
-    function mount(slot: HTMLDivElement, placement: typeof banners.top, next?: () => void) {
-      const host = window as Window & { atOptions?: Record<string, unknown> };
-      host.atOptions = { ...placement, format: "iframe", params: {} };
-      const script = document.createElement("script");
-      script.setAttribute("data-cfasync", "false");
-      script.src = "https://bicea.org/22/" + placement.key;
-      script.async = true;
-      if (next) script.onload = script.onerror = next;
-      slot.appendChild(script);
-      return script;
-    }
-
-    // Both scripts read window.atOptions. Let the existing banner read it first.
-    const first = mount(lower, banners.bottom, () => {
-      mount(upper, banners.top);
-    });
-    return () => {
-      first.onload = first.onerror = null;
-      upper.replaceChildren();
-      lower.replaceChildren();
-    };
-  }, []);
-
-  return { top, bottom };
-}
-
 const COUNTDOWN_SECONDS = 5;
 
 export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
-  const slots = useBannerSlots();
   const [secondsLeft, setSecondsLeft] = useState(COUNTDOWN_SECONDS);
   const [isRedirecting, setIsRedirecting] = useState(false);
   const canContinue = secondsLeft === 0 && !isRedirecting;
@@ -99,7 +58,6 @@ export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
       </header>
 
       <main className="mx-auto flex w-full max-w-[760px] flex-1 flex-col items-center justify-center gap-8 px-4 py-16">
-        <div ref={slots.top} className="min-h-[60px] w-full max-w-[468px] overflow-x-auto [&_iframe]:min-w-[468px]" />
         <div className="w-full min-w-0 max-w-[544px] rounded-3xl border border-blue-400/20 bg-card/95 p-6 text-center shadow-[0_16px_70px_#01071666] sm:p-9">
           <p className="mb-2 text-sm font-medium text-muted-foreground">Destination:</p>
           <h1 dir="ltr" className="select-all break-all text-lg font-semibold leading-relaxed text-blue-400 sm:text-xl">
@@ -120,7 +78,6 @@ export function LinkPreview({ destinationUrl }: LinkPreviewProps) {
           </Button>
 
         </div>
-        <div ref={slots.bottom} className="mx-auto min-h-[90px] w-full max-w-[728px] overflow-x-auto [&_iframe]:min-w-[728px]" />
       </main>
     </div>
   );
