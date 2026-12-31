@@ -9,6 +9,10 @@ import type { LinkWithShortUrl } from "@/types";
 
 export function LinkCreated({ link, onDone }: { link: LinkWithShortUrl; onDone: () => void }) {
   const [copied, setCopied] = useState(false);
+  function finish() {
+    toast.success("Link created", { className: "link-notice", id: "created-" + link.shortUrl });
+    onDone();
+  }
   async function copy() {
     try {
       await navigator.clipboard.writeText(link.shortUrl);
@@ -18,7 +22,7 @@ export function LinkCreated({ link, onDone }: { link: LinkWithShortUrl; onDone: 
     }
   }
   return (
-    <Dialog open onOpenChange={(open) => { if (!open) onDone(); }}>
+    <Dialog open onOpenChange={(open) => { if (!open) finish(); }}>
       <DialogContent
         showCloseButton={false}
         className="link-result min-w-0 border-0 bg-transparent p-0 text-center ring-0 sm:max-w-lg"
@@ -56,7 +60,7 @@ export function LinkCreated({ link, onDone }: { link: LinkWithShortUrl; onDone: 
               <ExternalLink size={16} /> Open link
             </a>
           </div>
-          <Button type="button" variant="ghost" className="mx-auto text-muted-foreground" onClick={onDone}>Done</Button>
+          <Button type="button" variant="ghost" className="mx-auto text-muted-foreground" onClick={finish}>Done</Button>
         </div>
       </DialogContent>
     </Dialog>
