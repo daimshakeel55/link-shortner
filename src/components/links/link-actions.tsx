@@ -38,7 +38,7 @@ export function LinkActions({ title, id, shortUrl, destination, active }: Props)
     if (!deleteId) return;
     try {
       await deleteLink.mutateAsync(deleteId);
-      toast.success("Link deleted");
+      toast.success("Link deleted", { className: "link-notice link-removed" });
       setDeleteId(null);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Failed to delete");
