@@ -68,23 +68,38 @@ export function LinkActions({ title, id, shortUrl, destination, active }: Props)
         <Trash2 className="size-4" />
       </Button>
       <AlertDialog open={!!deleteId} onOpenChange={() => setDeleteId(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Delete link?</AlertDialogTitle>
-            <AlertDialogDescription className="break-all">
-              This action cannot be undone. {shortUrl} will stop working
-              immediately.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleDelete}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-            >
-              Delete
-            </AlertDialogAction>
-          </AlertDialogFooter>
+        <AlertDialogContent
+          className="link-result bg-transparent p-0 ring-0"
+          onPointerMove={(event) => {
+            if (event.pointerType === "touch") return;
+            const panel = event.currentTarget;
+            const box = panel.getBoundingClientRect();
+            const x = (event.clientX - box.left) / box.width;
+            const y = (event.clientY - box.top) / box.height;
+            panel.style.setProperty("--hot-x", x * 100 + "%");
+            panel.style.setProperty("--hot-y", y * 100 + "%");
+            panel.style.setProperty("--pitch", (0.5 - y) * 7 + "deg");
+            panel.style.setProperty("--yaw", (x - 0.5) * 7 + "deg");
+          }}
+        >
+          <div className="link-result-panel relative grid min-w-0 gap-4 rounded-xl border border-transparent bg-popover p-4 ring-1 ring-foreground/10">
+            <AlertDialogHeader>
+              <AlertDialogTitle>Delete link?</AlertDialogTitle>
+              <AlertDialogDescription className="break-all">
+                This action cannot be undone. {shortUrl} will stop working
+                immediately.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogAction
+                onClick={handleDelete}
+                className="bg-red-600 text-white shadow-[0_0_16px_#ef444480] transition-[background-color,box-shadow] hover:bg-red-500 hover:shadow-[0_0_24px_#ef4444bf] focus-visible:ring-red-400"
+              >
+                Delete
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </div>
         </AlertDialogContent>
       </AlertDialog>
     </div>
