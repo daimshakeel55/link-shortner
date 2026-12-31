@@ -290,3 +290,33 @@
   html { scroll-behavior: auto !important; }
   .glow-btn:hover { transform: none; }
 }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .link-result-panel {
+    transition: transform 200ms ease-out, border-color 200ms;
+  }
+  .link-result:hover .link-result-panel {
+    transform: perspective(950px) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+    border-color: #57b6ff80;
+    transition-duration: 100ms;
+  }
+  .link-result:hover .link-result-panel::before,
+  .link-result:hover .link-result-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .link-result:hover .link-result-panel::before {
+    background: radial-gradient(240px circle at var(--hot-x, 50%) var(--hot-y, 50%), #3b82f630, transparent);
+  }
+  .link-result:hover .link-result-panel::after {
+    background: linear-gradient(110deg, transparent 36%, #ffffff0a 43%, #ffffff32 50%, #ffffff0a 57%, transparent 64%) 100% 0 / 300% 100% no-repeat;
+    animation: linkResultShine 950ms ease-in-out;
+  }
+}
+@keyframes linkResultShine {
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
+}
