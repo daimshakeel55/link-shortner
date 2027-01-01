@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import styles from "./continue-shine.module.css";
 import Script from "next/script";
 import { PointerGlow } from "@/components/shared/pointer-glow";
-import { ArrowRight, Hand, RefreshCw } from "lucide-react";
+import { ArrowRight, Hand } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/shared/logo";
 import { cn } from "@/lib/utils";
@@ -102,17 +102,29 @@ export function LinkPreview({ destinationUrl, eventId }: LinkPreviewProps) {
         <div className="w-full min-w-0 max-w-[544px] rounded-3xl border border-blue-400/20 bg-card/95 p-6 text-center shadow-[0_16px_70px_#01071666] sm:p-9">
           {hidden || unavailable ? (
             <div role="alert" className="flex flex-col items-center gap-4">
-              <span className="grid size-16 place-items-center rounded-full border border-orange-400/40 bg-orange-500/15 text-orange-400">
-                <Hand size={32} aria-hidden="true" />
+              <span aria-hidden="true" className="grid size-24 place-items-center bg-orange-300 [clip-path:polygon(30%_0,70%_0,100%_30%,100%_70%,70%_100%,30%_100%,0_70%,0_30%)]">
+                <span className="grid size-[90px] place-items-center bg-orange-500 [clip-path:inherit]">
+                  <Hand size={54} fill="white" className="text-white" />
+                </span>
               </span>
-              <h1 className="text-2xl font-semibold">{hidden ? "Ad blocker detected" : "Ads couldn’t load"}</h1>
-              <p className="max-w-sm leading-relaxed text-muted-foreground">
-                {hidden
-                  ? "Ads help keep SharkVault free. Allow ads for sharkvault.net in your ad blocker, then reload this page to continue."
-                  : "Check your connection. If you use an ad blocker, allow ads for sharkvault.net, then reload to continue."}
-              </p>
-              <Button size="lg" className="glow-btn btn-brand mt-2 h-12 w-full" onClick={() => window.location.reload()}>
-                <RefreshCw aria-hidden="true" /> Reload page
+              <h1 className="text-xl font-extrabold">{hidden ? "Ad Blocker Detected!!!" : "Ads couldn’t load"}</h1>
+              {hidden ? (
+                <div className="max-w-[290px] text-base font-bold leading-relaxed text-white">
+                  <p>It looks like you are using an ad blocker. Ads help keep SharkVault and our free resources available. Please whitelist our site or disable your ad blocker.</p>
+                  <ol className="list-none">
+                    <li>Open your ad blocker extension.</li>
+                    <li>Pause or whitelist SharkVault.</li>
+                    <li>Reload the page.</li>
+                  </ol>
+                  <p>Thank you for supporting SharkVault!</p>
+                </div>
+              ) : (
+                <p className="max-w-sm leading-relaxed text-muted-foreground">
+                  Check your connection. If you use an ad blocker, allow ads for sharkvault.net, then reload to continue.
+                </p>
+              )}
+              <Button size="lg" className="mt-6 h-14 rounded-full bg-sky-400 px-10 text-base font-bold text-slate-950 shadow-[0_0_24px_#38bdf880] hover:bg-sky-300" onClick={() => window.location.reload()}>
+                Reload Page
               </Button>
             </div>
           ) : hidden === null ? (
