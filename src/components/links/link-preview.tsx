@@ -105,7 +105,7 @@ export function LinkPreview({ destinationUrl, eventId }: LinkPreviewProps) {
               <span className="grid size-16 place-items-center rounded-full border border-orange-400/40 bg-orange-500/15 text-orange-400">
                 <Hand size={32} aria-hidden="true" />
               </span>
-              <h1 className="text-xl font-extrabold">{hidden ? "Ad Blocker Detected!!!" : "Ads couldn’t load"}</h1>
+              <h1 className="text-xl font-extrabold">{hidden ? "Ad Blocker Detected!!!" : "Ads Blocker Detected"}</h1>
               {hidden ? (
                 <div className="max-w-[290px] text-base font-bold leading-relaxed text-white">
                   <p>It looks like you are using an ad blocker. Ads help keep SharkVault and our free resources available. Please whitelist our site or disable your ad blocker.</p>
