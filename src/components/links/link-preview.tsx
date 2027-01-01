@@ -102,10 +102,8 @@ export function LinkPreview({ destinationUrl, eventId }: LinkPreviewProps) {
         <div className="w-full min-w-0 max-w-[544px] rounded-3xl border border-blue-400/20 bg-card/95 p-6 text-center shadow-[0_16px_70px_#01071666] sm:p-9">
           {hidden || unavailable ? (
             <div role="alert" className="flex flex-col items-center gap-4">
-              <span aria-hidden="true" className="grid size-24 place-items-center bg-orange-300 [clip-path:polygon(30%_0,70%_0,100%_30%,100%_70%,70%_100%,30%_100%,0_70%,0_30%)]">
-                <span className="grid size-[90px] place-items-center bg-orange-500 [clip-path:inherit]">
-                  <Hand size={54} fill="white" className="text-white" />
-                </span>
+              <span className="grid size-16 place-items-center rounded-full border border-orange-400/40 bg-orange-500/15 text-orange-400">
+                <Hand size={32} aria-hidden="true" />
               </span>
               <h1 className="text-xl font-extrabold">{hidden ? "Ad Blocker Detected!!!" : "Ads couldn’t load"}</h1>
               {hidden ? (
@@ -120,7 +118,7 @@ export function LinkPreview({ destinationUrl, eventId }: LinkPreviewProps) {
                 </div>
               ) : (
                 <p className="max-w-sm leading-relaxed text-muted-foreground">
-                  Check your connection. If you use an ad blocker, allow ads for sharkvault.net, then reload to continue.
+                  If you use an ad blocker, allow ads for sharkvault.net, then reload to continue.
                 </p>
               )}
               <Button size="lg" className="mt-6 h-14 rounded-full bg-sky-400 px-10 text-base font-bold text-slate-950 shadow-[0_0_24px_#38bdf880] hover:bg-sky-300" onClick={() => window.location.reload()}>
